@@ -5,13 +5,20 @@
     <link>https://shoofly.dev/blog/</link>
     <description>Pre-execution security for AI agents. Threat research, CVEs, and engineering insights from the Shoofly team.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 03 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://shoofly.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://shoofly.dev/social-card.png</url>
       <title>Shoofly Blog</title>
       <link>https://shoofly.dev/blog/</link>
     </image>
+    <item>
+      <title>Claude Usage Limits: Why Autonomous Agents Can't Check Them (Even With the Page Open)</title>
+      <link>https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/</link>
+      <guid isPermaLink="true">https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead.</description>
+    </item>
     <item>
       <title>Prompt Injection Hidden in PDFs: What Your Agent Reads and You Don't</title>
       <link>https://shoofly.dev/blog/prompt-injection-hidden-in-pdfs/</link>

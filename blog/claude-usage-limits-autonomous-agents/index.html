@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<!-- Keyword map:
+     Primary:    Claude usage limits
+     Secondary:  Claude usage limits autonomous agents, Claude weekly limit, Claude in Chrome settings page, Claude Fable usage limit
+     URL:        /blog/claude-usage-limits-autonomous-agents/
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead." />
+  <meta name="color-scheme" content="dark" />
+  <!-- Social card -->
+  <meta property="og:title" content="Claude Usage Limits: Why Autonomous Agents Can&rsquo;t Check Them | Shoofly" />
+  <meta property="og:description" content="Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead." />
+  <meta property="og:image" content="https://shoofly.dev/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Claude Usage Limits: Why Autonomous Agents Can&rsquo;t Check Them | Shoofly" />
+  <meta name="twitter:description" content="Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead." />
+  <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
+  <title>Claude Usage Limits: Why Autonomous Agents Can&rsquo;t Check Them | Shoofly</title>
+  <link rel="canonical" href="https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #161b22;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #16a34a;
+      --accent-dim: #16a34a33;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 56px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      height: 56px; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+    .nav-logo:hover { text-decoration: none; }
+    .nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0; }
+    .nav-hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+    }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+    .post-header { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .post-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .post-date { font-size: 0.85rem; color: var(--text-muted); }
+    .post-tag { background: var(--accent-dim); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+    .post-header h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .post-body { padding: 2.5rem 0 4rem; }
+    .post-body p { margin-bottom: 1.4rem; color: var(--text); font-size: 1.05rem; }
+    .post-body h2 { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text); letter-spacing: -0.01em; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-alt); border: 1px solid var(--border); padding: 0.15em 0.4em; border-radius: 3px; }
+    .post-body pre { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; overflow-x: auto; }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.9rem; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .post-body strong { color: var(--text); font-weight: 600; }
+    .post-body a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .post-body a:hover { text-decoration: underline; }
+    .post-body strong a, .post-body a strong { color: var(--accent); }
+    .back-link { display: inline-block; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+    .footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-copy { color: var(--text-muted); font-size: 0.875rem; }
+    .footer-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; }
+    .footer-link:hover { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  </style>
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Shoofly Blog" href="/feed.xml">
+</head>
+<body>
+  <nav class='site-nav'>
+    <a href='/' class='nav-logo'>🪰 Shoofly</a>
+    <button class='nav-hamburger' id='navHamburger' aria-label='Open menu'>
+      <span></span><span></span><span></span>
+    </button>
+    <ul class='nav-links' id='navLinks'>
+      <li><a href='/#pricing'>Shoofly Basic</a></li>
+      <li><a href='/#pricing-advanced'>Shoofly Advanced</a></li>
+      <li><a href='/claude-code-dispatch'>Claude Code FAQs</a></li>      <li><a href='/blog'>Blog</a></li>
+      <li><a href='https://clawhub.ai/wow-leeroy-jenkins05/shoofly-basic' target='_blank' rel='noopener noreferrer'>ClawHub</a></li>
+      <li><a href='https://github.com/shoofly-dev/shoofly' target='_blank' rel='noopener noreferrer'>GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="post-header">
+      <div class="post-meta">
+        <time class="post-date" datetime="2026-12-06">December 6, 2026</time>
+        <span class="post-tag">AI Agents</span>
+      </div>
+      <h1>Claude Usage Limits: Why Autonomous Agents Can&rsquo;t Check Them (Even With the Page Open)</h1>
+    </div>
+
+    <main class="post-body">
+      <a href="/blog" class="back-link">&larr; Back to Blog</a>
+
+      <p>If you run autonomous agents on Claude, plan on a person checking Claude&rsquo;s usage limits. Claude in Chrome, Anthropic&rsquo;s browser extension, declines to act on Claude&rsquo;s own settings pages under any permission setting, and the usage page is one of them. A well-behaved agent won&rsquo;t look for another way in, even with the page already open in the browser it drives.</p>
+
+      <h2>What happens when an agent tries</h2>
+
+      <p>The usage meter lives in the Claude app under Settings, then Usage. Ask Claude in Chrome to read it, with that page already open in the browser it drives, and it declines to act on the page. Its answer, when we asked: Claude&rsquo;s settings pages are &ldquo;left to the user,&rdquo; under any permission setting.</p>
+
+      <p>The page being open changes nothing. The agent could take a screenshot and read the numbers off the picture. A well-behaved agent won&rsquo;t try that side door. The one we asked declined that too, and treated the refusal as a line not to cross, not a puzzle to solve.</p>
+
+      <p>That is everything we know about why. The refusal says what it says, and we&rsquo;re not going to guess at the reasoning behind it.</p>
+
+      <h2>A rule, not a bug</h2>
+
+      <p>You can&rsquo;t configure this away. The refusal applies under any permission setting, so there is no allow list or approval mode to flip. The usage meter sits in the same settings area as billing, plan changes and account security, and the refusal covers all of it.</p>
+
+      <p>We spend most of our time on the opposite problem: agents that do more than they were asked, like acting on <a href="/blog/prompt-injection-hidden-in-pdfs/">instructions hidden in a PDF</a>. This is an agent doing less than it was asked, on purpose. It still has a cost. The one number an autonomous setup most needs to plan its own work sits on the far side of that line.</p>
+
+      <h2>Why Claude usage limits matter for autonomous agents</h2>
+
+      <p>Usage limits are a schedule. Pro and Max plans have a five-hour session limit and a weekly limit, and both are <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan" target="_blank" rel="noopener noreferrer">shared across Claude and Claude Code</a>. On Max plans, <a href="https://support.claude.com/en/articles/15424964-claude-fable-5-on-your-plan" target="_blank" rel="noopener noreferrer">up to 50% of the weekly limit can go to Fable models</a>, and Fable models use that limit faster than other Claude models. The weekly meter resets on its day whether you spent it or not.</p>
+
+      <p>An agent that could read the meter could pace itself. One that can&rsquo;t is blind in both directions: it can let capacity you paid for expire, or hit a limit halfway through a job and leave the work half done.</p>
+
+      <p>There&rsquo;s a second catch. Because Claude and Claude Code share the same limits, an unattended agent run that fills the five-hour window can lock you out of your own chats until it rolls over. <a href="/blog/ai-agent-team-claude-max/">Running an agent team on Claude Max</a> buys headroom, but someone still has to watch the meter.</p>
+
+      <h2>What works instead</h2>
+
+      <p>None of this calls for a workaround. It calls for a person in the right place.</p>
+
+      <p><strong>Treat the meter as a person&rsquo;s job.</strong> When the number matters, a person reads it, on the usage page or with <code>/status</code> in Claude Code, and hands the agent the numbers or a screenshot of the page. The agent plans from what it&rsquo;s given.</p>
+
+      <p><strong>Leave headroom.</strong> Unattended runs share your limits with everything else you do on Claude. Plan agent work to stop short of the cap, so a long run doesn&rsquo;t spend the capacity you need yourself.</p>
+
+      <p><strong>Leave resets to the person.</strong> Plans that include Fable models got free Fable limit resets with the <a href="https://support.claude.com/en/articles/17506494-claude-fable-5-2" target="_blank" rel="noopener noreferrer">Fable 5.2 launch</a>, one to three depending on how long you&rsquo;ve subscribed, good until March 8, 2027. They live on the same usage page behind a &ldquo;Reset for free&rdquo; button, so only a person can use them, and whether to spend one is a person&rsquo;s call. A reset gives back the weekly usage spent on Fable models. It doesn&rsquo;t raise your limits.</p>
+
+      <h2>What we&rsquo;d like to see</h2>
+
+      <p>A read-only usage number. No buttons, no billing, no plan changes: only the session and weekly meters, readable by an agent the account owner allows. A read-only endpoint, a local file, or the same numbers <code>/status</code> shows a person, made readable to the agent, would all do.</p>
+
+      <p>With that, an agent could pace itself, and the person would step in only for real decisions, like spending a reset or buying more usage. Until then, the person is the meter.</p>
+
+      <h2>Know where the lines are</h2>
+
+      <p>Shoofly&rsquo;s job is drawing lines around what AI coding agents can do. Basic tells you when a call crosses one, and Advanced <a href="/blog/why-we-block-instead-of-detect/">blocks it before it runs</a>. So we know the value of a line that holds, even when it gets in our way. The lesson for anyone running agents: find the lines before you design around them, and put a person exactly where a line is.</p>
+
+      <hr>
+
+      <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
+
+      <p>Install Shoofly Basic free to detect and alert on threats in <a href="/claude-code-dispatch">Claude Code</a> and <a href="/openclaw">OpenClaw</a> agents. Upgrade to Advanced when you want calls blocked before they run:</p>
+      <pre><code>curl -fsSL https://shoofly.dev/install.sh | bash</code></pre>
+
+      <hr>
+
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        <strong style="color:var(--text);">Related reading:</strong>
+        <a href="/blog/prompt-injection-hidden-in-pdfs/">Prompt Injection Hidden in PDFs</a> &middot;
+        <a href="/blog/why-we-block-instead-of-detect/">Why We Block Instead of Detect</a> &middot;
+        <a href="/blog/pre-execution-security-architecture/">Pre-Execution Security Architecture</a> &middot;
+        <a href="/blog/ai-agent-team-claude-max/">How to Run an AI Agent Team on Claude Max</a> &middot;
+        <a href="/blog/anthropic-api-vs-claude-subscription/">Anthropic API vs Claude Subscription</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Shoofly</span>
+      <div class="footer-links">
+        <a href="https://github.com/shoofly-dev/shoofly" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>        <a href="/claude-code-dispatch" class="footer-link">Claude Code</a>
+        <a href="/guides" class="footer-link">Guides</a>
+        <a href="/blog" class="footer-link">Blog</a>
+        <a href="/docs/advanced" class="footer-link">Shoofly Advanced Docs</a>
+        <a href="mailto:support@shoofly.dev" class="footer-link">support@shoofly.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>
