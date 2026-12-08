@@ -194,14 +194,6 @@
           "@type": "Answer",
           "text": "Nobody knows. Q-Day is the informal name for the day a quantum computer can break current public-key encryption. The US GAO wrote in October 2026 that some experts expect it within 10 to 20 years; the Global Risk Institute's 2025 survey put the chance at 28 to 49 percent within 10 years. The deadlines that matter are the ones already set: 2030 and 2035 from NIST, and 2027 for the migrations Anthropic, OpenAI and Cloudflare have promised."
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Shoofly use post-quantum encryption?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, and it does not need to: Shoofly does not encrypt or transmit your data. It runs on your machine, watching your agents' tool calls, and alerts on or blocks writes to key files and credential patterns in outbound calls. Your payment, if you upgrade, is handled by Stripe, which is rolling out post-quantum key exchange on its dashboard and API by the end of 2026."
-        }
       }
     ]
   }
@@ -324,8 +316,8 @@
       </ul>
 
       <h2>Where Shoofly fits</h2>
-      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your own machine. Nothing is sent to a cloud service. Shoofly Basic is free and never blocks: it detects and alerts when an agent writes to <code>~/.ssh</code>, <code>~/.aws</code> or a credential file such as <code>.pem</code>, <code>id_rsa</code> or <code>.env</code>, when an API key, GitHub token, AWS key or private-key header shows up in an outbound POST body or a message to Telegram, Slack or Discord, and when a shell command pipes a key file to <code>curl</code>, <code>nc</code> or <code>wget</code>. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> on OpenClaw: writes to those paths, and shell commands that carry a key or pipe one to the network.</p>
-      <p>Be clear about what Shoofly is not. It does not encrypt anything, and it is not post-quantum anything. It is a tripwire on the one place a harvested key most often comes from these days: an agent handling it carelessly. Payments go through Stripe Checkout, so card numbers never touch us.</p>
+      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your own machine. Nothing is sent to a cloud service. Shoofly Basic is free and detects and alerts when an agent writes to <code>~/.ssh</code>, <code>~/.aws</code> or a credential file such as <code>.pem</code>, <code>id_rsa</code> or <code>.env</code>, when an API key, GitHub token, AWS key or private-key header shows up in an outbound POST body or a message to Telegram, Slack or Discord, and when a shell command pipes a key file to <code>curl</code>, <code>nc</code> or <code>wget</code>. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> on OpenClaw: writes to those paths, and shell commands that carry a key or pipe one to the network.</p>
+      <p>Shoofly is a tripwire on the one place a harvested key most often comes from these days: an agent handling it carelessly. Payments go through Stripe Checkout, so card numbers never touch us.</p>
 
       <h2>Frequently asked questions</h2>
 
@@ -346,13 +338,9 @@
 
       <h3>When is Q-Day?</h3>
       <p>Nobody knows. Q-Day is the informal name for the day a quantum computer can break current public-key encryption. The US GAO wrote in October 2026 that some experts expect it within 10 to 20 years; the Global Risk Institute&rsquo;s 2025 survey put the chance at 28 to 49 percent within 10 years. The deadlines that matter are the ones already set: 2030 and 2035 from NIST, and 2027 for the migrations Anthropic, OpenAI and Cloudflare have promised.</p>
-
-      <h3>Does Shoofly use post-quantum encryption?</h3>
-      <p>No, and it does not need to: Shoofly does not encrypt or transmit your data. It runs on your machine, watching your agents&rsquo; tool calls, and alerts on or blocks writes to key files and credential patterns in outbound calls. Your payment, if you upgrade, is handled by Stripe, which is rolling out post-quantum key exchange on its dashboard and API by the end of 2026.</p>
       <hr>
       <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
-      <p>Install Shoofly Basic free to detect and alert on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Today&rsquo;s installer needs OpenClaw, jq and Node on the machine and tells you if one is missing. Upgrade to Advanced when you want calls blocked before they run:</p>
-      <pre><code>curl -fsSL https://shoofly.dev/install.sh | bash</code></pre>
+      <p>Get Shoofly at <a href="/#pricing">shoofly.dev</a>. Shoofly Basic is free and detects and alerts on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Shoofly Advanced, $5 a month, blocks the matching call before it runs.</p>
       <hr>
       <p style="font-size:0.9rem; color:var(--text-muted);">
         <strong style="color:var(--text);">Related reading:</strong>
