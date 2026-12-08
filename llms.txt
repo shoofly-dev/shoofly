@@ -76,6 +76,7 @@ Rules are open and auditable: https://github.com/shoofly-dev/shoofly
 
 ## Blog
 
+- [Harvest Now, Decrypt Later: Why RSA-2048 Is a Quantum-Era Risk, and Who Already Protects Against It](https://shoofly.dev/blog/harvest-now-decrypt-later/) — Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse.
 - [Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent](https://shoofly.dev/blog/banks-blocking-ai-agents/) — Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank.
 - [Claude Usage Limits: Why Autonomous Agents Can't Check Them (Even With the Page Open)](https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/) — Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead.
 - [Prompt Injection Hidden in PDFs: What Your Agent Reads and You Don't](https://shoofly.dev/blog/prompt-injection-hidden-in-pdfs/) — Attackers hide instructions in PDFs as white, tiny or invisible text. Your AI agent reads them; you don't. How it works, real cases, and how to stop it.

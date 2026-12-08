@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!-- Keyword map:
+     Primary:    harvest now decrypt later
+     Secondary:  is RSA-2048 quantum safe, post-quantum cryptography, Q-Day, how many qubits to break RSA-2048, quantum-safe encryption, ML-KEM
+     URL:        /blog/harvest-now-decrypt-later/
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse." />
+  <meta name="color-scheme" content="dark" />
+  <!-- Social card -->
+  <meta property="og:title" content="Harvest Now, Decrypt Later: Is RSA-2048 Quantum Safe? | Shoofly" />
+  <meta property="og:description" content="Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse." />
+  <meta property="og:image" content="https://shoofly.dev/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shoofly.dev/blog/harvest-now-decrypt-later/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Harvest Now, Decrypt Later: Is RSA-2048 Quantum Safe? | Shoofly" />
+  <meta name="twitter:description" content="Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse." />
+  <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
+  <title>Harvest Now, Decrypt Later: Is RSA-2048 Quantum Safe? | Shoofly</title>
+  <link rel="canonical" href="https://shoofly.dev/blog/harvest-now-decrypt-later/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #161b22;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #16a34a;
+      --accent-dim: #16a34a33;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 56px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      height: 56px; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+    .nav-logo:hover { text-decoration: none; }
+    .nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0; }
+    .nav-hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+    }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+    .post-header { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .post-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .post-date { font-size: 0.85rem; color: var(--text-muted); }
+    .post-tag { background: var(--accent-dim); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+    .post-header h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .post-body { padding: 2.5rem 0 4rem; }
+    .post-body p { margin-bottom: 1.4rem; color: var(--text); font-size: 1.05rem; }
+    .post-body h2 { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text); letter-spacing: -0.01em; }
+    .post-body h3 { font-size: 1.1rem; font-weight: 700; margin: 1.8rem 0 0.75rem; color: var(--text); }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.4rem 1.5rem; }
+    .post-body li { margin-bottom: 0.6rem; font-size: 1.05rem; }
+    .post-body blockquote { border-left: 3px solid var(--accent); margin: 1.5rem 0; padding: 0.25rem 1.25rem; color: var(--text-muted); }
+    .post-body blockquote p { color: var(--text-muted); margin-bottom: 0.75rem; font-size: 1rem; }
+    .post-body blockquote p:last-child { margin-bottom: 0; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-alt); border: 1px solid var(--border); padding: 0.15em 0.4em; border-radius: 3px; }
+    .post-body pre { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; overflow-x: auto; }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.9rem; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .post-body strong { color: var(--text); font-weight: 600; }
+    .post-body a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .post-body a:hover { text-decoration: underline; }
+    .post-body strong a, .post-body a strong { color: var(--accent); }
+    .summary-box { background: var(--bg-alt); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1.25rem 1.5rem; margin: 0 0 2rem; }
+    .summary-box p { margin-bottom: 0.75rem; }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .back-link { display: inline-block; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+    .footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-copy { color: var(--text-muted); font-size: 0.875rem; }
+    .footer-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; }
+    .footer-link:hover { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+    .post-body table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    .post-body th, .post-body td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+    .post-body th { background: var(--bg-alt); }
+    .post-body td a { font-weight: 600; }
+  </style>
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Shoofly Blog" href="/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Harvest Now, Decrypt Later: Why RSA-2048 Is a Quantum-Era Risk, and Who Already Protects Against It",
+    "description": "Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse.",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": {
+      "@type": "Organization",
+      "name": "Shoofly",
+      "url": "https://shoofly.dev/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Shoofly",
+      "url": "https://shoofly.dev/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://shoofly.dev/social-card.png"
+      }
+    },
+    "image": "https://shoofly.dev/social-card.png",
+    "mainEntityOfPage": "https://shoofly.dev/blog/harvest-now-decrypt-later/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is RSA-2048 quantum safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. RSA-2048 is safe against today's classical computers and today's quantum computers, but Shor's algorithm on a large, error-corrected quantum computer would break it. NIST's IR 8547, finalized October 27, 2026, deprecates RSA, ECDSA and EdDSA after 2030 and disallows them after 2035. The replacements are ML-KEM (FIPS 203) for key exchange and ML-DSA (FIPS 204) for signatures."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many qubits does it take to break RSA-2048?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best current estimate is Craig Gidney's May 2025 preprint: fewer than one million noisy physical qubits running for less than a week, assuming a 0.1% gate error rate. The 2019 estimate was 20 million qubits. Preprints in 2026 claim under 100,000 physical qubits, or about 23,000 \"cat qubits,\" with different hardware assumptions, and are not yet peer-reviewed. The largest machines built have between about 100 and a few thousand noisy qubits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Was RSA-2048 broken in November 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The claim began as a rumor on X on November 26, 2026 and was amplified by Elon Musk three days later, with no lab, paper or factored number behind it. The US ONCD, NSA and CISA said on December 2 that disclosures by AI companies \"do not present an immediate and widespread threat\" to cryptography in use, and Anthropic and OpenAI said on December 5 that their researchers found weaknesses in \"some of the cryptography that protects the internet\" that \"have always existed\" and \"aren't an immediate threat to the public,\" without naming the algorithm. Nothing public shows a 2048-bit RSA key factored; the public record stands at RSA-896, factored classically in September 2026."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is AES-256 quantum safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, for practical purposes. NIST's post-quantum FAQ says Grover's algorithm only halves the effective key length, and \"both AES 192 and AES 256 will still be safe for a very long time.\" The quantum problem is the public-key exchange that delivers the AES key, not AES itself."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is ML-KEM?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism) is the post-quantum key exchange standard NIST published as FIPS 203 on August 13, 2024, based on the CRYSTALS-Kyber algorithm. Chrome, Firefox, Apple's operating systems, AWS and OpenSSH 10 use it in hybrid mode alongside an elliptic-curve exchange such as X25519, so a break in either algorithm leaves the connection protected by the other."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is Q-Day?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Nobody knows. Q-Day is the informal name for the day a quantum computer can break current public-key encryption. The US GAO wrote in October 2026 that some experts expect it within 10 to 20 years; the Global Risk Institute's 2025 survey put the chance at 28 to 49 percent within 10 years. The deadlines that matter are the ones already set: 2030 and 2035 from NIST, and 2027 for the migrations Anthropic, OpenAI and Cloudflare have promised."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Shoofly use post-quantum encryption?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, and it does not need to: Shoofly does not encrypt or transmit your data. It runs on your machine, watching your agents' tool calls, and alerts on or blocks writes to key files and credential patterns in outbound calls. Your payment, if you upgrade, is handled by Stripe, which is rolling out post-quantum key exchange on its dashboard and API by the end of 2026."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class='site-nav'>
+    <a href='/' class='nav-logo'>🪰 Shoofly</a>
+    <button class='nav-hamburger' id='navHamburger' aria-label='Open menu'>
+      <span></span><span></span><span></span>
+    </button>
+    <ul class='nav-links' id='navLinks'>
+      <li><a href='/#pricing'>Shoofly Basic</a></li>
+      <li><a href='/#pricing-advanced'>Shoofly Advanced</a></li>
+      <li><a href='/claude-code-dispatch'>Claude Code FAQs</a></li>      <li><a href='/blog'>Blog</a></li>
+      <li><a href='https://clawhub.ai/wow-leeroy-jenkins05/shoofly-basic' target='_blank' rel='noopener noreferrer'>ClawHub</a></li>
+      <li><a href='https://github.com/shoofly-dev/shoofly' target='_blank' rel='noopener noreferrer'>GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="post-header">
+      <div class="post-meta">
+        <time class="post-date" datetime="2026-12-07">December 7, 2026</time>
+        <span class="post-tag">AI Agents</span>
+      </div>
+      <h1>Harvest Now, Decrypt Later: Why RSA-2048 Is a Quantum-Era Risk, and Who Already Protects Against It</h1>
+    </div>
+
+    <main class="post-body">
+      <a href="/blog" class="back-link">&larr; Back to Blog</a>
+
+      <div class="summary-box">
+        <p><strong>The short answer.</strong> No, RSA-2048 was not cracked last week, and no quantum computer can break it today. The real problem is slower and more certain. Anyone who records encrypted traffic now can keep it and open it when a large enough quantum computer exists. Governments call this harvest now, decrypt later. NIST finalized the dates in October: RSA and elliptic-curve cryptography are deprecated after 2030 and disallowed after 2035. Apple, Google, Signal, Cloudflare, AWS, Microsoft and Stripe already ship, or are rolling out, post-quantum protection.</p>
+        <p>If you run AI agents with tools, the sharpest version of this risk is not a future quantum computer. It is a key your agent reads or sends today. A harvested key needs no decrypting at all.</p>
+      </div>
+
+      <h2>What happened in the last ten days</h2>
+      <p>On November 26, an app developer <a href="https://x.com/franzbruckhoff/status/2125947141730251005" target="_blank" rel="noopener noreferrer">posted on X</a>: &ldquo;There are rumors that one of the frontier labs cracked 2048-bit RSA.&rdquo; On November 29, Elon Musk <a href="https://x.com/elonmusk/status/2127095392907248028" target="_blank" rel="noopener noreferrer">replied</a>: &ldquo;I&rsquo;ve heard this from a few people.&rdquo; No lab was named, no paper appeared, and no factored 2048-bit number has been published since. The largest RSA challenge number anyone has factored in public is still <a href="https://saweis.net/posts/rsa-896.html" target="_blank" rel="noopener noreferrer">RSA-896</a>, done in September 2026 with the classical number field sieve on a fleet of up to 2,048 GPUs over ten days. Its author&rsquo;s own note: &ldquo;It does not impact the security of deployed RSA-2048 keys.&rdquo;</p>
+      <p>On November 30, Anthropic published a set of theoretical papers on lattice cryptography, the math behind the new post-quantum standards. Its own <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener noreferrer">README</a> says: &ldquo;The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.&rdquo; <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener noreferrer">Cloudflare</a> read the papers and wrote on December 1: &ldquo;This research is purely theoretical, and does not impact the security of deployed cryptosystems.&rdquo; The UK&rsquo;s <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research" target="_blank" rel="noopener noreferrer">NCSC</a> said the same day that it &ldquo;does not represent a threat to the standardised and deployed lattice-based post-quantum cryptography,&rdquo; and <a href="https://www.nist.gov/node/1924576" target="_blank" rel="noopener noreferrer">NIST</a> said on December 3 that it &ldquo;remains confident in the security of our post-quantum cryptography standards.&rdquo;</p>
+      <p>Then the governments spoke about something else. On December 2 the US Office of the National Cyber Director, NSA and CISA issued a <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener noreferrer">joint statement</a>: &ldquo;Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography.&rdquo; The same day the <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA advised</a> owners of national security systems &ldquo;to immediately accelerate the transition to post-quantum cryptography,&rdquo; the <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">NCSC</a> asked for &ldquo;urgent action&rdquo; with the highest-priority work done by January 1, 2031, and nine companies (Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle) signed a <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">two-sentence statement</a> backing the US guidance &ldquo;to accelerate the migration as soon as possible.&rdquo; Germany&rsquo;s BSI <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html" target="_blank" rel="noopener noreferrer">followed on December 3</a>: no immediate, large-scale threat to methods in standard use, and high-risk use cases should move to quantum-safe methods as early as possible.</p>
+      <p>On December 5, <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">Anthropic and OpenAI</a> explained what the government had referred to: &ldquo;while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet.&rdquo; The weaknesses &ldquo;are in the underlying mathematics and have always existed,&rdquo; they &ldquo;do not affect NIST&rsquo;s post-quantum standards and they aren&rsquo;t an immediate threat to the public,&rdquo; they are unrelated to the lattice papers, and both companies are moving their own migrations &ldquo;from several years out to the first half of 2027.&rdquo;</p>
+      <p>None of the statements names the affected algorithm, and nothing public shows RSA-2048 broken. What the week did show is how little slack is left in the timeline. NIST now says it &ldquo;will soon release a revised and more aggressive deprecation timeline.&rdquo; Which brings us to the problem that was already there before the rumor.</p>
+
+      <h2>What harvest now, decrypt later means</h2>
+      <p>Harvest now, decrypt later (HNDL) is the practice of recording encrypted data today and storing it until it can be decrypted, most often by a future quantum computer. <a href="https://www.europol.europa.eu/publications-events/publications/harvest-now-decrypt-later" target="_blank" rel="noopener noreferrer">Europol</a>, in a report with Universidad Carlos III de Madrid published October 7, 2026, puts it plainly: &ldquo;The HNDL threat is real. It involves collecting and storing encrypted data today, with the expectation of decrypting it in the future using advanced computational methods or quantum computers. This threat does not require the attacker to have a quantum computer today.&rdquo;</p>
+      <p>The US agencies have warned about it for years. A 2023 <a href="https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography" target="_blank" rel="noopener noreferrer">factsheet from CISA, NSA and NIST</a> says &ldquo;cyber threat actors could be targeting data today that would still require protection in the future (or in other words, has a long secrecy lifetime), using a catch now, break later or harvest now, decrypt later operation.&rdquo; The June 2026 <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" target="_blank" rel="noopener noreferrer">Executive Order 14412</a> names &ldquo;the risk of adversaries collecting United States information now, and decrypting it later once large-scale quantum computers are operational.&rdquo; And NIST&rsquo;s <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">IR 8547</a>, finalized October 27, 2026: &ldquo;Encrypted data remains at risk because of the &lsquo;harvest now, decrypt later&rsquo; threat in which adversaries collect encrypted data now with the goal of decrypting it once quantum technology matures.&rdquo;</p>
+      <p>Is anyone doing it? Europol is careful: &ldquo;Although there is currently no clear evidence that HNDL is being systematically exploited at scale, past cyber incidents involving the exfiltration of encrypted data from high-value organisations suggest that the prerequisites for future decryption may already be in place.&rdquo; The storage half of the attack is passive. There is nothing to detect.</p>
+      <p>Who should care most? Data that still matters in ten or fifteen years: Europol lists &ldquo;government communications, health records and intellectual property.&rdquo; Add anything under a long NDA, source code, legal files, and the credentials and identities inside them.</p>
+
+      <h2>What RSA-2048 protects, and why a quantum computer changes the math</h2>
+      <p>RSA and elliptic-curve cryptography do the two public-key jobs the internet runs on. They agree a secret key between two parties who have never met (the TLS handshake when your browser opens a site, the SSH handshake when you log in to a server, the key exchange in PGP), and they sign things (certificates, software updates, commits). Both rest on math problems that are hard for ordinary computers: factoring large numbers, or the discrete logarithm.</p>
+      <p>A quantum computer running Shor&rsquo;s algorithm solves both problems efficiently. The 2022 US national security memorandum <a href="https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2022/05/04/national-security-memorandum-on-promoting-united-states-leadership-in-quantum-computing-while-mitigating-risks-to-vulnerable-cryptographic-systems/" target="_blank" rel="noopener noreferrer">NSM-10</a> states it without hedging: a &ldquo;cryptanalytically relevant quantum computer (CRQC)&rdquo; of sufficient size &ldquo;will be capable of breaking much of the public-key cryptography used on digital systems across the United States and around the world.&rdquo;</p>
+      <p>Two details matter for the harvest threat.</p>
+      <p><strong>It is about key exchange, not signatures.</strong> A recording of today&rsquo;s traffic is dangerous because the key exchange inside it can be solved later, which unlocks the session. A signature forged in 2036 cannot change what was signed in 2026. That is why NIST&rsquo;s IR 8547 says the harvest threat &ldquo;needs to be considered when determining a migration timeline for the key-establishment scheme,&rdquo; and why key exchange is what Chrome, Apple, Cloudflare and OpenSSH moved first.</p>
+      <p><strong>Symmetric encryption is fine.</strong> The data itself is encrypted with AES; only the key exchange is quantum-vulnerable. <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs" target="_blank" rel="noopener noreferrer">NIST&rsquo;s FAQ</a>: Grover&rsquo;s algorithm gives a quantum computer only a quadratic speedup on brute force, and &ldquo;the known difficulty of parallelizing Grover&rsquo;s algorithm suggests that both AES 192 and AES 256 will still be safe for a very long time.&rdquo; Europol recommends moving from AES-128 to AES-256 as a precaution.</p>
+      <p>There is one more wrinkle Europol spells out, and it is the bridge to AI agents. In TLS 1.2, &ldquo;if the TLS session used a non-forward secrecy key exchange (RSA or other static modes), then obtaining the server&rsquo;s private key can be enough to decrypt past recorded TLS 1.2 sessions.&rdquo; No quantum computer needed. Only the key.</p>
+
+      <h2>How many qubits does it take, and how far away is that?</h2>
+      <p>The estimates have dropped by a factor of twenty in six years, and the preprints keep coming.</p>
+      <ul>
+        <li><strong>2019:</strong> Gidney and Ekerå estimated that factoring a 2048-bit RSA integer would take &ldquo;8 hours using 20 million noisy qubits&rdquo; (<a href="https://arxiv.org/abs/1905.09749" target="_blank" rel="noopener noreferrer">arXiv 1905.09749</a>).</li>
+        <li><strong>May 2025:</strong> Craig Gidney, at Google Quantum AI, cut that to &ldquo;less than a week by a quantum computer with less than a million noisy qubits&rdquo; (<a href="https://arxiv.org/abs/2505.15917" target="_blank" rel="noopener noreferrer">arXiv 2505.15917</a>), with the same assumptions: a 0.1% gate error rate, a surface code cycle of one microsecond. Google&rsquo;s own <a href="https://blog.google/security/tracking-cost-of-quantum-factori/" target="_blank" rel="noopener noreferrer">summary</a> called it &ldquo;a 20-fold decrease in the number of qubits from our previous estimate.&rdquo;</li>
+        <li><strong>2026, preprints only:</strong> Iceberg Quantum claimed &ldquo;fewer than one hundred thousand physical qubits&rdquo; with a new error-correction architecture (<a href="https://arxiv.org/abs/2602.11457" target="_blank" rel="noopener noreferrer">arXiv 2602.11457</a>, February). Alice &amp; Bob estimated &ldquo;about 23 000 cat qubits and 3.14 days&rdquo; on their own hardware model (<a href="https://arxiv.org/abs/2610.37839" target="_blank" rel="noopener noreferrer">arXiv 2610.37839</a>, October). Two November papers trimmed the gate counts further (<a href="https://arxiv.org/abs/2611.08907" target="_blank" rel="noopener noreferrer">arXiv 2611.08907</a>, <a href="https://arxiv.org/abs/2611.31158" target="_blank" rel="noopener noreferrer">arXiv 2611.31158</a>). None of these is peer-reviewed yet, and each assumes hardware that does not exist.</li>
+      </ul>
+      <p>Against that, the machines that do exist. Google&rsquo;s <a href="https://blog.google/technology/research/google-willow-quantum-chip/" target="_blank" rel="noopener noreferrer">Willow</a> has 105 qubits. Quantinuum&rsquo;s <a href="https://quantinuum.com/press-releases/quantinuum-announces-commercial-launch-of-new-helios-quantum-computer-that-offers-unprecedented-accuracy-to-enable-generative-quantum-ai-genqai" target="_blank" rel="noopener noreferrer">Helios</a> has 98. IBM&rsquo;s <a href="https://www.ibm.com/quantum/blog/quantum-roadmap-2033" target="_blank" rel="noopener noreferrer">Condor</a> reached 1,121 in 2023, and its <a href="https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality,-with-plans-to-scale-beyond-1,000-qubits-in-2027" target="_blank" rel="noopener noreferrer">Nighthawk r3</a>, announced November 11, 2026, &ldquo;is designed to support 10,000 quantum operations on 520 programmable qubits, with 2,034 total physical qubits,&rdquo; with a linked system of &ldquo;more than 1,000 qubits&rdquo; planned for 2027. Caltech trapped <a href="https://www.pma.caltech.edu/news/caltech-team-sets-record-with-6100-qubit-array" target="_blank" rel="noopener noreferrer">6,100 neutral atoms</a> in a grid. All of these are physical, noisy qubits. The estimates above need hundreds of thousands to a million of them, running error correction for days without a fault. Error correction is improving fast (<a href="https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029" target="_blank" rel="noopener noreferrer">Quantinuum</a> reported a logical fidelity of 99.9995% in October 2026), but nobody has a machine within two orders of magnitude of the job.</p>
+      <p>So when? The US Government Accountability Office <a href="https://files.gao.gov/reports/GAO-27-108740/index.html" target="_blank" rel="noopener noreferrer">wrote in October 2026</a>: &ldquo;Today&rsquo;s quantum computers cannot yet break this cryptography,&rdquo; while &ldquo;some experts predict that a quantum computer capable of breaking certain cryptography may be developed within the next 10 to 20 years.&rdquo; The Global Risk Institute&rsquo;s <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" target="_blank" rel="noopener noreferrer">2025 expert survey</a> of 26 researchers put a cryptographically relevant quantum computer at &ldquo;quite possible (28-49%) within the next 10 years, and likely (51-70%) in the next 15.&rdquo; That unspecified day has a name: <a href="https://www.ibm.com/think/insights/prepare-your-organization-for-q-day" target="_blank" rel="noopener noreferrer">IBM</a> defines Q-Day as &ldquo;a looming, unspecified date when quantum computers become powerful enough to break current public-key encryption.&rdquo;</p>
+      <p>Europol&rsquo;s take on the timing question is the useful one: &ldquo;a definite timeline is less important than it seems.&rdquo; If your data must stay secret past the date, whatever it is, the recording made today is already a liability.</p>
+
+      <h2>The deadlines, from the people who set them</h2>
+      <ul>
+        <li><strong>NIST, October 27, 2026 (final):</strong> &ldquo;NIST will deprecate quantum-vulnerable public-key cryptography after 2030 and disallow its use under NIST standards and guidelines after 2035.&rdquo; The table in <a href="https://csrc.nist.gov/pubs/ir/8547/final" target="_blank" rel="noopener noreferrer">IR 8547</a> lists RSA, ECDSA and EdDSA at 112 bits of security and above as &ldquo;Deprecated after 2030. Disallowed after 2035.&rdquo; The final version is stricter than the 2024 draft, which had only deprecated the smallest parameter sets in 2030.</li>
+        <li><strong>US federal systems:</strong> Executive Order 14412 requires high-value and high-impact systems to use post-quantum cryptography &ldquo;for key establishment by December 31, 2030, and for digital signatures by December 31, 2031.&rdquo;</li>
+        <li><strong>US national security systems (<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank" rel="noopener noreferrer">NSA</a> CNSA 2.0):</strong> new acquisitions must be CNSA 2.0 compliant from January 1, 2027, and &ldquo;By December 31, 2031, CNSA 2.0 algorithms are mandated for use&rdquo; (CNSA 2.0 FAQ, version 2.2, October 2026).</li>
+        <li><strong>United Kingdom (<a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines" target="_blank" rel="noopener noreferrer">NCSC</a>):</strong> discovery and a plan by 2028, highest-priority migration by 2031, and &ldquo;Complete migration to PQC of all your systems, services and products&rdquo; by 2035.</li>
+        <li><strong>European Union (<a href="https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">Commission roadmap</a>):</strong> &ldquo;All Member States should start transitioning to PQC by the end of 2026,&rdquo; with high-risk use cases done &ldquo;no later than by the end of 2030.&rdquo;</li>
+      </ul>
+      <p>The replacements are standard. NIST published <a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener noreferrer">FIPS 203</a> (ML-KEM, for key exchange), <a href="https://csrc.nist.gov/pubs/fips/204/final" target="_blank" rel="noopener noreferrer">FIPS 204</a> (ML-DSA, for signatures) and FIPS 205 (SLH-DSA) on <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards" target="_blank" rel="noopener noreferrer">August 13, 2024</a>, &ldquo;ready for immediate use.&rdquo; FIPS 203 says ML-KEM &ldquo;is believed to be secure, even against adversaries who possess a quantum computer.&rdquo; In March 2025 NIST picked <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" target="_blank" rel="noopener noreferrer">HQC</a> as &ldquo;a backup defense in case quantum computers are someday able to crack ML-KEM.&rdquo;</p>
+
+      <h2>Who already ships post-quantum encryption</h2>
+      <p>Most of this already happened, quietly, in software you use. In each case the words are the company&rsquo;s own.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Who</th><th>What shipped</th><th>Since</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://blog.google/chromium/advancing-our-amazing-bet-on-asymmetric/" target="_blank" rel="noopener noreferrer">Google Chrome</a></td><td>Hybrid post-quantum key exchange &ldquo;enabled &hellip; by default for TLS 1.3 and QUIC on all desktop Chrome platforms as of Chrome 124&rdquo;; moved to <a href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html" target="_blank" rel="noopener noreferrer">ML-KEM in Chrome 131</a></td><td>2024 (Chrome 124, then 131)</td></tr>
+          <tr><td><a href="https://security.apple.com/blog/imessage-pq3/" target="_blank" rel="noopener noreferrer">Apple iMessage</a></td><td>PQ3, &ldquo;a groundbreaking post-quantum cryptographic protocol,&rdquo; built explicitly against &ldquo;Harvest Now, Decrypt Later&rdquo;</td><td>February 2024 (iOS 17.4)</td></tr>
+          <tr><td><a href="https://support.apple.com/guide/security/secc7c82e533/web" target="_blank" rel="noopener noreferrer">Apple operating systems</a></td><td>Quantum-secure TLS in URLSession and Network framework in iOS 26, iPadOS 26, macOS 26, tvOS 26 and watchOS 26: &ldquo;These APIs enable it by default for all systems services and apps that use them.&rdquo;</td><td>iOS 26 (announced June 2025)</td></tr>
+          <tr><td><a href="https://signal.org/blog/pqxdh/" target="_blank" rel="noopener noreferrer">Signal</a></td><td>PQXDH key agreement, then the <a href="https://signal.org/blog/spqr/" target="_blank" rel="noopener noreferrer">Sparse Post Quantum Ratchet</a> (&ldquo;Triple Ratchet&rdquo;)</td><td>September 2023; October 2025</td></tr>
+          <tr><td><a href="https://blog.cloudflare.com/post-quantum-for-all/" target="_blank" rel="noopener noreferrer">Cloudflare</a></td><td>Post-quantum key agreement on &ldquo;all websites and APIs served through Cloudflare,&rdquo; &ldquo;on by default.&rdquo; As of <a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener noreferrer">December 1, 2026</a>, &ldquo;73% of human traffic to Cloudflare is post-quantum encrypted,&rdquo; and the company now plans to be <a href="https://blog.cloudflare.com/project-quantum-leap/" target="_blank" rel="noopener noreferrer">fully post-quantum in 2027</a></td><td>October 2022</td></tr>
+          <tr><td><a href="https://aws.amazon.com/blogs/security/ml-kem-post-quantum-tls-now-supported-in-aws-kms-acm-and-secrets-manager/" target="_blank" rel="noopener noreferrer">AWS</a></td><td>ML-KEM hybrid key agreement on KMS, ACM and Secrets Manager endpoints, to &ldquo;protect against future harvest now, decrypt later threats&rdquo;; by <a href="https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/" target="_blank" rel="noopener noreferrer">December 2, 2026</a> &ldquo;a significant majority of our API endpoints&rdquo;</td><td>April 2025</td></tr>
+          <tr><td><a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/post-quantum-cryptography-comes-to-windows-insiders-and-linux/4413803" target="_blank" rel="noopener noreferrer">Microsoft</a></td><td>ML-KEM and ML-DSA in Windows&rsquo; cryptography APIs; the whole company is now <a href="https://www.microsoft.com/en-us/security/blog/2026/06/30/microsoft-advances-quantum-safe-security-as-the-risk-timeline-shifts/" target="_blank" rel="noopener noreferrer">targeting 2029</a> to &ldquo;transition products and services to PQC&rdquo;</td><td>May 2025</td></tr>
+          <tr><td><a href="https://www.openssh.org/txt/release-10.0" target="_blank" rel="noopener noreferrer">OpenSSH 10.0</a></td><td>&ldquo;the hybrid post-quantum algorithm mlkem768x25519-sha256 is now used by default for key agreement&rdquo;</td><td>April 2025</td></tr>
+          <tr><td><a href="https://openssl-library.org/post/2025-04-08-openssl-35-final-release/" target="_blank" rel="noopener noreferrer">OpenSSL 3.5</a></td><td>&ldquo;Support for PQC algorithms (ML-KEM, ML-DSA and SLH-DSA)&rdquo;</td><td>April 2025</td></tr>
+          <tr><td><a href="https://www.mozilla.org/en-US/firefox/132.0/releasenotes/" target="_blank" rel="noopener noreferrer">Firefox</a></td><td>Post-quantum key exchange for TLS 1.3 since Firefox 132; Mozilla says <a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/" target="_blank" rel="noopener noreferrer">52% of Firefox TLS handshakes</a> are protected</td><td>October 2024</td></tr>
+          <tr><td><a href="https://engineering.fb.com/2024/05/22/security/post-quantum-readiness-tls-pqr-meta/" target="_blank" rel="noopener noreferrer">Meta</a></td><td>&ldquo;post-quantum hybrid key exchange for most internal service communication&rdquo;</td><td>May 2024</td></tr>
+          <tr><td><a href="https://github.blog/engineering/platform-security/post-quantum-security-for-ssh-access-on-github/" target="_blank" rel="noopener noreferrer">GitHub</a></td><td>Post-quantum SSH key exchange for Git access</td><td>September 2025</td></tr>
+          <tr><td><a href="https://news.zoom.com/post-quantum-e2ee/" target="_blank" rel="noopener noreferrer">Zoom</a>, <a href="https://proton.me/blog/introducing-post-quantum-encryption" target="_blank" rel="noopener noreferrer">Proton Mail</a>, <a href="https://1password.com/blog/post-quantum-cryptography" target="_blank" rel="noopener noreferrer">1Password</a></td><td>Post-quantum end-to-end meetings; post-quantum keys for new encrypted mail on all plans; hybrid post-quantum key exchange for web app connections</td><td>2024 to 2026</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Stripe.</strong> On December 3, 2026, Stripe published its <a href="https://stripe.com/blog/pqc" target="_blank" rel="noopener noreferrer">own post</a>: &ldquo;Many of Stripe&rsquo;s internal systems already use PQC, and we are working to expand PQC adoption across our services and partners.&rdquo; It &ldquo;expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026,&rdquo; and notes that &ldquo;Most modern operating systems, browsers, and cryptographic libraries automatically use PQC, so these protections will apply for many users, with no changes to Stripe integrations.&rdquo; Stripe&rsquo;s <a href="https://docs.stripe.com/security" target="_blank" rel="noopener noreferrer">security documentation</a> also says card numbers &ldquo;are encrypted at rest with AES-256,&rdquo; which, per the NIST FAQ above, is the part a quantum computer does not threaten.</p>
+      <p>Notice what every row has in common: key exchange went first, in hybrid mode (the new algorithm combined with the old one), and the user did nothing. If your browser, phone and SSH client are current, your own traffic is already mostly covered. The traffic your tools and agents generate is a different story.</p>
+
+      <h2>Why AI agents that leak keys make it worse</h2>
+      <p>Harvest now, decrypt later is a bet on future compute. A leaked key needs no future. And agents with tools handle keys all day: they read <code>.env</code> files, open <code>~/.ssh</code> and <code>~/.aws</code>, paste tokens into commands, and send things to the network as part of doing their job.</p>
+      <p>The numbers from 2026 are not small. GitGuardian&rsquo;s <a href="https://blog.gitguardian.com/the-state-of-secrets-sprawl-2026-pr/" target="_blank" rel="noopener noreferrer">State of Secrets Sprawl 2026</a> found that commits made with an AI coding assistant leaked secrets at twice the baseline rate (&ldquo;Claude Code-assisted commits leaked secrets at ~3.2%, 2× the baseline&rdquo;) and counted &ldquo;24,008 unique secrets exposed in MCP configuration files.&rdquo; In November alone: <a href="https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026" target="_blank" rel="noopener noreferrer">Together AI</a> disclosed that &ldquo;an AI coding agent committed a credential that provided access to the private Hugging Face repository,&rdquo; which led to customer prompts being downloaded; <a href="https://cursor.com/blog/security-incident-update" target="_blank" rel="noopener noreferrer">Cursor</a> reported traces that &ldquo;contained credentials that had not been redacted&rdquo;; and <a href="https://brandefense.io/odin-research/blog/ai-coding-agents-are-leaking-keys-through-open-file-servers/" target="_blank" rel="noopener noreferrer">Brandefense</a> &ldquo;found 112 servers exposing hidden AI agent folders over plain HTTP; 100 hold real user files,&rdquo; from Claude Code, Codex CLI, Cursor, OpenClaw and Hermes Agent. We wrote about the pattern in <a href="/blog/env-secrets-leaking/">AI Coding Agents Are Leaking Your Secrets</a>.</p>
+      <p>Put the two threats side by side and the agent problem gets worse in three ways.</p>
+      <ol>
+        <li><strong>A harvested private key opens harvested traffic now.</strong> Europol&rsquo;s sentence above is the whole point: for any session that used static RSA key exchange, and for SSH and PGP keys that are reused for years, the server or user private key is the decryption key for every recording. An agent that copies <code>id_rsa</code> into a log, a commit or a chat message has done the quantum computer&rsquo;s work for free.</li>
+        <li><strong>API keys and tokens are the plaintext.</strong> Nothing about a Stripe secret key, an AWS access key or a GitHub token needs decrypting. They are the thing attackers would have waited years to get, handed over in a tool call.</li>
+        <li><strong>Agents make more recordable traffic.</strong> An agent running overnight makes thousands of connections you did not watch. Each one that still negotiates a classical key exchange (an old SSH client, an internal service pinned to TLS 1.2 with RSA, a library that has not been updated) is a recording that becomes readable later.</li>
+      </ol>
+      <p>What to do about it, in order of payoff:</p>
+      <ul>
+        <li><strong>Keep secrets out of the agent&rsquo;s reach.</strong> Run agents as a separate user, keep <code>~/.ssh</code>, <code>~/.aws</code> and <code>.env</code> files out of the directories they work in, and inject short-lived tokens instead of long-lived keys. <a href="/blog/securing-claude-code-best-practices/">Securing Claude Code</a> walks through the setup.</li>
+        <li><strong>Treat anything an agent has read as exposed.</strong> Rotate it. The GitGuardian and Brandefense findings are full of keys that were still valid when found.</li>
+        <li><strong>Turn on post-quantum where it is a switch.</strong> Update OpenSSH to 10.0 or later and it is the default. Keep browsers and operating systems current (Chrome, Firefox and Apple&rsquo;s 26 releases all do it). If your site is behind Cloudflare, it is already on. Check that libraries your agents call out with are new enough to negotiate ML-KEM.</li>
+        <li><strong>Enforce forward secrecy and kill old TLS.</strong> Europol&rsquo;s advice for high-risk organizations: &ldquo;Immediately disable TLS 1.0/1.1 and other outdated cryptographic protocols and enforce forward secrecy.&rdquo; TLS 1.3 only supports forward-secret key exchange.</li>
+        <li><strong>Inventory where RSA and elliptic curves still live.</strong> NCSC wants discovery done by 2028. CISA, NSA and Australia&rsquo;s ACSC published <a href="https://www.cisa.gov/resources-tools/resources/post-quantum-questions-ask-your-vendors" target="_blank" rel="noopener noreferrer">questions to ask your vendors</a> on November 5, 2026.</li>
+        <li><strong>Give the agent a rule it cannot talk itself out of.</strong> A hook that refuses writes to key paths and refuses network calls carrying a credential pattern catches the common mistakes before they leave the machine. <a href="/blog/claude-code-hooks-explained/">Claude Code Hooks Explained</a> shows how a PreToolUse hook does this.</li>
+      </ul>
+
+      <h2>Where Shoofly fits</h2>
+      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your own machine. Nothing is sent to a cloud service. Shoofly Basic is free and never blocks: it detects and alerts when an agent writes to <code>~/.ssh</code>, <code>~/.aws</code> or a credential file such as <code>.pem</code>, <code>id_rsa</code> or <code>.env</code>, when an API key, GitHub token, AWS key or private-key header shows up in an outbound POST body or a message to Telegram, Slack or Discord, and when a shell command pipes a key file to <code>curl</code>, <code>nc</code> or <code>wget</code>. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> on OpenClaw: writes to those paths, and shell commands that carry a key or pipe one to the network.</p>
+      <p>Be clear about what Shoofly is not. It does not encrypt anything, and it is not post-quantum anything. It is a tripwire on the one place a harvested key most often comes from these days: an agent handling it carelessly. Payments go through Stripe Checkout, so card numbers never touch us.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Is RSA-2048 quantum safe?</h3>
+      <p>No. RSA-2048 is safe against today&rsquo;s classical computers and today&rsquo;s quantum computers, but Shor&rsquo;s algorithm on a large, error-corrected quantum computer would break it. NIST&rsquo;s IR 8547, finalized October 27, 2026, deprecates RSA, ECDSA and EdDSA after 2030 and disallows them after 2035. The replacements are ML-KEM (FIPS 203) for key exchange and ML-DSA (FIPS 204) for signatures.</p>
+
+      <h3>How many qubits does it take to break RSA-2048?</h3>
+      <p>The best current estimate is Craig Gidney&rsquo;s May 2025 preprint: fewer than one million noisy physical qubits running for less than a week, assuming a 0.1% gate error rate. The 2019 estimate was 20 million qubits. Preprints in 2026 claim under 100,000 physical qubits, or about 23,000 &ldquo;cat qubits,&rdquo; with different hardware assumptions, and are not yet peer-reviewed. The largest machines built have between about 100 and a few thousand noisy qubits.</p>
+
+      <h3>Was RSA-2048 broken in November 2026?</h3>
+      <p>No. The claim began as a rumor on X on November 26, 2026 and was amplified by Elon Musk three days later, with no lab, paper or factored number behind it. The US ONCD, NSA and CISA said on December 2 that disclosures by AI companies &ldquo;do not present an immediate and widespread threat&rdquo; to cryptography in use, and Anthropic and OpenAI said on December 5 that their researchers found weaknesses in &ldquo;some of the cryptography that protects the internet&rdquo; that &ldquo;have always existed&rdquo; and &ldquo;aren&rsquo;t an immediate threat to the public,&rdquo; without naming the algorithm. Nothing public shows a 2048-bit RSA key factored; the public record stands at RSA-896, factored classically in September 2026.</p>
+
+      <h3>Is AES-256 quantum safe?</h3>
+      <p>Yes, for practical purposes. NIST&rsquo;s post-quantum FAQ says Grover&rsquo;s algorithm only halves the effective key length, and &ldquo;both AES 192 and AES 256 will still be safe for a very long time.&rdquo; The quantum problem is the public-key exchange that delivers the AES key, not AES itself.</p>
+
+      <h3>What is ML-KEM?</h3>
+      <p>ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism) is the post-quantum key exchange standard NIST published as FIPS 203 on August 13, 2024, based on the CRYSTALS-Kyber algorithm. Chrome, Firefox, Apple&rsquo;s operating systems, AWS and OpenSSH 10 use it in hybrid mode alongside an elliptic-curve exchange such as X25519, so a break in either algorithm leaves the connection protected by the other.</p>
+
+      <h3>When is Q-Day?</h3>
+      <p>Nobody knows. Q-Day is the informal name for the day a quantum computer can break current public-key encryption. The US GAO wrote in October 2026 that some experts expect it within 10 to 20 years; the Global Risk Institute&rsquo;s 2025 survey put the chance at 28 to 49 percent within 10 years. The deadlines that matter are the ones already set: 2030 and 2035 from NIST, and 2027 for the migrations Anthropic, OpenAI and Cloudflare have promised.</p>
+
+      <h3>Does Shoofly use post-quantum encryption?</h3>
+      <p>No, and it does not need to: Shoofly does not encrypt or transmit your data. It runs on your machine, watching your agents&rsquo; tool calls, and alerts on or blocks writes to key files and credential patterns in outbound calls. Your payment, if you upgrade, is handled by Stripe, which is rolling out post-quantum key exchange on its dashboard and API by the end of 2026.</p>
+      <hr>
+      <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
+      <p>Install Shoofly Basic free to detect and alert on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Today&rsquo;s installer needs OpenClaw, jq and Node on the machine and tells you if one is missing. Upgrade to Advanced when you want calls blocked before they run:</p>
+      <pre><code>curl -fsSL https://shoofly.dev/install.sh | bash</code></pre>
+      <hr>
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        <strong style="color:var(--text);">Related reading:</strong>
+        <a href="/blog/env-secrets-leaking/">AI Coding Agents Are Leaking Your Secrets</a> &middot; <a href="/blog/securing-claude-code-best-practices/">Securing Claude Code: Best Practices</a> &middot; <a href="/blog/claude-code-hooks-explained/">Claude Code Hooks Explained</a> &middot; <a href="/blog/banks-blocking-ai-agents/">Banks Are Blocking AI Agents</a> &middot; <a href="/blog/why-we-block-instead-of-detect/">Why We Block Instead of Detect</a> &middot; <a href="/blog/ai-agent-security/">AI Agent Security</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Shoofly</span>
+      <div class="footer-links">
+        <a href="https://github.com/shoofly-dev/shoofly" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>        <a href="/claude-code-dispatch" class="footer-link">Claude Code</a>
+        <a href="/guides" class="footer-link">Guides</a>
+        <a href="/blog" class="footer-link">Blog</a>
+        <a href="/docs/advanced" class="footer-link">Shoofly Advanced Docs</a>
+        <a href="mailto:support@shoofly.dev" class="footer-link">support@shoofly.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>

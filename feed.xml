@@ -13,6 +13,13 @@
       <link>https://shoofly.dev/blog/</link>
     </image>
     <item>
+      <title>Harvest Now, Decrypt Later: Why RSA-2048 Is a Quantum-Era Risk, and Who Already Protects Against It</title>
+      <link>https://shoofly.dev/blog/harvest-now-decrypt-later/</link>
+      <guid isPermaLink="true">https://shoofly.dev/blog/harvest-now-decrypt-later/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Traffic recorded today can be decrypted once quantum computers mature. Who ships post-quantum encryption already, and why leaked agent keys make it worse.</description>
+    </item>
+    <item>
       <title>Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent</title>
       <link>https://shoofly.dev/blog/banks-blocking-ai-agents/</link>
       <guid isPermaLink="true">https://shoofly.dev/blog/banks-blocking-ai-agents/</guid>
