@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<!-- Keyword map:
+     Primary:    banks blocking AI agents
+     Secondary:  AI agent bank account, can AI agents access my bank account, Bank of America AI agent liability, Citi AI agent terms, Wells Fargo AI agent
+     URL:        /blog/banks-blocking-ai-agents/
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank." />
+  <meta name="color-scheme" content="dark" />
+  <!-- Social card -->
+  <meta property="og:title" content="Banks Are Blocking AI Agents: What It Means If You Run One | Shoofly" />
+  <meta property="og:description" content="Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank." />
+  <meta property="og:image" content="https://shoofly.dev/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://shoofly.dev/blog/banks-blocking-ai-agents/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Banks Are Blocking AI Agents: What It Means If You Run One | Shoofly" />
+  <meta name="twitter:description" content="Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank." />
+  <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
+  <title>Banks Are Blocking AI Agents: What It Means If You Run One | Shoofly</title>
+  <link rel="canonical" href="https://shoofly.dev/blog/banks-blocking-ai-agents/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #161b22;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #16a34a;
+      --accent-dim: #16a34a33;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 56px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      height: 56px; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; color: var(--accent); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+    .nav-logo:hover { text-decoration: none; }
+    .nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0; }
+    .nav-hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+    }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+    .post-header { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .post-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; }
+    .post-date { font-size: 0.85rem; color: var(--text-muted); }
+    .post-tag { background: var(--accent-dim); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+    .post-header h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .post-body { padding: 2.5rem 0 4rem; }
+    .post-body p { margin-bottom: 1.4rem; color: var(--text); font-size: 1.05rem; }
+    .post-body h2 { font-size: 1.3rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text); letter-spacing: -0.01em; }
+    .post-body h3 { font-size: 1.1rem; font-weight: 700; margin: 1.8rem 0 0.75rem; color: var(--text); }
+    .post-body ul, .post-body ol { margin: 1rem 0 1.4rem 1.5rem; }
+    .post-body li { margin-bottom: 0.6rem; font-size: 1.05rem; }
+    .post-body blockquote { border-left: 3px solid var(--accent); margin: 1.5rem 0; padding: 0.25rem 1.25rem; color: var(--text-muted); }
+    .post-body blockquote p { color: var(--text-muted); margin-bottom: 0.75rem; font-size: 1rem; }
+    .post-body blockquote p:last-child { margin-bottom: 0; }
+    .post-body code { font-family: var(--font-mono); font-size: 0.88em; background: var(--bg-alt); border: 1px solid var(--border); padding: 0.15em 0.4em; border-radius: 3px; }
+    .post-body pre { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; margin: 1.5rem 0; overflow-x: auto; }
+    .post-body pre code { background: none; border: none; padding: 0; font-size: 0.9rem; }
+    .post-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .post-body strong { color: var(--text); font-weight: 600; }
+    .post-body a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .post-body a:hover { text-decoration: underline; }
+    .post-body strong a, .post-body a strong { color: var(--accent); }
+    .summary-box { background: var(--bg-alt); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 6px; padding: 1.25rem 1.5rem; margin: 0 0 2rem; }
+    .summary-box p { margin-bottom: 0.75rem; }
+    .summary-box p:last-child { margin-bottom: 0; }
+    .back-link { display: inline-block; margin-bottom: 2rem; font-size: 0.9rem; color: var(--text-muted); }
+    .back-link:hover { color: var(--accent); }
+    .footer { border-top: 1px solid var(--border); padding: 2rem 0; margin-top: 2rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-copy { color: var(--text-muted); font-size: 0.875rem; }
+    .footer-link { font-size: 0.875rem; color: var(--text-muted); text-decoration: none; }
+    .footer-link:hover { color: var(--accent); }
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  </style>
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Shoofly Blog" href="/feed.xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent",
+    "description": "Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank.",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "author": { "@type": "Organization", "name": "Shoofly", "url": "https://shoofly.dev/" },
+    "publisher": { "@type": "Organization", "name": "Shoofly", "url": "https://shoofly.dev/", "logo": { "@type": "ImageObject", "url": "https://shoofly.dev/social-card.png" } },
+    "image": "https://shoofly.dev/social-card.png",
+    "mainEntityOfPage": "https://shoofly.dev/blog/banks-blocking-ai-agents/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can an AI agent access my bank account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Technically yes, if you give it your username and password or let it drive a browser where you are signed in. But since October 2026 the largest US banks prohibit it. JPMorgan Chase says it does not permit third parties to log in with customers' credentials, Citi says it does not permit third-party AI agents to log in or transact, and Chase, Citi, Wells Fargo and PNC have written into their online banking agreements that you are responsible for what an agent does with your login." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which banks have blocked or restricted AI agents?",
+        "acceptedAnswer": { "@type": "Answer", "text": "JPMorgan Chase (statement Oct 13, 2026; Digital Services Agreement changes effective Oct 27, 2026), Citi (statement Oct 16, 2026; Online User Agreement Section H added November 2026), Charles Schwab (statement Oct 16, 2026), Bank of America (customer email Oct 27, 2026 and a security page), Wells Fargo (Online Access Agreement Section 15, effective Nov 24, 2026) and PNC (Digital Services Agreement, effective Dec 19, 2026)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Am I liable for what my AI agent does in my bank account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The banks' agreements say yes: Citi, Wells Fargo and Chase all treat an agent's actions with your credentials as authorized by you, including mistakes and actions beyond what you asked. Federal Regulation E caps consumer liability for unauthorized electronic transfers at $50 or $500 depending on how fast you report, but it excludes transfers by a person you furnished your access device to, and that exclusion is the gray area. California's consumer protection agency and a US senator have both questioned the banks' terms. None of this is legal advice." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is read-only access for an AI agent allowed?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It depends on the bank and the connection. Chase permits third-party tools, including external AI, to access account data through approved APIs with your authorization. Bank of America offers a secure connection for eligible third-party services that never involves handing over your user ID or password. PNC's new agreement allows agents to receive information only through connection methods PNC makes available and bars them from initiating payments or transfers unless PNC expressly permits it." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I stop Claude Code or OpenClaw from opening my bank's website?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Never give the agent bank credentials or access to a password manager entry for a bank, do not let it drive a browser profile that is signed in to a bank, and add a hook that refuses tool calls naming bank domains. In Claude Code a PreToolUse command hook that exits with code 2 blocks the call before it runs. Shoofly Advanced applies the same before-it-runs blocking to its own threat rules, and Shoofly Basic alerts you when a rule matches." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav class='site-nav'>
+    <a href='/' class='nav-logo'>🪰 Shoofly</a>
+    <button class='nav-hamburger' id='navHamburger' aria-label='Open menu'>
+      <span></span><span></span><span></span>
+    </button>
+    <ul class='nav-links' id='navLinks'>
+      <li><a href='/#pricing'>Shoofly Basic</a></li>
+      <li><a href='/#pricing-advanced'>Shoofly Advanced</a></li>
+      <li><a href='/claude-code-dispatch'>Claude Code FAQs</a></li>      <li><a href='/blog'>Blog</a></li>
+      <li><a href='https://clawhub.ai/wow-leeroy-jenkins05/shoofly-basic' target='_blank' rel='noopener noreferrer'>ClawHub</a></li>
+      <li><a href='https://github.com/shoofly-dev/shoofly' target='_blank' rel='noopener noreferrer'>GitHub</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="post-header">
+      <div class="post-meta">
+        <time class="post-date" datetime="2026-12-07">December 7, 2026</time>
+        <span class="post-tag">AI Agents</span>
+      </div>
+      <h1>Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent</h1>
+    </div>
+
+    <main class="post-body">
+      <a href="/blog" class="back-link">&larr; Back to Blog</a>
+
+      <div class="summary-box">
+        <p><strong>The short answer.</strong> Since October 2026, the largest US banks have said two things to customers. Outside AI agents may not log in with your username and password. And if one does, whatever it does counts as you doing it, including the mistakes. JPMorgan Chase and Citi say they do not permit it. Chase, Citi, Wells Fargo and PNC have written it into their online banking agreements. Bank of America emailed customers to say the same.</p>
+        <p>If you run an agent with tools, the practical conclusion is short: keep it away from your bank, and make that a rule the agent cannot talk itself out of. The steps are below, with a hook you can copy.</p>
+      </div>
+
+      <h2>What the banks said, in their own words</h2>
+
+      <p>This moved fast, so here it is in order, with dates and the banks&rsquo; own text wherever we could read it at the source.</p>
+
+      <h3>October 13: JPMorgan Chase draws the line</h3>
+
+      <p>On the bank&rsquo;s third-quarter earnings call, CEO Jamie Dimon told analysts the bank would not let outside agents in. <a href="https://www.cnbc.com/2026/10/13/jpmorgan-ai-agents-account-access.html" target="_blank" rel="noopener noreferrer">CNBC quoted him</a>: &ldquo;You don&rsquo;t want rogue agents, and it could be thousands of them.&rdquo; And for customers using them anyway: &ldquo;They should understand there&rsquo;s a liability transfer.&rdquo; A spokeswoman put the policy plainly: &ldquo;Because it is not safe, we do not permit third parties to access accounts by obtaining customers&rsquo; banking credentials and logging in on their behalf.&rdquo; CNBC reported there was no timeline for letting agents interact with accounts directly.</p>
+
+      <h3>October 16: Citi and Charles Schwab say they block too</h3>
+
+      <p>Three days later, Citi said it does not permit &ldquo;third-party AI agents or assistants to log into a customer&rsquo;s account or transact directly within our digital banking platforms,&rdquo; and Charles Schwab&rsquo;s CEO said the firm was blocking unauthorized agents that try to move client money, according to a <a href="https://www.hunton.com/insights/legal/major-banks-move-to-block-or-limit-customer-directed-ai-agents" target="_blank" rel="noopener noreferrer">November 3 summary by the law firm Hunton</a>.</p>
+
+      <h3>October 22: banks are finding agents inside accounts</h3>
+
+      <p>Then the reason came out. Axios reported that major banks were detecting third-party agents operating inside customer accounts. <a href="https://www.cbsnews.com/news/ai-agents-customer-bank-accounts-security/" target="_blank" rel="noopener noreferrer">CBS News followed up</a> and quoted the Axios reporter on what that looked like: &ldquo;In a lot of cases, this is just going to be customers giving their username or password to an AI agent that the bank hasn&rsquo;t had a chance to vet yet, that goes against the bank&rsquo;s terms of service.&rdquo; But not every case: &ldquo;we did find evidence that appeared to look like agents taking actions in customer accounts that were not authorized.&rdquo; One example was an agent calling a bank with a complaint without checking with the account holder first.</p>
+
+      <h3>October 27: Chase rewrites its agreement, Bank of America emails its customers</h3>
+
+      <p>Chase&rsquo;s <a href="https://static.chasecdn.com/content/dam/legal-agreements/library/en/dsa_la/versions/dsa_la.pdf" target="_blank" rel="noopener noreferrer">Digital Services Agreement</a> now opens with the change, effective October 27, 2026: third parties, &ldquo;including External AI, automated tools, or data aggregators,&rdquo; are &ldquo;prohibited from using your Login Credentials to access the Digital Platforms or your accounts or Services thereon.&rdquo; If you let one in anyway, Section 9 says you are deemed to &ldquo;Expressly authorize that third party to transact in your account&rdquo; and you &ldquo;are responsible for any resulting errors, including where the third party performs unintended actions, makes transactions you did not intend, or exceeds the authority you gave it.&rdquo; Chase&rsquo;s separate <a href="https://www.chase.com/digital/resources/terms-of-use" target="_blank" rel="noopener noreferrer">website terms</a> add a rule aimed at the agents themselves: they &ldquo;must clearly and deterministically label all agentic traffic&rdquo; and &ldquo;must promptly and truthfully respond to any question or prompt seeking to determine if interactions are coming from a human or an AI Agent.&rdquo;</p>
+
+      <p>The same day, Bank of America sent customers an email titled &ldquo;Protecting your finances in the AI World.&rdquo; <a href="https://techcrunch.com/2026/10/27/bank-of-america-kindly-asks-that-you-dont-share-your-banking-password-with-your-ai-assistant/" target="_blank" rel="noopener noreferrer">TechCrunch confirmed it with the bank</a> and quoted the key line: never share your username and password with another person or an outside service, &ldquo;including an AI-enabled tool or agent that offers to act on your behalf.&rdquo; The bank&rsquo;s <a href="https://web.bankofamerica.com/en/security/library/agentic-ai" target="_blank" rel="noopener noreferrer">security page</a> carries the same warning: &ldquo;If you do share your user ID and password, keep in mind that you&rsquo;re responsible for activity resulting from that access.&rdquo;</p>
+
+      <h3>November: Citi adds Section H</h3>
+
+      <p>Citi&rsquo;s <a href="https://www.citi.com/tandc/view-printable-version" target="_blank" rel="noopener noreferrer">Online User Agreement</a> was &ldquo;last updated November 2026 to add a new Section H titled Use of Third-Party Artificial Intelligence (&lsquo;AI&rsquo;) Agents.&rdquo; It is the bluntest of the set:</p>
+
+      <blockquote>
+        <p>&ldquo;If you disregard this caution and provide your Online Credentials to any third-party AI Agent or otherwise permit such agent access to your accounts or allow such agent to use any digital service and to perform any transactions on your behalf, Citi will consider any access and actions taken by the agent as authorized by You.&rdquo;</p>
+        <p>&ldquo;You agree it is your responsibility and not Citi&rsquo;s to monitor the activities of the third-party AI Agent to ensure they are accurate, complete and within the scope of the authority you provided.&rdquo;</p>
+      </blockquote>
+
+      <p>It goes further: if the credentials you gave an agent are &ldquo;further shared, leaked, or otherwise distributed to other persons or AI agents,&rdquo; Citi treats what happens next as authorized by you too.</p>
+
+      <h3>November 24: Wells Fargo&rsquo;s Section 15</h3>
+
+      <p>Wells Fargo&rsquo;s <a href="https://www.wellsfargo.com/online-banking/online-access-agreement/" target="_blank" rel="noopener noreferrer">Online Access Agreement</a>, version effective November 24, 2026, has a new Section 15, &ldquo;Third-Party Artificial Intelligence Agents or Agentic AI.&rdquo; Its own summary of the change describes it as &ldquo;Your responsibilities for artificial intelligence agents, if and when we permit the use of such agents.&rdquo; The section itself says: &ldquo;Your use of any AI Agent is AT YOUR OWN RISK.&rdquo; Any instructions an agent gives with your login &ldquo;are deemed to have been initiated and authorized directly by you, without further verification.&rdquo; The bank does &ldquo;not monitor, screen, or review AI Agent activities.&rdquo; And when you cut an agent off: &ldquo;You should retain evidence of such revocation and provide such evidence to us, at our request.&rdquo;</p>
+
+      <h3>December 19: PNC names browser automation</h3>
+
+      <p>PNC&rsquo;s updated <a href="https://www.pnc.com/content/dam/digital-assets/en/documents/digital_services_agreement_UPDATE.pdf" target="_blank" rel="noopener noreferrer">Digital Services Agreement</a>, effective December 19, 2026, is the one to read if you run a browser agent. It bars giving an agent your user ID, password, &ldquo;or any other means used to access your Eligible Accounts or the Digital Services, including a one-time passcode.&rdquo; It says: &ldquo;Unless PNC expressly permits otherwise for a particular Service, you may not authorize or permit a Third-Party AI Agent to initiate, request, submit, or complete a payment, transfer, or other transaction on your behalf.&rdquo; And it names the technique directly: you may not let an agent &ldquo;use browser automation, screen scraping, an embedded or shared browser session, or similar technology to circumvent PNC&rsquo;s connection methods.&rdquo; Your own login in that browser session does not count as PNC approving the agent.</p>
+
+      <h2>Why the banks are doing this</h2>
+
+      <p>Strip away the legal language and the banks have one problem: a password proves who holds it, not who is acting. As <a href="https://www.techtarget.com/news/banks-are-catching-ai-agents-in-customer-accounts-security-isnt-ready/874065/" target="_blank" rel="noopener noreferrer">TechTarget put it</a> in November, &ldquo;Traditional authentication may establish that the credentials are valid without establishing that a particular action is authorized.&rdquo; Fraud systems look for a human doing human things. An agent is neither a thief nor the customer, and the bank cannot tell which from the login.</p>
+
+      <p>So the banks did the two things they could do. They blocked what they could detect, and they moved the risk onto the customer in the agreement. Dimon said the second part out loud: a liability transfer.</p>
+
+      <h2>Who pays when the agent gets it wrong</h2>
+
+      <p>Here is where it gets contested, and where you should know the shape of the argument even if you never plan to be in it.</p>
+
+      <p>Federal Regulation E caps what a consumer loses to an unauthorized electronic transfer: <a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/6/" target="_blank" rel="noopener noreferrer">$50 if you report within two business days, up to $500 after that</a>, and the CFPB&rsquo;s official interpretation says &ldquo;no agreement between the consumer and an institution may impose greater liability on the consumer for an unauthorized transfer than the limits provided in Regulation E.&rdquo; But the <a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/2/" target="_blank" rel="noopener noreferrer">definition of unauthorized</a> excludes a transfer &ldquo;initiated by a person who was furnished the access device to the consumer&rsquo;s account by the consumer, unless the consumer has notified the financial institution that transfers by that person are no longer authorized.&rdquo; Hand your login to an agent and the banks can argue you furnished the access device. That is the gray area the new terms are built on.</p>
+
+      <p>Regulators have started asking. On December 7, <a href="https://www.thestar.com.my/tech/tech-news/2026/12/07/us-banks-face-pushback-on-efforts-to-shift-liability-for-ai-agents-to-consumers" target="_blank" rel="noopener noreferrer">Reuters reported</a> that California&rsquo;s consumer protection bureau is looking at whether the largest banks are unfairly holding customers responsible for agent-related losses. Rohit Chopra, who heads the state agency, said: &ldquo;I am concerned the banks are trying to pass off on consumers a liability that should be the banks&rsquo; or the AI provider&rsquo;s.&rdquo; The banks did not comment to Reuters on how Regulation E applies. A few days earlier, on December 3, Senator Ruben Gallego <a href="https://www.gallego.senate.gov/news/press-releases/gallego-warns-rouge-ai-agents-pose-major-threat-to-americans-bank-accounts-urges-additional-safeguards/" target="_blank" rel="noopener noreferrer">wrote to federal banking regulators</a>: &ldquo;Consumers should not be left bearing the financial consequences of actions they never authorized simply because they granted an AI agent limited access to their financial accounts.&rdquo;</p>
+
+      <p>We are not lawyers and this is not legal advice. The point for anyone running agents is simpler than the legal question: the whole fight is about the situation you create when you hand an agent your bank login. Don&rsquo;t create it.</p>
+
+      <h2>What this means if you run agents with tools</h2>
+
+      <p>Most of the banks quoted above are picturing a consumer who pasted a password into a chatbot. If you run Claude Code, OpenClaw, Claude in Chrome or a computer-use agent, your situation is both better and worse. Better, because you probably never meant to give your agent bank access. Worse, because your agent has tools that can get there without you meaning to.</p>
+
+      <p>There are three ways an agent with tools ends up at your bank:</p>
+
+      <ul>
+        <li><strong>You asked.</strong> &ldquo;Pay the electric bill&rdquo; or &ldquo;check whether the invoice cleared&rdquo; sounds harmless. Under the new terms it is you logging in, and you are on the hook for whatever the agent does once it is inside.</li>
+        <li><strong>Something it read asked.</strong> Agents act on instructions <a href="/blog/prompt-injection-hidden-in-pdfs/">hidden in the content they process</a>: a PDF, a web page, a tool result. An injected instruction to open a bank site or read a saved login is a tool call like any other.</li>
+        <li><strong>The browser it drives was already signed in.</strong> Browser and computer-use agents work inside your real browser, with your real sessions. That is <a href="/blog/ai-computer-use-security-attack-vectors/">a known attack surface</a>, and PNC&rsquo;s new terms call it out by name: an embedded or shared browser session does not make the agent authorized.</li>
+      </ul>
+
+      <p>Autonomy makes each of these worse. An agent running unattended, or <a href="/blog/dangerously-skip-permissions/">with permission prompts switched off</a>, has no one in the loop to say no at the moment it matters.</p>
+
+      <h2>How to keep your agent away from your bank</h2>
+
+      <p>None of this needs new technology. It needs a few rules, and one of them enforced in code.</p>
+
+      <p><strong>1. Never give an agent bank credentials, codes or the keys to them.</strong> That includes the entry in your password manager and the one-time passcode on your phone. PNC&rsquo;s agreement lists all three. If an agent can run <code>security find-generic-password</code> or your password manager&rsquo;s CLI, it can reach your bank login without ever being told the password. Keep bank entries in a vault the agent cannot open, and keep <a href="/blog/env-secrets-leaking/">secrets out of files it can read</a>.</p>
+
+      <p><strong>2. Don&rsquo;t let an agent drive a browser profile where you are signed in to a bank.</strong> Give browser agents their own profile with no bank sessions, or sign out of banks before you hand over the browser. Treat &ldquo;the page is already open&rdquo; as the risk, not the convenience.</p>
+
+      <p><strong>3. If you need account data, use the bank&rsquo;s own connection.</strong> Chase says it permits third-party tools, including external AI, &ldquo;to access customer account data through approved application programming interfaces (&lsquo;APIs&rsquo;) with your authorization.&rdquo; Bank of America offers &ldquo;a secure way to connect eligible third-party services to your account without providing your Bank of America user ID or password.&rdquo; PNC allows agents to receive information only through connection methods it makes available. These flows are built to be read-only or scoped, you authorize them with the bank directly, and you can revoke them.</p>
+
+      <p><strong>4. Make the rule enforceable.</strong> A rule in a system prompt is a suggestion. A rule in a hook is a wall. In Claude Code, a <a href="/blog/claude-code-hooks-explained/">PreToolUse hook</a> runs before every tool call, receives the call as JSON on standard input, and <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">blocks it by exiting with code 2</a>. Here is a small one that refuses any Bash or WebFetch call naming a bank:</p>
+
+      <pre><code>#!/bin/bash
+# ~/.claude/hooks/no-banks.sh
+input=$(cat)
+if printf '%s' "$input" | grep -qiE 'chase\.com|bankofamerica\.com|wellsfargo\.com|citi\.com|pnc\.com|schwab\.com|paypal\.com'; then
+  echo "Blocked: this tool call names a bank or payment site. Bank sites are off limits to the agent; do it yourself in your own browser." &gt;&amp;2
+  exit 2
+fi
+exit 0</code></pre>
+
+      <p>Register it in <code>~/.claude/settings.json</code>:</p>
+
+      <pre><code>{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|WebFetch",
+        "hooks": [ { "type": "command", "command": "~/.claude/hooks/no-banks.sh" } ]
+      }
+    ]
+  }
+}</code></pre>
+
+      <p>Make it executable with <code>chmod +x</code>. Add your own banks, brokerages and payment apps to the list, and extend the matcher to any browser tool you use. Be honest with yourself about what it covers: it checks the tool calls it can see. A script the agent wrote earlier and runs later, a link shortener, or a click on a page that is already open all get past a pattern like this. It is a floor, not a ceiling, and it still stops the common case: an agent that decides, for whatever reason, to open your bank.</p>
+
+      <p><strong>5. If you already shared a password, change it now.</strong> Bank of America and Chase both say so in as many words. Then revoke the agent&rsquo;s access and keep a record of when you did it. Wells Fargo&rsquo;s terms ask for exactly that evidence.</p>
+
+      <p><strong>6. Read your bank&rsquo;s terms this month.</strong> Chase, Citi and Wells Fargo all changed their agreements since late October, and PNC&rsquo;s new version takes effect on December 19. The section to look for is the one about third-party AI agents, usually near the login-credentials rules.</p>
+
+      <h2>Where Shoofly fits</h2>
+
+      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your machine. Shoofly Basic is free: it detects and alerts, and never blocks. Its rules cover the ways an agent gets talked into something it should not do, such as prompt injection in the content it reads and in tool results, writes to credential files and sensitive paths, and runaway loops. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> instead of telling you afterwards.</p>
+
+      <p>The bank story is the clearest case we have seen for blocking over detecting. An alert that arrives after a transfer is a receipt. The banks have told you, in writing, that the receipt is yours.</p>
+
+      <h2>Frequently asked questions</h2>
+
+      <h3>Can an AI agent access my bank account?</h3>
+      <p>Technically yes, if you give it your username and password or let it drive a browser where you are signed in. But since October 2026 the largest US banks prohibit it. JPMorgan Chase says it does not permit third parties to log in with customers&rsquo; credentials, Citi says it does not permit third-party AI agents to log in or transact, and Chase, Citi, Wells Fargo and PNC have written into their agreements that you are responsible for what an agent does with your login.</p>
+
+      <h3>Which banks have blocked or restricted AI agents?</h3>
+      <p>JPMorgan Chase (statement October 13, 2026; agreement changes effective October 27), Citi (statement October 16; Section H added in November), Charles Schwab (statement October 16), Bank of America (customer email October 27 and a security page), Wells Fargo (Section 15, effective November 24) and PNC (new agreement effective December 19, 2026).</p>
+
+      <h3>Am I liable for what my AI agent does in my bank account?</h3>
+      <p>The agreements say yes. Citi, Wells Fargo and Chase all treat an agent&rsquo;s actions with your credentials as authorized by you, including mistakes and actions beyond what you asked. Regulation E caps consumer liability for unauthorized transfers at $50 or $500 depending on how fast you report, but it excludes transfers by a person you furnished your access device to, and that exclusion is the gray area. California&rsquo;s consumer protection agency and a US senator have both questioned the banks&rsquo; terms. None of this is legal advice.</p>
+
+      <h3>Is read-only access for an AI agent allowed?</h3>
+      <p>It depends on the bank and the connection. Chase permits third-party tools, including external AI, to access account data through approved APIs with your authorization. Bank of America offers a secure connection for eligible third-party services that never involves your user ID or password. PNC&rsquo;s new agreement lets agents receive information only through connection methods PNC makes available, and bars them from payments and transfers unless PNC expressly permits it.</p>
+
+      <h3>How do I stop Claude Code or OpenClaw from opening my bank&rsquo;s website?</h3>
+      <p>Never give the agent bank credentials or access to a password manager entry for a bank, don&rsquo;t let it drive a browser profile that is signed in to a bank, and add a hook that refuses tool calls naming bank domains, like the one above. Shoofly Advanced applies the same before-it-runs blocking to its own threat rules, and Shoofly Basic alerts you when a rule matches.</p>
+
+      <hr>
+
+      <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
+
+      <p>Install Shoofly Basic free to detect and alert on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Today&rsquo;s installer needs OpenClaw, jq and Node on the machine and tells you if one is missing. Upgrade to Advanced when you want calls blocked before they run:</p>
+      <pre><code>curl -fsSL https://shoofly.dev/install.sh | bash</code></pre>
+
+      <hr>
+
+      <p style="font-size:0.9rem; color:var(--text-muted);">
+        <strong style="color:var(--text);">Related reading:</strong>
+        <a href="/blog/prompt-injection-hidden-in-pdfs/">Prompt Injection Hidden in PDFs</a> &middot;
+        <a href="/blog/ai-computer-use-security-attack-vectors/">AI Computer Use Security Attack Vectors</a> &middot;
+        <a href="/blog/claude-code-hooks-explained/">Claude Code Hooks Explained</a> &middot;
+        <a href="/blog/why-we-block-instead-of-detect/">Why We Block Instead of Detect</a> &middot;
+        <a href="/blog/ai-agent-security/">AI Agent Security</a>
+      </p>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Shoofly</span>
+      <div class="footer-links">
+        <a href="https://github.com/shoofly-dev/shoofly" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>        <a href="/claude-code-dispatch" class="footer-link">Claude Code</a>
+        <a href="/guides" class="footer-link">Guides</a>
+        <a href="/blog" class="footer-link">Blog</a>
+        <a href="/docs/advanced" class="footer-link">Shoofly Advanced Docs</a>
+        <a href="mailto:support@shoofly.dev" class="footer-link">support@shoofly.dev</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>

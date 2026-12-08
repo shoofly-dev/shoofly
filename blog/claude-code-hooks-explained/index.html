@@ -204,6 +204,8 @@ sys.exit(0)</code></pre>
 
 <p>The hook system is what turns Claude Code from a powerful assistant into a production-grade agent with enforceable policies. Building on top of it — security layers, logging infrastructure, notification routing — is where the real leverage is. Paired with <a href="/blog/claude-code-mcp-servers/">MCP servers</a>, hooks form the full production layer: MCP expands what Claude Code can reach, and hooks control how it's allowed to use that reach. This is also one of the key features that sets Claude Code apart in any <a href="/blog/claude-code-vs-cursor-vs-cline/">comparison with Cursor or Cline</a>.</p>
 
+<p>For a worked PreToolUse example, see the hook that refuses tool calls naming bank sites in <a href="/blog/banks-blocking-ai-agents/">Banks Are Blocking AI Agents</a>.</p>
+
       <hr>
       <div class="cta-box">
         <p>I build with Claude every day and write about what it's actually like to ship AI-powered products. <a href="https://shoofly.dev/#email">Subscribe at shoofly.dev/newsletter</a> — building AI products in the real world, not what the press releases say.</p>

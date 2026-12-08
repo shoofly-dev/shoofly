@@ -76,6 +76,7 @@ Rules are open and auditable: https://github.com/shoofly-dev/shoofly
 
 ## Blog
 
+- [Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent](https://shoofly.dev/blog/banks-blocking-ai-agents/) — Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank.
 - [Claude Usage Limits: Why Autonomous Agents Can't Check Them (Even With the Page Open)](https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/) — Claude in Chrome declines to act on Claude's settings pages, so an agent can't read your usage meter even with the page open. Why, and what to do instead.
 - [Prompt Injection Hidden in PDFs: What Your Agent Reads and You Don't](https://shoofly.dev/blog/prompt-injection-hidden-in-pdfs/) — Attackers hide instructions in PDFs as white, tiny or invisible text. Your AI agent reads them; you don't. How it works, real cases, and how to stop it.
 - [Single Agent vs Multi-Agent: When Each Pattern Actually Wins](https://shoofly.dev/blog/single-agent-vs-multi-agent/) — One agent or a team of specialists? Both patterns work. The difference is in what you're building and how much complexity you're willing to manage.

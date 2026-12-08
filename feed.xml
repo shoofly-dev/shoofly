@@ -5,13 +5,20 @@
     <link>https://shoofly.dev/blog/</link>
     <description>Pre-execution security for AI agents. Threat research, CVEs, and engineering insights from the Shoofly team.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://shoofly.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://shoofly.dev/social-card.png</url>
       <title>Shoofly Blog</title>
       <link>https://shoofly.dev/blog/</link>
     </image>
+    <item>
+      <title>Banks Are Blocking AI Agents: What It Means If You Run Claude Code, OpenClaw or a Browser Agent</title>
+      <link>https://shoofly.dev/blog/banks-blocking-ai-agents/</link>
+      <guid isPermaLink="true">https://shoofly.dev/blog/banks-blocking-ai-agents/</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Chase, Citi, Wells Fargo and PNC now block or disclaim AI agents in customer accounts. What the terms say, and how to keep your agent away from your bank.</description>
+    </item>
     <item>
       <title>Claude Usage Limits: Why Autonomous Agents Can't Check Them (Even With the Page Open)</title>
       <link>https://shoofly.dev/blog/claude-usage-limits-autonomous-agents/</link>
