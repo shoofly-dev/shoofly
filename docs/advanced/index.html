@@ -15,9 +15,7 @@
   <title>Shoofly Advanced — Setup Guide</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css" />
   <style>
     /* Dark-theme docs page — inherits design language from shoofly.dev */
     :root {
@@ -247,7 +245,7 @@
   <section class="hero">
     <div class="container">
       <h1 class="hero-title">Shoofly Advanced — Setup Guide</h1>
-      <p class="hero-sub">Installation, CLI reference, and troubleshooting for Advanced tier runtime security.</p>
+      <p class="hero-sub">Installation, the setup questions, the commands and troubleshooting for Shoofly Advanced.</p>
     </div>
   </section>
 
@@ -257,15 +255,15 @@
       <h2 class="section-title">What's Installed</h2>
       <p class="section-text">Shoofly Advanced includes the following components:</p>
       <ul class="tool-list">
-        <li><code>shoofly-daemon</code> — Advanced tier runtime monitor</li>
-        <li><code>shoofly-hook</code> — pre-execution blocking hook</li>
-        <li><code>shoofly-check</code> — threat scanner</li>
-        <li><code>shoofly-status</code> — daemon status and tier info</li>
-        <li><code>shoofly-health</code> — health check diagnostics</li>
-        <li><code>shoofly-log</code> — recent agent activity viewer</li>
-        <li><code>shoofly-block-log</code> — blocked event log</li>
-        <li><code>shoofly-policy-lint</code> — policy file validator</li>
-        <li><code>shoofly-notify</code> — test notification sender</li>
+        <li><code>shoofly-check</code>: checks each tool call before it runs and blocks the ones that match a rule</li>
+        <li>For Claude Code: a hook in your Claude Code settings that runs the check before every tool call</li>
+        <li>For OpenClaw: the <code>shoofly-hook</code> plugin that runs the same check inside OpenClaw, and <code>shoofly-daemon</code>, which watches OpenClaw's log and sends alerts</li>
+        <li>Bank Guard, with <code>shoofly-bank-allow</code> to choose the sites and connectors your agent may use</li>
+        <li><code>shoofly-notify</code>: sends alerts to macOS notifications, Telegram and your terminal</li>
+        <li><code>shoofly-status</code>, <code>shoofly-health</code>, <code>shoofly-log</code> and <code>shoofly-block-log</code>: status, a health check, recent alerts and the calls Shoofly blocked</li>
+        <li><code>shoofly-scan</code>: a one-time scan of a project folder for secrets</li>
+        <li><code>shoofly-policy-lint</code>: checks a policy file for errors</li>
+        <li><code>shoofly-uninstall</code>: removes Shoofly</li>
       </ul>
     </div>
   </section>
@@ -274,53 +272,63 @@
   <section class="doc-section">
     <div class="container">
       <h2 class="section-title">Installation</h2>
-      <p class="section-text">You received a personal install command in your welcome email. Run it in your terminal:</p>
-      <div class="code-block">SHOOFLY_TOKEN=your_token bash &lt;(curl -fsSL https://shoofly.dev/install-advanced.sh)</div>
-      <p class="note">Your install token is one-time use. Do not share it.</p>
+      <p class="section-text">Your welcome email has a personal install command. Paste it into a terminal on each machine you want protected; it asks a few questions, so it needs a terminal window. In short form it is:</p>
+      <div class="code-block">SHOOFLY_TOKEN=your_install_code bash &lt;(curl -fsSL https://shoofly.dev/install-advanced.sh)</div>
+      <p class="note">One install code works on up to 3 of your machines while your subscription is active. It is personal. Do not share it.</p>
     </div>
   </section>
 
   <!-- Wizard Setup -->
   <section class="doc-section">
     <div class="container">
-      <h2 class="section-title">Wizard Setup</h2>
-      <p class="section-text">During installation you'll be guided through initial configuration:</p>
+      <h2 class="section-title">The setup questions</h2>
+      <p class="section-text">The installer asks, in this order:</p>
       <ol class="wizard-list">
-        <li><strong>Notification channel</strong> — OpenClaw gateway, Telegram, macOS Desktop, or skip</li>
-        <li><strong>Agent name</strong> — a label for this machine in alerts and logs</li>
-        <li><strong>Auto-start on login</strong> — optionally launch the daemon at login</li>
+        <li><strong>Which agents should Shoofly protect?</strong> Claude Code, OpenClaw or both; the ones it finds on your machine are already ticked.</li>
+        <li>It checks your install code.</li>
+        <li>If Shoofly is already installed: Upgrade or Cancel.</li>
+        <li><strong>How should Shoofly respond to threats?</strong> Default blocks high-confidence threats and notifies on the rest (recommended). Strict blocks anything suspicious, including low-confidence signals. Monitor logs and notifies only.</li>
+        <li><strong>Where should Shoofly send threat alerts?</strong> macOS notifications, Telegram, your terminal, and OpenClaw when you chose it. At least one.</li>
+        <li>Your Telegram bot token and chat id, if you chose Telegram.</li>
+        <li><strong>An agent name</strong>, the label this machine uses in alerts and logs.</li>
+        <li>A review of your settings, then Ready to install?</li>
       </ol>
+      <p class="section-text">It then installs, wires the hooks, tests the blocker and sends a test notification.</p>
     </div>
   </section>
 
   <!-- CLI Reference -->
   <section class="doc-section">
     <div class="container">
-      <h2 class="section-title">CLI Reference</h2>
+      <h2 class="section-title">Commands</h2>
       <div class="cli-grid">
         <div class="cli-card">
           <code>shoofly-status</code>
-          <span>Show daemon status and tier</span>
+          <span>What is protected, the mode and the alert channels</span>
         </div>
         <div class="cli-card">
           <code>shoofly-health</code>
-          <span>Run a health check</span>
+          <span>A health check with what to fix</span>
         </div>
         <div class="cli-card">
           <code>shoofly-log</code>
-          <span>View recent agent activity</span>
-        </div>
-        <div class="cli-card">
-          <code>shoofly-check</code>
-          <span>Run a threat scan</span>
+          <span>Recent alerts</span>
         </div>
         <div class="cli-card">
           <code>shoofly-block-log</code>
-          <span>View blocked events <span class="cli-badge">Advanced only</span></span>
+          <span>The calls Shoofly blocked</span>
+        </div>
+        <div class="cli-card">
+          <code>shoofly-bank-allow</code>
+          <span>Allow a bank site or connector, list what is allowed, or switch Bank Guard off and on (run it yourself; your agent cannot)</span>
+        </div>
+        <div class="cli-card">
+          <code>shoofly-scan</code>
+          <span>Scan a project folder for secrets</span>
         </div>
         <div class="cli-card">
           <code>shoofly-policy-lint</code>
-          <span>Validate your policy file</span>
+          <span>Check a policy file for errors</span>
         </div>
         <div class="cli-card">
           <code>shoofly-notify</code>
@@ -335,16 +343,32 @@
     <div class="container">
       <h2 class="section-title">Troubleshooting</h2>
       <div class="trouble-item">
-        <strong>Daemon not running</strong>
-        <p>Run <code>shoofly-health</code> for diagnostics. It will report what's misconfigured and suggest fixes.</p>
+        <strong>Something looks off</strong>
+        <p>Run <code>shoofly-health</code>; it says what is misconfigured and how to fix it.</p>
       </div>
       <div class="trouble-item">
-        <strong>Need a new install link</strong>
-        <p>Contact support — we'll issue a fresh token for your account.</p>
+        <strong>Installing on another machine</strong>
+        <p>Paste the same command from your email.</p>
+      </div>
+      <div class="trouble-item">
+        <strong>"This install code is already in use on 3 machines"</strong>
+        <p>That is the most one subscription allows; email <a href="mailto:support@shoofly.dev">support@shoofly.dev</a> to move a machine.</p>
+      </div>
+      <div class="trouble-item">
+        <strong>"The subscription for this install code has ended"</strong>
+        <p>Subscribe again at <a href="/advanced">shoofly.dev/advanced</a>.</p>
+      </div>
+      <div class="trouble-item">
+        <strong>Bank Guard stopped a site or connector you use yourself</strong>
+        <p>Run <code>shoofly-bank-allow</code> in your own terminal, for example <code>shoofly-bank-allow plaid</code>.</p>
+      </div>
+      <div class="trouble-item">
+        <strong>Lost the email</strong>
+        <p>Write to <a href="mailto:support@shoofly.dev">support@shoofly.dev</a> from the address you bought with.</p>
       </div>
       <div class="trouble-item">
         <strong>Uninstall</strong>
-        <p>To uninstall: <code>curl -fsSL https://shoofly.dev/uninstall.sh | bash</code></p>
+        <p>To remove Shoofly Advanced, run the uninstaller it installed: <code>~/.shoofly/bin/shoofly-uninstall</code></p>
       </div>
     </div>
   </section>

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# shoofly-bank-allow — choose which bank, brokerage or payment sites and connectors Shoofly Bank Guard lets your agents use.
+# Run this yourself in a terminal. Shoofly blocks an agent that tries to run it.
+#   shoofly-bank-allow chase.com        allow a site (and everything under it) or a connector name (plaid)
+#   shoofly-bank-allow --remove chase.com
+#   shoofly-bank-allow --list           show what is allowed
+#   shoofly-bank-allow --off | --on     turn Bank Guard off or back on
+#   shoofly-bank-allow --business on|off   also guard business tools such as Stripe (off by default)
+# License: MIT
+CONFIG="${SHOOFLY_CONFIG:-$HOME/.shoofly/config.json}"
+PATH="$HOME/.shoofly/bin:$PATH:/opt/homebrew/bin:/usr/local/bin"; export PATH
+command -v jq >/dev/null 2>&1 || { echo "shoofly-bank-allow needs jq (brew install jq)." >&2; exit 1; }
+[[ -f "$CONFIG" ]] || { echo "No Shoofly config found at $CONFIG. Install Shoofly first." >&2; exit 1; }
+jq -e 'type == "object"' "$CONFIG" >/dev/null 2>&1 || { echo "Shoofly's config file is not valid JSON; nothing was changed." >&2; exit 1; }
+clean() {   # a site or connector name: lowercase, no scheme, path, port or spaces
+  printf '%s' "$1" | tr 'A-Z' 'a-z' | sed -E 's#^[[:space:]]+##; s#^[a-z][a-z0-9+.-]*://##; s#[/?\#].*$##; s#^[^@]*@##; s#:[0-9]+$##; s#[[:space:]]+$##'
+}
+save() {   # $1 = jq filter, rest = jq args
+  local filter="$1"; shift; local tmp; tmp=$(mktemp "$CONFIG.XXXXXX") || exit 1
+  if jq "$@" "$filter" "$CONFIG" > "$tmp" 2>/dev/null; then chmod 600 "$tmp"; mv "$tmp" "$CONFIG"; else rm -f "$tmp"; echo "Could not update $CONFIG; nothing was changed." >&2; exit 1; fi
+}
+show() {
+  jq -r '(.bank_guard // {}) as $b | "Bank Guard: " + (if $b.enabled == false then "OFF" else "on" end) + (if $b.include_business == true then " (business tools guarded too)" else "" end), (if (($b.allow // []) | length) == 0 then "Allowed: nothing (every listed bank site and connector is stopped)" else "Allowed: " + (($b.allow // []) | join(", ")) end)' "$CONFIG"
+}
+case "${1:-}" in
+  ""|-h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  --list) show ;;
+  --off) save '.bank_guard = ((.bank_guard // {}) + {enabled: false})'; echo "Bank Guard is OFF. Your agents can open bank sites again."; show ;;
+  --on) save '.bank_guard = ((.bank_guard // {}) + {enabled: true})'; echo "Bank Guard is on."; show ;;
+  --business) case "${2:-}" in on) v=true ;; off) v=false ;; *) echo "Use: shoofly-bank-allow --business on|off" >&2; exit 2 ;; esac
+    save '.bank_guard = ((.bank_guard // {}) + {include_business: ($v == "true")})' --arg v "$v"; show ;;
+  --remove) x=$(clean "${2:-}"); [[ -n "$x" ]] || { echo "Use: shoofly-bank-allow --remove chase.com" >&2; exit 2; }
+    save '.bank_guard = ((.bank_guard // {}) + {allow: (((.bank_guard.allow // []) - [$x]))})' --arg x "$x"; echo "No longer allowed: $x"; show ;;
+  -*) echo "Unknown option $1. Run shoofly-bank-allow --help." >&2; exit 2 ;;
+  *) x=$(clean "$1"); [[ -n "$x" && "$x" != *" "* && "$x" =~ ^[a-z0-9._-]+$ ]] || { echo "That does not look like a site or connector name: $1" >&2; exit 2; }
+    [[ $# -gt 1 ]] && echo "Note: one name at a time; only '$1' is used here. Run shoofly-bank-allow again for the others." >&2
+    # a whole top-level domain (com, .org, co.uk ...) is not a site; refuse it rather than allow every bank at once
+    if [[ "$x" =~ ^\.?(com|net|org|io|app|us|co|uk|ca|de|au|edu|gov|mil|info|biz|me|dev|ai|xyz|co\.uk|com\.au)$ || "$x" == .* || "$x" == *. ]]; then
+      echo "That is a whole top-level domain, not a site. Name the site itself, for example: shoofly-bank-allow chase.com" >&2; exit 2
+    fi
+    save '.bank_guard = ((.bank_guard // {}) + {enabled: true, allow: ((((.bank_guard.allow // []) + [$x])) | unique)})' --arg x "$x"
+    if [[ "$x" == *.* ]]; then echo "Allowed site: $x (and everything under it). Your agents can now open it."
+    else echo "Allowed connector or tool name: $x. Your agents can now use a connector or tool with that name. (To allow a site, name its domain, for example: shoofly-bank-allow chase.com)"; fi
+    show ;;
+esac

@@ -15,9 +15,7 @@
   <title>Privacy Policy — Shoofly</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css" />
   <style>
     :root {
       --bg: #0d1117;
@@ -171,7 +169,7 @@
   <section class="hero">
     <div class="container">
       <h1 class="hero-title">Privacy Policy</h1>
-      <p class="hero-sub">Last updated: March 26, 2026</p>
+      <p class="hero-sub">Last updated: December 8, 2026</p>
     </div>
   </section>
 
@@ -180,10 +178,12 @@
       <h2 class="section-title">What do we collect?</h2>
       <p class="section-text">We collect only what is necessary to deliver the product:</p>
       <ul class="policy-list">
-        <li><strong>Email address</strong> — collected at checkout via Stripe</li>
-        <li><strong>Stripe session ID</strong> — to link your purchase to your install token</li>
+        <li><strong>Email address</strong>, collected at checkout by Stripe</li>
+        <li><strong>Stripe session ID</strong>, to link your purchase to your install code</li>
+        <li><strong>A one-way hash of your machine's hardware identifier</strong>, sent by the Shoofly Advanced installer with your install code when you install, so we can count the machines a code is used on (up to 3). The hash cannot be turned back into the identifier, and nothing else about your machine, your agent or your files is sent.</li>
+        <li>If you sign up for updates on our home page, the email address you give.</li>
       </ul>
-      <p class="section-text">That's it. We do not collect telemetry, usage data, agent activity, prompts, or any other behavioral data. We do not require you to create an account.</p>
+      <p class="section-text">That's it. We do not collect telemetry, usage data, agent activity, prompts or any other behavioral data. We do not require you to create an account.</p>
     </div>
   </section>
 
@@ -198,11 +198,11 @@
     <div class="container">
       <h2 class="section-title">Why do we collect it?</h2>
       <ul class="policy-list">
-        <li>To deliver your install token after purchase</li>
+        <li>To deliver your install code after purchase and to count the machines it is used on</li>
         <li>To provide customer support related to your subscription</li>
         <li>To manage your subscription (renewal, cancellation)</li>
       </ul>
-      <p class="section-text">We do not use your email for marketing. The only emails you will receive are transactional: your install token and any subscription-related notices.</p>
+      <p class="section-text">We do not use your checkout email for marketing. The only emails a subscriber receives are transactional: your install code and subscription notices. If you sign up for updates on our home page, we use that address only to send those updates, and every one has an unsubscribe link.</p>
     </div>
   </section>
 
@@ -214,6 +214,7 @@
         <li><strong>Stripe</strong> — payment processing (<a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer">stripe.com/privacy</a>)</li>
         <li><strong>Resend</strong> — transactional email delivery (<a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">resend.com/legal/privacy-policy</a>)</li>
         <li><strong>Railway</strong> — application hosting (<a href="https://railway.com/legal/privacy" target="_blank" rel="noopener noreferrer">railway.com/legal/privacy</a>)</li>
+        <li><strong>Tally</strong>, the sign-up form on our home page (<a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">tally.so/help/privacy-policy</a>)</li>
       </ul>
       <p class="section-text">These providers process data only as necessary to provide their services to us. We do not sell, rent, or share your data with anyone else.</p>
     </div>
@@ -222,14 +223,14 @@
   <section class="doc-section">
     <div class="container">
       <h2 class="section-title">How long do we keep it?</h2>
-      <p class="section-text">Your email and Stripe session ID are retained while your subscription is active. If you cancel, we will delete your data within 30 days of cancellation upon request. Contact <a href="mailto:support@shoofly.dev">support@shoofly.dev</a> to request deletion.</p>
+      <p class="section-text">Your email, Stripe session ID and machine hashes are retained while your subscription is active. If you cancel, we delete them within 30 days of your request. Contact <a href="mailto:support@shoofly.dev">support@shoofly.dev</a> to request deletion.</p>
     </div>
   </section>
 
   <section class="doc-section">
     <div class="container">
       <h2 class="section-title">Cookies and tracking</h2>
-      <p class="section-text">We do not use cookies, analytics, tracking pixels, or any other tracking technology on shoofly.dev.</p>
+      <p class="section-text">We do not use cookies, analytics, tracking pixels or any other tracking technology on shoofly.dev. The page loads the sign-up form from Tally; see the providers above.</p>
     </div>
   </section>
 

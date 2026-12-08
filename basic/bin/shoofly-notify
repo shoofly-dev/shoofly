@@ -38,18 +38,36 @@ _log() {
     '{"ts":$ts,"type":"notification","channel":$ch,"msg":$msg}' >> "$LOG_FILE"
 }
 
+# ---------- helper: which tier fired (names the banner) ----------
+_tier_of() {
+  case "${SHOOFLY_TIER:-}" in
+    advanced|Advanced) echo "Advanced"; return;;
+    basic|Basic) echo "Basic"; return;;
+  esac
+  case "$1" in
+    *ADVANCED*|*Advanced*) echo "Advanced";;
+    *BASIC*|*Basic*) echo "Basic";;
+    *) echo "";;
+  esac
+}
+
+_title_for() { if [[ -n "${1:-}" ]]; then echo "Shoofly ${1} 🪰"; else echo "Shoofly 🪰"; fi; }
+
 # ---------- helper: desktop notification (cross-platform) ----------
 _desktop_notify() {
+  local title; title="$(_title_for "${1:-}")"
   case "$(uname -s)" in
     Darwin)
-      # macOS — python3 json.dumps for safe osascript string
+      # macOS — jq makes the AppleScript string: quotes and backslashes escaped, non-ASCII (the fly, dashes, curly quotes)
+      # kept as is. (python3's json.dumps wrote \uXXXX escapes, which AppleScript rejects as a syntax error, so no banner
+      # ever appeared for a message with the fly in it. Card 2026-12-08-002.) Control characters become spaces.
       local encoded
-      encoded=$(printf "%s" "$MSG" | python3 -c "import sys,json; print(json.dumps(sys.stdin.read()))")
-      osascript -e "display notification ${encoded} with title \"Shoofly Basic 🪰\"" 2>/dev/null || true
+      encoded=$(printf "%s" "$MSG" | tr '\000-\037\177' ' ' | jq -Rs .)
+      osascript -e "display notification ${encoded} with title \"${title}\"" 2>/dev/null || true
       ;;
     Linux)
       if command -v notify-send >/dev/null 2>&1; then
-        notify-send "Shoofly Basic 🪰" "$MSG" 2>/dev/null || true
+        notify-send "$title" "$MSG" 2>/dev/null || true
       fi
       ;;
     *)
@@ -59,7 +77,7 @@ _desktop_notify() {
           $msg = [Console]::In.ReadToEnd().Trim()
           [Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null
           $template = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
-          $template.GetElementsByTagName("text")[0].AppendChild($template.CreateTextNode("Shoofly Basic"))
+          $template.GetElementsByTagName("text")[0].AppendChild($template.CreateTextNode("Shoofly"))
           $template.GetElementsByTagName("text")[1].AppendChild($template.CreateTextNode($msg))
           [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier("Shoofly").Show($template)
         ' 2>/dev/null || true
@@ -168,8 +186,8 @@ _legacy_terminal() {
 
 _legacy_macos() {
   local encoded
-  encoded=$(printf "%s" "$MSG" | python3 -c "import sys,json; print(json.dumps(sys.stdin.read()))")
-  osascript -e "display notification ${encoded} with title \"Shoofly Basic 🪰\"" 2>/dev/null || true
+  encoded=$(printf "%s" "$MSG" | tr '\000-\037\177' ' ' | jq -Rs .)
+  osascript -e "display notification ${encoded} with title \"$(_title_for "$(_tier_of "$MSG")")\"" 2>/dev/null || true
 }
 
 # =====================================================================
@@ -178,42 +196,74 @@ _legacy_macos() {
 
 case "$CHANNEL" in
   auto)
-    # 1. Write to all active terminals for this user — works even when spawned from launchd
-    _wrote_tty=false
-    _clean_msg=""
-    _clean_msg=$(printf '%s' "$MSG" | tr -d '\000-\037\177')
-    while IFS= read -r _tty; do
-      [ -w "/dev/$_tty" ] && echo "🪰 $_clean_msg" > "/dev/$_tty" 2>/dev/null && _wrote_tty=true
-    done < <(who | awk -v u="$(whoami)" '$1==u && $2~/^tty/{print $2}')
-    # fallback: /dev/tty (works when process has a controlling terminal)
-    if [ "$_wrote_tty" = false ] && [ -w /dev/tty ]; then
-      echo "🪰 $_clean_msg" > /dev/tty
+    # Auto mode: no channel may stop the others, and the log line comes first.
+    set +e
+    set +o pipefail
+    _clean_msg=$(printf '%s' "$MSG" | tr '\000-\037\177' ' ' | tr -s ' ')
+    [[ -z "$_clean_msg" ]] && _clean_msg="Shoofly alert"
+    _tier="$(_tier_of "$_clean_msg")"
+
+    # 0. Log first, always (every alert, including the ones folded into a summary).
+    _log "auto" || true
+
+    # 1. Fold identical alerts within 30 seconds into one summary line with a count.
+    _burst_key=$(printf '%s' "$_clean_msg" | cksum | awk '{print $1}')
+    _burst_dir="$HOME/.shoofly/logs/.burst-${_burst_key}"
+    if [[ -d "$_burst_dir" ]]; then
+      _age=$(( $(date +%s) - $(stat -f %m "$_burst_dir" 2>/dev/null || stat -c %Y "$_burst_dir" 2>/dev/null || echo 0) ))
+      [[ "$_age" -gt 60 ]] && rm -rf "$_burst_dir" 2>/dev/null
+    fi
+    if ! mkdir "$_burst_dir" 2>/dev/null; then
+      # A leader is already collecting this burst: count this alert and leave.
+      echo . >> "$_burst_dir/n" 2>/dev/null
+      exit 0
+    fi
+    : > "$_burst_dir/n"
+    _settle="${SHOOFLY_NOTIFY_SETTLE:-2}"
+    _waited=0; _last=0
+    if [[ "$_settle" -gt 0 ]]; then
+      while [[ "$_waited" -lt 30 ]]; do
+        sleep "$_settle"; _waited=$(( _waited + _settle ))
+        _now=$(wc -l < "$_burst_dir/n" | tr -d ' ')
+        [[ "$_now" -eq "$_last" ]] && break
+        _last="$_now"
+      done
+    fi
+    _extra=$(wc -l < "$_burst_dir/n" | tr -d ' ')
+    _count=$(( _extra + 1 ))
+    rm -rf "$_burst_dir" 2>/dev/null
+
+    # One summary line: the Shoofly name and the fly, plain words, the address once.
+    _line="$_clean_msg"
+    _line="${_line//shoofly.dev/}"
+    [[ "$_count" -gt 1 ]] && _line="${_line} (${_count} times in the last 30 seconds)"
+    # The fly leads the line once; a message that already starts with it (the installers' own) is not given a second one.
+    case "$_line" in 🪰*|⚡🪰⚡*) MSG="$_line" ;; *) MSG="🪰 ${_line}" ;; esac
+    MSG="${MSG//  / }"
+
+    # 2. Terminal: off by default. When switched on in the config it writes only to
+    #    the terminal that started the agent, never to every terminal `who` lists.
+    #    SHOOFLY_NO_TERMINAL=1 (the test kit) turns it off whatever the config says.
+    if [[ "${SHOOFLY_NO_TERMINAL:-}" != "1" && -f "$CONFIG" ]] && \
+       [[ "$(jq -r '.terminal_alerts // false' "$CONFIG" 2>/dev/null)" == "true" ]]; then
+      ( { printf '%s\n' "$MSG" > /dev/tty; } 2>/dev/null ) || true
     fi
 
-    # 2. OpenClaw system event → TUI/chat
-    _openclaw_system_event
-
-    # 3. Desktop notification (cross-platform)
-    _desktop_notify
-
-    # 4. Iterate notification_channels from config — fires telegram, whatsapp, etc.
+    # 3. OpenClaw system event, 4. desktop banner, 5. configured channels, 6. OpenClaw channels.
+    ( _openclaw_system_event ) || true
+    ( _desktop_notify "$_tier" ) || true
     if [[ -f "$CONFIG" ]]; then
       while IFS= read -r _ch; do
         [[ -z "$_ch" ]] && continue
         case "$_ch" in
-          terminal|auto|openclaw_gateway) ;; # already handled above — skip
-          telegram)  _legacy_telegram 2>/dev/null || true ;;
-          whatsapp)  _legacy_whatsapp 2>/dev/null || true ;;
-          macos|desktop) ;; # already handled by _desktop_notify above — skip
+          telegram)  ( _legacy_telegram ) 2>/dev/null || true ;;
+          whatsapp)  ( _legacy_whatsapp ) 2>/dev/null || true ;;
+          *) ;;
         esac
       done < <(jq -r '.notification_channels[]? // empty' "$CONFIG" 2>/dev/null)
     fi
-
-    # 5. Log to alerts.log
-    _log "auto"
-
-    # 6. Auto-discover and fire OpenClaw channels (whatsapp, discord via openclaw.json)
-    _openclaw_channels
+    ( _openclaw_channels ) 2>/dev/null || true
+    exit 0
     ;;
 
   # openclaw_gateway is an alias for auto (backward compat with older configs)

@@ -15,9 +15,7 @@
   <title>Claude Code Security: What You Need to Know Beyond Built-In Protections | Shoofly</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css" />
   <link rel="stylesheet" href="../style.css?v=202603281455" />
   <style>
     .cc-hero { padding: 4rem 0 3rem; background-color: var(--bg); border-bottom: 1px solid var(--border); }
@@ -121,8 +119,8 @@
         <p>Every tool call goes through Shoofly before it executes. Not logged after. Checked before.</p>
         <h3>For Dispatch and scheduled tasks specifically</h3>
         <p>Shoofly gives you a running audit trail of everything your unattended agent did, flagged by severity.</p>
-        <h3>One important note</h3>
-        <p>Dispatch tasks running on Anthropic cloud infrastructure do not execute local hooks. Shoofly covers local Claude Code CLI sessions fully.</p>
+        <h3>Where Shoofly runs</h3>
+        <p>Shoofly runs on your machine and checks every Claude Code tool call that runs there.</p>
         <div class="cc-cta-wrapper">
           <a href="/#pricing" class="btn btn-primary">Get started free</a>
         </div>
@@ -148,19 +146,19 @@
         <p class="cc-faq-a">PromptArmor documented that Claude Cowork is vulnerable to file exfiltration via indirect prompt injection. An attacker embeds a malicious prompt in a file, Cowork reads it, then uploads your files to the attacker server. Confirmed against Claude Haiku and Opus 4.5.</p>
 
         <h3 class="cc-faq-q">How does Shoofly work with Claude Code?</h3>
-        <p class="cc-faq-a">Installs a local daemon and registers a hook in ~/.claude/settings.json. Before any tool call executes, the hook checks it against Shoofly threat policy. Pass means run. Fail means block and alert.</p>
+        <p class="cc-faq-a">The installer registers a Shoofly hook in your Claude Code settings. Before a tool call runs, the hook checks it against Shoofly's rules. Pass means run. Fail means block and alert. Basic blocks its core set; Advanced blocks the full set.</p>
 
         <h3 class="cc-faq-q">Does Shoofly replace Anthropic safeguards?</h3>
         <p class="cc-faq-a">No. Works alongside them. Shoofly adds behavioral analysis at the tool-call level.</p>
 
         <h3 class="cc-faq-q">What is the difference between Basic and Advanced for Claude Code?</h3>
-        <p class="cc-faq-a">Basic watches and alerts. Advanced blocks before execution. Basic detects. Advanced stops. Advanced is 5 dollars per month.</p>
+        <p class="cc-faq-a">Shoofly Basic is free and open source. In Claude Code it blocks commands that wipe your home folder, your whole drive or a whole project, blocks reads or sends of your keys and login files (.env files, private keys, cloud logins), and alerts you on your computer. On OpenClaw it alerts you. Shoofly Advanced blocks before the call runs and adds the rules for "ignore your instructions" tricks and hidden-instruction patterns, Bank Guard, alerts on your phone, rule updates, strict mode and priority support. Shoofly Advanced is $5 a month. Cancel anytime.</p>
 
         <h3 class="cc-faq-q">Will Shoofly break my Claude Code workflows?</h3>
-        <p class="cc-faq-a">It should not. Legitimate calls pass through. False positives can be allowlisted.</p>
+        <p class="cc-faq-a">It should not. Legitimate calls pass through. When Shoofly stops a call, it tells you what it stopped and why.</p>
 
         <h3 class="cc-faq-q">Does Shoofly work with Claude Code Dispatch?</h3>
-        <p class="cc-faq-a">Local Claude Code CLI sessions are fully covered. Tasks dispatched from Anthropic's cloud infrastructure don't execute local hooks — that's a known limitation we're transparent about.</p>
+        <p class="cc-faq-a">Shoofly runs on your machine and checks every Claude Code tool call that runs there.</p>
 
         <h3 class="cc-faq-q">What does pre-execution blocking mean?</h3>
         <p class="cc-faq-a">Shoofly intercepts the tool call before Claude executes it. Before the file is written, before the command runs, before the network request fires. Stopped before, not detected after.</p>

@@ -15,9 +15,7 @@
   <title>Security Policy — Shoofly</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css" />
   <style>
     :root {
       --bg: #0d1117;
@@ -189,7 +187,7 @@
   <section class="hero">
     <div class="container">
       <h1 class="hero-title">Security Policy</h1>
-      <p class="hero-sub">Last updated: March 26, 2026</p>
+      <p class="hero-sub">Last updated: December 8, 2026</p>
     </div>
   </section>
 
@@ -199,7 +197,8 @@
       <p class="section-text">We store the minimum necessary to operate the service:</p>
       <ul class="policy-list">
         <li><strong>Email address</strong> — provided at checkout via Stripe</li>
-        <li><strong>Stripe session ID</strong> — to link purchases to install tokens</li>
+        <li><strong>Stripe session ID</strong> — to link purchases to install codes</li>
+        <li><strong>A one-way hash of your machine's hardware identifier</strong>, sent by the Shoofly Advanced installer with your install code when you install, to count the machines a code is used on (up to 3)</li>
       </ul>
       <p class="section-text">That's it. We do not store agent data, prompts, telemetry, logs, or any user activity. Shoofly runs locally on your machine — nothing phones home.</p>
     </div>
@@ -217,7 +216,7 @@
       <h2 class="section-title">Reporting a vulnerability</h2>
       <p class="section-text">If you discover a security vulnerability, please report it responsibly:</p>
       <ul class="policy-list">
-        <li>Email <a href="mailto:security@shoofly.dev">security@shoofly.dev</a> with details of the vulnerability</li>
+        <li>Email <a href="mailto:support@shoofly.dev">support@shoofly.dev</a> with details of the vulnerability</li>
         <li>Include steps to reproduce, if possible</li>
         <li>Do not publicly disclose the issue until we've had a chance to address it</li>
       </ul>
@@ -228,7 +227,6 @@
         <li>We will keep you informed of our progress</li>
         <li>We will credit you in the advisory (unless you prefer to remain anonymous)</li>
       </ul>
-      <p class="note">Note: security@shoofly.dev needs to be set up. Flag for Evan.</p>
     </div>
   </section>
 
@@ -274,7 +272,7 @@
     <div class="container">
       <h2 class="section-title">security.txt</h2>
       <p class="section-text">The following content is also available at <code style="font-family: var(--font-mono); font-size: 0.9rem; color: #6ee7b7; background: var(--accent-dim); padding: 2px 6px; border-radius: 3px;">/.well-known/security.txt</code>:</p>
-      <div class="code-block">Contact: mailto:security@shoofly.dev
+      <div class="code-block">Contact: mailto:support@shoofly.dev
 Expires: 2027-03-26T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://shoofly.dev/.well-known/security.txt
@@ -285,7 +283,7 @@ Policy: https://shoofly.dev/security</div>
   <section class="doc-section">
     <div class="container">
       <h2 class="section-title">Contact</h2>
-      <p class="section-text">Security issues: <a href="mailto:security@shoofly.dev">security@shoofly.dev</a></p>
+      <p class="section-text">Security issues: <a href="mailto:support@shoofly.dev">support@shoofly.dev</a></p>
       <p class="section-text">General support: <a href="mailto:support@shoofly.dev">support@shoofly.dev</a></p>
     </div>
   </section>

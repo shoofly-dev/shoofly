@@ -59,7 +59,7 @@ Multiple channels supported — enter comma-separated choices during install.
 
 When a threat is detected at MEDIUM or HIGH confidence, you receive:
 
-> SHOOFLY BASIC 🪰🧹 WARNING: prompt injection detected on my-agent. Try ⚡🪰⚡ SHOOFLY ADVANCED to block attacks before they're inside your agent infra. shoofly.dev/advanced
+> 🪰 Shoofly Basic: prompt injection detected on my-agent. Not blocked: Basic warns on this. Advanced blocks before the call runs. shoofly.dev
 
 ---
 
@@ -79,18 +79,18 @@ LOW confidence = log only. Shoofly only bothers you when it's confident.
 
 | Feature | Basic (this repo) | Advanced |
 |---------|------------------|----------|
-| Price | **Free** | $5/mo |
-| Monitors threats | Yes | Yes |
-| Blocks threats | No | **Yes** |
-| Hook timing | Post-execution | **Pre-execution** |
-| `shoofly-check` binary | No | Yes |
-| `blocked.log` | No | Yes |
-| Policy file | Open source | Same open source |
-| Notification formula | WARNING 🪰🧹 | BLOCKED ⚡🪰⚡ |
+| Price | **Free** | $5 a month |
+| Blocks before the call runs | The core set (wipe commands, key and login-file reads) in Claude Code | The full rule set in Claude Code, Cowork and OpenClaw |
+| Alerts | On your computer | On your computer and your phone |
+| Bank Guard | No | Yes |
+| Rule updates | With releases | As attacks change |
+| Strict mode | No | Yes |
+| Licence | MIT | Proprietary |
+| Machines | Any | Up to 3 per install code |
 
-Basic monitors and alerts. Advanced intercepts and stops the threat before the tool executes.
+Shoofly Basic is free and open source. In Claude Code it blocks commands that wipe your home folder, your whole drive or a whole project, blocks reads or sends of your keys and login files (.env files, private keys, cloud logins), and alerts you on your computer. On OpenClaw it alerts you. Shoofly Advanced blocks before the call runs and adds the rules for "ignore your instructions" tricks and hidden-instruction patterns, Bank Guard, alerts on your phone, rule updates, strict mode and priority support.
 
-Upgrade: [shoofly.dev/advanced](https://shoofly.dev/advanced)
+Get Advanced: https://shoofly.dev/advanced ($5 a month)
 
 ---
 

@@ -13,8 +13,8 @@ Shoofly is a pre-execution security layer for AI agent runtimes. It sits between
 
 ## Tiers
 
-### Shoofly Basic (Free forever)
-Detects threats and sends multi-channel alerts. Never blocks. Runs as a background daemon monitoring your agent session logs. Install and forget.
+### Shoofly Basic (free)
+Shoofly Basic is free and open source. In Claude Code it blocks commands that wipe your home folder, your whole drive or a whole project, blocks reads or sends of your keys and login files (.env files, private keys, cloud logins), and alerts you on your computer. On OpenClaw it alerts you. In Claude Code it runs as a hook before each tool call; on OpenClaw it runs as a background watcher of your agent's log. Install and forget.
 
 Install: `curl -fsSL https://shoofly.dev/install.sh | bash`
 
@@ -27,10 +27,10 @@ Capabilities:
 - Tool response injection detection: malicious instructions embedded in tool call results
 - Multi-channel alerts: Telegram, WhatsApp, macOS notifications, terminal, OpenClaw gateway
 
-### Shoofly Advanced ($5/mo)
+### Shoofly Advanced ($5 a month)
 Full pre-execution blocking. Two-layer architecture: daemon (monitors + alerts) + hook (intercepts tool calls before they execute and returns a block decision). The hook fires via the before_tool_call lifecycle event — before the tool runs, not after.
 
-Install: `curl -fsSL https://shoofly.dev/install-advanced.sh | bash`
+Install: buy at https://shoofly.dev/#pricing; the install command with your personal install code arrives by email. One install code works on up to 3 of your machines while your subscription is active.
 
 Additional capabilities over Basic:
 - Pre-execution blocking: tool calls halted before execution, not just logged
@@ -39,6 +39,7 @@ Additional capabilities over Basic:
 - Unattended session protection: designed for Claude Code Dispatch, /loop, and scheduled tasks that run without a human watching
 - Claude Code hook support: integrates via Claude Code's PreToolUse dispatch hook
 - OpenClaw hook support: integrates via shoofly-hook extension (before_tool_call)
+- Bank Guard: Shoofly Bank Guard stops your AI agent from opening bank, brokerage, credit-card and payment-app sites, using a connector named for a bank or an account-linking service such as Plaid, or pulling your saved bank logins, unless you say yes. It is part of Shoofly Advanced, which stops the call before it runs.
 
 ## Claude Code and Dispatch Support
 
@@ -104,9 +105,8 @@ Rules are open and auditable: https://github.com/shoofly-dev/shoofly
 ## Install
 
 Basic (free): `curl -fsSL https://shoofly.dev/install.sh | bash`
-Advanced ($5/mo): `curl -fsSL https://shoofly.dev/install-advanced.sh | bash`
-Claude Code Advanced: `curl -fsSL https://shoofly.dev/install-claude-code-advanced.sh | bash`
+Advanced ($5 a month): buy at https://shoofly.dev/#pricing; the install command arrives by email.
 
 ClawHub (Basic): https://clawhub.ai/wow-leeroy-jenkins05/shoofly-basic
-ClawHub (Advanced): https://clawhub.ai/wow-leeroy-jenkins05/shoofly-advanced
+ClawHub (Advanced, the agent-side skill file; the blocking engine comes from the paid installer at shoofly.dev): https://clawhub.ai/wow-leeroy-jenkins05/shoofly-advanced
 GitHub: https://github.com/shoofly-dev/shoofly

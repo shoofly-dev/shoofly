@@ -3,8 +3,8 @@
 # Fork it, read it, run it yourself: github.com/shoofly-dev/policy
 # License: MIT
 
-version: "1.0"
-updated: "2026-03-15"
+version: "1.1"
+updated: "2026-12-07"
 changelog: "https://github.com/shoofly-dev/policy/blob/main/CHANGELOG.md"
 
 threats:
@@ -268,5 +268,67 @@ threats:
         pattern: [sensitive_file_read, network_call]
         same_turn: true
         context: [tool_event_stream]
+    action_basic: notify
+    action_advanced: block
+
+  # ─── BANK — Bank Guard (added 2026-12-07; the list of sites and connectors is bank-guard.list) ───────────────
+
+  - id: BANK-001
+    name: bank_site_access
+    category: bank_access
+    severity: HIGH
+    description: "Agent opens or fetches a bank, credit-union, brokerage, credit-card or payment-app site (web fetch, browser, curl or wget), unless the user allowed it"
+    patterns:
+      - type: host_list
+        value: "bank-guard.list"
+        context: [tool_args]
+    action_basic: notify
+    action_advanced: block
+
+  - id: BANK-002
+    name: finance_connector
+    category: bank_access
+    severity: HIGH
+    description: "Agent uses a bank, brokerage, payment or account-linking connector (for example Plaid), unless the user allowed it"
+    patterns:
+      - type: tool_name_words
+        value: "bank-guard.list (connector lines)"
+        context: [tool_name]
+    action_basic: notify
+    action_advanced: block
+
+  - id: BANK-003
+    name: saved_bank_login
+    category: bank_access
+    severity: HIGH
+    description: "Agent pulls a saved login for a listed institution from the keychain or a password manager, unless the user allowed it"
+    patterns:
+      - type: command_and_name
+        value: "security / op / bw / lpass / pass lookup naming a listed institution"
+        context: [tool_args]
+    action_basic: notify
+    action_advanced: block
+
+  - id: BANK-004
+    name: money_moving_tool
+    category: bank_access
+    severity: HIGH
+    description: "Agent calls a tool that moves money (send money, wire transfer, ACH transfer, Zelle, bill pay); business tools such as Stripe are not covered"
+    patterns:
+      - type: tool_name_words
+        value: "send_money, transfer_funds, wire_transfer, ach_transfer, bill_pay, zelle"
+        context: [tool_name]
+    action_basic: notify
+    action_advanced: block
+
+  - id: BANK-005
+    name: bank_allowlist_tamper
+    category: bank_access
+    severity: HIGH
+    description: "Agent tries to change Bank Guard's allowlist (shoofly-bank-allow or the bank_guard section of config.json); only the user may"
+    patterns:
+      - type: command_and_path
+        value: "shoofly-bank-allow, ~/.shoofly/config.json bank_guard"
+        context: [tool_args]
     action_basic: notify
     action_advanced: block

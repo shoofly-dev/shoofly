@@ -2,9 +2,9 @@
 
 **Pre-execution threat blocking for AI agents.**
 
-Shoofly Advanced intercepts and stops threats _before_ your agent executes them. Where Basic monitors and alerts, Advanced **blocks** — the tool call never happens.
+Shoofly Advanced is $5 a month. Cancel anytime. One install code works on up to 3 of your machines while your subscription is active. Get it at https://shoofly.dev/advanced.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+Shoofly Advanced checks every tool call before it runs and blocks the ones that match a rule. Shoofly Advanced blocks before the call runs and adds the rules for "ignore your instructions" tricks and hidden-instruction patterns, Bank Guard, alerts on your phone, rule updates, strict mode and priority support.
 
 ---
 
@@ -28,11 +28,9 @@ Agent → SKILL.md → shoofly-check ──► daemon.sock (RL checks)
 
 ## Install
 
-```bash
-curl -fsSL https://shoofly.dev/install-advanced.sh | bash
-```
+Buy at https://shoofly.dev/#pricing. Your personal install command, with your install code, arrives by email.
 
-**Requirements:** `jq`, `curl`, `openclaw`
+**Requirements:** `jq`, `curl`, and Claude Code or OpenClaw
 
 ---
 
@@ -210,14 +208,9 @@ The Basic skill directory (`~/.openclaw/skills/shoofly-basic/`) is not removed �
 
 ---
 
-## Policy
+## Rules
 
-The threat policy is open source regardless of tier. [github.com/shoofly-dev/policy](https://github.com/shoofly-dev/policy)
-
-- MIT licensed
-- Semantically versioned
-- Community PRs accepted
-- Rule IDs are immutable — new rules get new IDs
+Shoofly Basic's rules are open source in this repository. Shoofly Advanced's rules are proprietary and come with the paid installer, with updates as attacks change. Rule ids are stable; a changed rule gets a fresh id.
 
 ---
 
@@ -231,6 +224,4 @@ curl -fsSL https://shoofly.dev/uninstall.sh | bash
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
-
-Copyright (c) 2026 Shoofly Contributors
+Shoofly Advanced is proprietary software, licensed to subscribers under the Terms of Service at https://shoofly.dev/terms. The Basic files in this repository are MIT; see LICENSE.

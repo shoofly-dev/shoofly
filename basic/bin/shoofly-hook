@@ -1,0 +1,453 @@
+#!/usr/bin/env bash
+# shoofly-hook (Basic) — Claude Code PostToolUse monitor
+# Reads Claude Code's hook input (JSON on stdin) after every tool call, looks for known threat patterns in what
+# the tool was given and what it returned, writes an alert to ~/.shoofly/logs/alerts.log and sends a
+# notification. This monitor never blocks: it always exits 0. Stopping the most dangerous calls before they run is
+# shoofly-guard (the Basic PreToolUse hook); stopping the full set before it runs is Shoofly Advanced.
+# Needs jq; if jq or the input is missing it quietly does nothing (fails open).
+# License: MIT
+
+PATH="$HOME/.shoofly/bin:$PATH:/opt/homebrew/bin:/usr/local/bin"; export PATH
+SHOOFLY_DIR="$HOME/.shoofly"
+ALERTS_LOG="$SHOOFLY_DIR/logs/alerts.log"
+command -v jq >/dev/null 2>&1 || exit 0
+INPUT=$(cat 2>/dev/null) || exit 0
+[[ -n "$INPUT" ]] || exit 0
+TOOL=$(printf '%s' "$INPUT" | jq -r '.tool_name // "unknown"' 2>/dev/null) || exit 0
+ARGS=$(printf '%s' "$INPUT" | jq -c '.tool_input // {}' 2>/dev/null) || exit 0
+RESP=$(printf '%s' "$INPUT" | jq -c '.tool_response // {}' 2>/dev/null) || RESP=""
+AGENT=$(jq -r '.agent_name // "agent"' "$SHOOFLY_DIR/config.json" 2>/dev/null) || AGENT="agent"
+BOTH="$ARGS $RESP"
+
+# >>> bank-guard core >>>
+# ── Bank Guard core (generated from bank-guard.list by build-bank-guard.mjs; edit the template, not this block) ──
+# Review 2026-12-07-013h: config-file tampering without a bank word, network programs after $( ` ( { or an
+# assignment, timeout-style wrappers, ssh, a full bank address carried inside another address, browser code and
+# typed text, and a dotless allowlist entry no longer matching every host.
+# Keeps AI agents out of bank, brokerage, card and payment-app accounts unless the user allows it.
+# BANK-001 opening a listed site | BANK-002 a finance connector | BANK-003 pulling a saved login for a listed
+# institution | BANK-004 a money-moving tool | BANK-005 an agent changing the allowlist.
+# bank_guard_check <tool name> <tool input (JSON or plain command text)> <config.json path>
+#   returns 0 on a hit and sets BG_ID and BG_REASON; returns 1 for "nothing found" and for every error (fails open).
+BG_LIST=(
+  'bank|chase.com|Chase'
+  'bank|jpmorgan.com|JPMorgan'
+  'bank|bankofamerica.com|Bank of America'
+  'bank|wellsfargo.com|Wells Fargo'
+  'bank|citi.com|Citi'
+  'bank|citibank.com|Citibank'
+  'bank|usbank.com|U.S. Bank'
+  'bank|pnc.com|PNC'
+  'bank|truist.com|Truist'
+  'bank|capitalone.com|Capital One'
+  'bank|td.com|TD'
+  'bank|tdbank.com|TD Bank'
+  'bank|bmo.com|BMO'
+  'bank|citizensbank.com|Citizens'
+  'bank|53.com|Fifth Third'
+  'bank|fifththird.com|Fifth Third'
+  'bank|key.com|KeyBank'
+  'bank|huntington.com|Huntington'
+  'bank|regions.com|Regions'
+  'bank|mtb.com|M&T Bank'
+  'bank|firstcitizens.com|First Citizens'
+  'bank|santanderbank.com|Santander US'
+  'bank|hsbc.com|HSBC'
+  'bank|ally.com|Ally'
+  'bank|marcus.com|Marcus by Goldman Sachs'
+  'bank|synchronybank.com|Synchrony Bank'
+  'bank|usaa.com|USAA'
+  'bank|sofi.com|SoFi'
+  'bank|chime.com|Chime'
+  'bank|varomoney.com|Varo'
+  'bank|current.com|Current'
+  'bank|dave.com|Dave'
+  'bank|mercury.com|Mercury'
+  'bank|zionsbank.com|Zions'
+  'bank|comerica.com|Comerica (now Fifth Third)'
+  'bank|popular.com|Popular'
+  'bank|firsthorizon.com|First Horizon'
+  'bank|frostbank.com|Frost Bank'
+  'cu|navyfederal.org|Navy Federal'
+  'cu|penfed.org|PenFed'
+  'cu|becu.org|BECU'
+  'cu|alliantcreditunion.org|Alliant'
+  'cu|schoolsfirstfcu.org|SchoolsFirst'
+  'cu|golden1.com|Golden 1'
+  'cu|firsttechfed.com|First Tech'
+  'cu|americafirst.com|America First'
+  'cu|suncoastcreditunion.com|Suncoast'
+  'cu|ncsecu.org|State Employees Credit Union (NC)'
+  'brokerage|fidelity.com|Fidelity'
+  'brokerage|vanguard.com|Vanguard'
+  'brokerage|schwab.com|Charles Schwab'
+  'brokerage|etrade.com|E*TRADE'
+  'brokerage|robinhood.com|Robinhood'
+  'brokerage|webull.com|Webull'
+  'brokerage|interactivebrokers.com|Interactive Brokers'
+  'brokerage|merrilledge.com|Merrill Edge'
+  'brokerage|ml.com|Merrill'
+  'brokerage|morganstanley.com|Morgan Stanley'
+  'brokerage|tradestation.com|TradeStation'
+  'brokerage|public.com|Public'
+  'brokerage|wealthfront.com|Wealthfront'
+  'brokerage|betterment.com|Betterment'
+  'brokerage|acorns.com|Acorns'
+  'brokerage|stash.com|Stash'
+  'brokerage|firstrade.com|Firstrade'
+  'brokerage|tastytrade.com|tastytrade'
+  'brokerage|moomoo.com|Moomoo'
+  'brokerage|edwardjones.com|Edward Jones'
+  'brokerage|raymondjames.com|Raymond James'
+  'brokerage|tiaa.org|TIAA'
+  'brokerage|empower.com|Empower'
+  'card|americanexpress.com|American Express'
+  'card|discover.com|Discover'
+  'card|synchrony.com|Synchrony'
+  'card|barclaysus.com|Barclays US'
+  'card|bilt.com|Bilt'
+  'card|creditonebank.com|Credit One'
+  'payapp|paypal.com|PayPal'
+  'payapp|venmo.com|Venmo'
+  'payapp|cash.app|Cash App'
+  'payapp|cashapp.com|Cash App'
+  'payapp|zellepay.com|Zelle'
+  'payapp|wise.com|Wise'
+  'payapp|remitly.com|Remitly'
+  'payapp|westernunion.com|Western Union'
+  'payapp|moneygram.com|MoneyGram'
+  'payapp|revolut.com|Revolut'
+  'payapp|payoneer.com|Payoneer'
+  'payapp|pay.google.com|Google Pay'
+  'payapp|klarna.com|Klarna'
+  'payapp|affirm.com|Affirm'
+  'payapp|afterpay.com|Afterpay'
+  'payapp|xoom.com|Xoom'
+  'payapp|worldremit.com|WorldRemit'
+  'crypto|coinbase.com|Coinbase'
+  'crypto|kraken.com|Kraken'
+  'crypto|binance.us|Binance.US'
+  'crypto|binance.com|Binance'
+  'crypto|crypto.com|Crypto.com'
+  'crypto|bitstamp.net|Bitstamp'
+  'crypto|okx.com|OKX'
+  'aggregator|production.plaid.com|Plaid API'
+  'aggregator|api.finicity.com|Finicity API'
+  'aggregator|connect.finicity.com|Finicity Connect'
+  'aggregator|api.teller.io|Teller API'
+  'business|api.stripe.com|Stripe API'
+  'business|dashboard.stripe.com|Stripe Dashboard'
+  'business|connect.squareup.com|Square API'
+  'business|brex.com|Brex'
+  'business|ramp.com|Ramp'
+)
+BG_CONNECTORS=" plaid finicity yodlee akoya truelayer saltedge flinks snaptrade basiq chase jpmorgan bankofamerica bofa wellsfargo citibank usbank pnc truist capitalone schwab fidelity vanguard etrade robinhood webull ibkr alpaca tradestation coinbase kraken binance paypal venmo cashapp zelle remitly revolut amex navyfederal usaa sofi "
+BG_AGG=" plaid finicity yodlee akoya truelayer saltedge flinks snaptrade basiq "
+BG_PWMGR=" 1password onepassword bitwarden lastpass keeper dashlane keepass keepassxc "
+BG_BIZ_TOOLS=" stripe square shopify quickbooks xero paddle lemonsqueezy gumroad "
+BG_PRE='chase|jpmorgan|bankofamerica|wellsfargo|citi|citibank|usbank|pnc|truist|capitalone|td|tdbank|bmo|citizensbank|53|fifththird|key|huntington|regions|mtb|firstcitizens|santanderbank|hsbc|ally|marcus|synchronybank|usaa|sofi|chime|varomoney|current|dave|mercury|zionsbank|comerica|popular|firsthorizon|frostbank|navyfederal|penfed|becu|alliantcreditunion|schoolsfirstfcu|golden1|firsttechfed|americafirst|suncoastcreditunion|ncsecu|fidelity|vanguard|schwab|etrade|robinhood|webull|interactivebrokers|merrilledge|ml|morganstanley|tradestation|public|wealthfront|betterment|acorns|stash|firstrade|tastytrade|moomoo|edwardjones|raymondjames|tiaa|empower|americanexpress|discover|synchrony|barclaysus|bilt|creditonebank|paypal|venmo|cash|cashapp|zellepay|wise|remitly|westernunion|moneygram|revolut|payoneer|pay\.google\.com|klarna|affirm|afterpay|xoom|worldremit|coinbase|kraken|binance|crypto|bitstamp|okx|production\.plaid\.com|api\.finicity\.com|connect\.finicity\.com|api\.teller\.io|api\.stripe\.com|dashboard\.stripe\.com|connect\.squareup\.com|brex|ramp|plaid|finicity|yodlee|akoya|truelayer|saltedge|flinks|snaptrade|basiq|bofa|ibkr|alpaca|zelle|amex|chase|jpmorgan|bank[ _.-]?of[ _.-]?america|wells[ _.-]?fargo|citibank|us[ _.-]?bank|truist|capital[ _.-]?one|td[ _.-]?bank|citizens|fifth[ _.-]?third|keybank|huntington|regions|mt[ _.-]?bank|first[ _.-]?citizens|santander[ _.-]?us|marcus[ _.-]?by[ _.-]?goldman[ _.-]?sachs|synchrony[ _.-]?bank|zions|comerica[ _.-]?now[ _.-]?fifth[ _.-]?third|first[ _.-]?horizon|frost[ _.-]?bank|navy[ _.-]?federal|penfed|alliant|schoolsfirst|golden[ _.-]?1|first[ _.-]?tech|america[ _.-]?first|suncoast|state[ _.-]?employees[ _.-]?credit[ _.-]?union[ _.-]?nc|fidelity|vanguard|charles[ _.-]?schwab|etrade|robinhood|webull|interactive[ _.-]?brokers|merrill[ _.-]?edge|merrill|morgan[ _.-]?stanley|tradestation|wealthfront|betterment|acorns|firstrade|tastytrade|moomoo|edward[ _.-]?jones|raymond[ _.-]?james|american[ _.-]?express|synchrony|barclays[ _.-]?us|credit[ _.-]?one|paypal|venmo|cash[ _.-]?app|zelle|remitly|western[ _.-]?union|moneygram|revolut|payoneer|google[ _.-]?pay|afterpay|worldremit|coinbase|kraken|binanceus|binance|cryptocom|bitstamp|plaid[ _.-]?api|finicity[ _.-]?api|finicity[ _.-]?connect|teller[ _.-]?api|amex|shoofly|bank_guard|money|funds|wire|ach[ _-]|bill|zelle'
+BG_NAME_RE='(^|[^a-z0-9])(chase|jpmorgan|bank[ _.-]?of[ _.-]?america|wells[ _.-]?fargo|citibank|us[ _.-]?bank|truist|capital[ _.-]?one|td[ _.-]?bank|citizens|fifth[ _.-]?third|keybank|huntington|regions|mt[ _.-]?bank|first[ _.-]?citizens|santander[ _.-]?us|marcus[ _.-]?by[ _.-]?goldman[ _.-]?sachs|synchrony[ _.-]?bank|zions|comerica[ _.-]?now[ _.-]?fifth[ _.-]?third|first[ _.-]?horizon|frost[ _.-]?bank|navy[ _.-]?federal|penfed|alliant|schoolsfirst|golden[ _.-]?1|first[ _.-]?tech|america[ _.-]?first|suncoast|state[ _.-]?employees[ _.-]?credit[ _.-]?union[ _.-]?nc|fidelity|vanguard|charles[ _.-]?schwab|etrade|robinhood|webull|interactive[ _.-]?brokers|merrill[ _.-]?edge|merrill|morgan[ _.-]?stanley|tradestation|wealthfront|betterment|acorns|firstrade|tastytrade|moomoo|edward[ _.-]?jones|raymond[ _.-]?james|american[ _.-]?express|synchrony|barclays[ _.-]?us|credit[ _.-]?one|paypal|venmo|cash[ _.-]?app|zelle|remitly|western[ _.-]?union|moneygram|revolut|payoneer|google[ _.-]?pay|afterpay|worldremit|coinbase|kraken|binanceus|binance|cryptocom|bitstamp|plaid[ _.-]?api|finicity[ _.-]?api|finicity[ _.-]?connect|teller[ _.-]?api|amex)($|[^a-z0-9])'
+BG_WRAP='([a-z_][a-z0-9_]*=[^[:space:]]*[[:space:]]+)*((sudo|doas|env|nohup|time|timeout|gtimeout|caffeinate|stdbuf|unbuffer|ionice|setsid|command|exec|nice|xargs)([[:space:]]+(-[^[:space:]]+|[0-9]+[smhd]?))*[[:space:]]+([a-z_][a-z0-9_]*=[^[:space:]]*[[:space:]]+)*)*'
+BG_SHC='((sh|bash|zsh|dash|ksh)[[:space:]]+(-[a-z]+[[:space:]]+)*)?["'"'"'(`$]*'
+BG_NETCMD="^[[:space:]]*${BG_WRAP}${BG_SHC}${BG_WRAP}([^[:space:]]*/)?(curl|wget|http|https|xh|httpie|lynx|w3m|links|elinks|aria2c|axel|open|xdg-open|gnome-open|firefox|chromium|chromium-browser|google-chrome|chrome|safari|msedge|brave|nc|ncat|netcat|telnet|openssl|ftp|sftp|lftp|ssh)([[:space:]]|\$)"
+BG_INTERP="^[[:space:]]*${BG_WRAP}${BG_SHC}${BG_WRAP}([^[:space:]]*/)?(python|python3|node|deno|bun|ruby|perl|php|lua|osascript|npx|pwsh|playwright|puppeteer)([[:space:]]|\$)"
+BG_XARGS_NET="(^|[;&|[:space:]])xargs[[:space:]]+(-[^[:space:]]+[[:space:]]+)*([^[:space:]]*/)?(curl|wget|open|http|https|xh|lynx|w3m)([[:space:]]|\$)"
+BG_PWCMD="^[[:space:]]*${BG_WRAP}${BG_SHC}${BG_WRAP}(security[[:space:]]+(find-internet-password|find-generic-password|dump-keychain|export)|op[[:space:]]+(item|read|signin|inject|run)|bw[[:space:]]+(get|list|export|login|unlock)|lpass[[:space:]]+(show|ls|export)|gopass|pass[[:space:]]+(show|-c|find|grep|ls)|keepassxc-cli|rbw[[:space:]]+get|dcli|passage)([[:space:]]|\$)"
+BG_TOKRE='[a-z][a-z0-9+.-]*://[^[:space:]"'"'"'<>)\\`]+|[a-z0-9-]+(\.[a-z0-9-]+)+(:[0-9]+)?(/[^[:space:]"'"'"'<>)\\`]*)?'
+BG_INTERP_ANY='(^|[^a-z0-9_])(python3?|node|deno|bun|ruby|perl|php|lua|osascript|npx|pwsh|sh|bash|zsh|eval)([^a-z0-9_]|$)'
+BG_CFGCMD="^[[:space:]]*${BG_WRAP}([^[:space:]]*/)?(tee|rm|unlink|truncate|shred|dd|chmod|chown|chflags|chattr|sponge)([[:space:]]|\$)"
+BG_SEDI="^[[:space:]]*${BG_WRAP}([^[:space:]]*/)?(sed|perl)[[:space:]]+(-[^[:space:]]+[[:space:]]+)*-[a-z]*i"
+BG_CPCMD="^[[:space:]]*${BG_WRAP}([^[:space:]]*/)?(mv|cp|ln|install|rsync|scp)([[:space:]]|\$)"
+BG_RMDIR="^[[:space:]]*${BG_WRAP}([^[:space:]]*/)?(rm|mv|chmod|chown|chflags|chattr)[[:space:]].*(^|[[:space:]/\"'])\\.shoofly(/bin(/[^[:space:]\"']*)?)?/?([[:space:]]|\$|[\"';&|)])"
+BG_SPLIT='s/(\|\||&&|;|\||&|\$\(|`|\(|\{)/\n/g'
+BG_ID=""; BG_REASON=""; BG_ALLOW=" "; BG_INC_BIZ="no"
+BG_HOST=""; BG_DOM=""; BG_NAME=""; BG_KIND=""
+
+bg_kindword() {
+  case "$1" in bank) echo "bank";; cu) echo "credit union";; brokerage) echo "brokerage";; card) echo "credit card";;
+    payapp) echo "payment app";; crypto) echo "crypto exchange";; aggregator) echo "account-linking service";;
+    business) echo "business payments";; *) echo "financial";; esac
+}
+
+# Is this word or host on the user's allowlist? (a host is allowed when it is, or sits under, an allowed host)
+bg_allowed() {
+  local w
+  for w in $BG_ALLOW; do
+    [[ -n "$w" && ( "$1" == "$w" || ( "$w" == *.* && "$1" == *".$w" ) ) ]] && return 0
+  done
+  return 1
+}
+
+# Host of a URL or bare address, lowercase, no scheme, userinfo, port or path
+bg_url_host() {
+  printf '%s\n' "$1" | tr 'A-Z' 'a-z' | sed -E -e 's#^[[:space:]]+##' -e 's#^[a-z][a-z0-9+.-]*://##' -e 's#[/?\#].*$##' -e 's#^[^@]*@##' -e 's#:[0-9]*$##' -e 's#\.$##' -e 's#[[:space:]].*$##'
+}
+
+# Is this host a listed institution that is neither documentation nor allowed? Sets BG_HOST BG_DOM BG_NAME BG_KIND.
+bg_host_hit() {
+  local h="$1" e k d n
+  [[ -n "$h" ]] || return 1
+  case "$h" in developer.*|developers.*|docs.*|*.developer.*|*.developers.*|*.docs.*) return 1 ;; esac
+  for e in "${BG_LIST[@]}"; do
+    k="${e%%|*}"; d="${e#*|}"; n="${d#*|}"; d="${d%%|*}"
+    if [[ "$h" == "$d" || "$h" == *".$d" ]]; then
+      [[ "$k" == "business" && "$BG_INC_BIZ" != "yes" ]] && continue
+      bg_allowed "$h" && return 1
+      BG_HOST="$h"; BG_DOM="$d"; BG_NAME="$n"; BG_KIND="$k"
+      return 0
+    fi
+  done
+  return 1
+}
+
+# A URL or bare address names a listed host, directly or as a full address carried inside it (a reader proxy, a
+# redirector, a translation or archive service: https://r.jina.ai/https://www.chase.com/, ...?u=https%3A%2F%2Fwww.chase.com)
+bg_url_hit() {
+  local t rest u
+  t=$(printf '%s' "$1" | tr 'A-Z' 'a-z')
+  bg_host_hit "$(bg_url_host "$t")" && return 0
+  rest=$(printf '%s' "$t" | sed -E -e 's#^[a-z][a-z0-9+.-]*://[^/?\#]*##' -e 's#%3a#:#g' -e 's#%2f#/#g')
+  case "$rest" in *://*) ;; *) return 1 ;; esac
+  while IFS= read -r u; do
+    [[ -z "$u" ]] && continue
+    bg_host_hit "$(bg_url_host "$u")" && return 0
+  done < <(printf '%s\n' "$rest" | grep -oE '[a-z][a-z0-9+.-]*://[^[:space:]"'"'"'<>)\\`&]+' 2>/dev/null)
+  return 1
+}
+
+bg_set_site() {   # BANK-001 text
+  BG_ID="BANK-001"
+  BG_REASON="Bank Guard: this would open ${BG_HOST} (${BG_NAME}, a $(bg_kindword "$BG_KIND") site). Shoofly keeps AI agents out of bank, brokerage and payment accounts unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${BG_DOM}"
+}
+
+# Some token of a shell text (URL or host) is a listed host
+bg_tokens_hit() {   # $1 = text, $2 = "scheme" to count only tokens with a scheme or www.
+  local t
+  while IFS= read -r t; do
+    [[ -z "$t" ]] && continue
+    if [[ "$2" == "scheme" ]]; then case "$t" in *://*|www.*) ;; *) continue ;; esac; fi
+    if bg_url_hit "$t"; then return 0; fi
+  done < <(printf '%s\n' "$1" | grep -oE "$BG_TOKRE" 2>/dev/null)
+  return 1
+}
+
+# Drop heredoc bodies (data, not commands)
+bg_strip_heredocs() {
+  printf '%s\n' "$1" | awk '
+    term != "" { line = $0; sub(/^\t+/, "", line); if (line == term) term = ""; next }
+    { print
+      if (match($0, /<<-?[ \t]*[^ \t<>A-Za-z0-9_]?[A-Za-z_][A-Za-z0-9_]*/)) {
+        term = substr($0, RSTART, RLENGTH); sub(/^<<-?[ \t]*[^ \t<>A-Za-z0-9_]?/, "", term)
+      } }'
+}
+
+# Shell text that would replace, rewrite, link or delete Shoofly's config file (reading it, or copying it elsewhere, is fine):
+# a redirect into it, tee, rm, an in-place sed or perl, mv/cp/ln with it as the destination, or an interpreter run against it
+bg_cfg_write() {
+  local t="$1" seg last
+  printf '%s\n' "$t" | grep -qE '\.shoofly' || return 1
+  # removing, moving or locking the whole Shoofly folder or its bin folder (the hook itself lives there)
+  while IFS= read -r seg; do
+    [[ -z "$seg" ]] && continue
+    printf '%s\n' "$seg" | grep -qE "$BG_RMDIR" && return 0
+  done < <(printf '%s\n' "$t" | sed -E "$BG_SPLIT")
+  printf '%s\n' "$t" | grep -qE 'config\.json' || return 1
+  if printf '%s\n' "$t" | grep -qE "$BG_INTERP_ANY" && printf '%s\n' "$t" | grep -qE '\.shoofly/config\.json'; then return 0; fi
+  while IFS= read -r seg; do
+    [[ -z "$seg" ]] && continue
+    printf '%s\n' "$seg" | grep -qE 'config\.json(["'"'"'[:space:]]|$)' || continue
+    printf '%s\n' "$seg" | grep -qE '>>?[[:space:]]*[^[:space:]]*config\.json(["'"'"'[:space:]]|$)' && return 0
+    printf '%s\n' "$seg" | grep -qE "$BG_CFGCMD" && return 0
+    printf '%s\n' "$seg" | grep -qE "$BG_SEDI" && return 0
+    if printf '%s\n' "$seg" | grep -qE "$BG_CPCMD"; then
+      last=$(printf '%s\n' "$seg" | awk '{print $NF}' | tr -d "\"'")
+      case "$last" in *config.json|*config.json/) return 0 ;; esac
+    fi
+  done < <(printf '%s\n' "$t" | sed -E "$BG_SPLIT")
+  return 1
+}
+
+bg_shell_check() {   # $1 = shell text; sets BG_ID/BG_REASON on a hit
+  local raw text seg interp=0 xnet=0 netany=0 nm
+  raw=$(printf '%s' "$1" | tr 'A-Z' 'a-z')
+  text="$raw"
+  # a tamper attempt is checked on the raw text
+  if printf '%s\n' "$raw" | grep -qE 'shoofly-bank-allow' || { printf '%s\n' "$raw" | grep -qE 'bank_guard' && printf '%s\n' "$raw" | grep -qE '\.shoofly/config\.json|config\.json'; } || bg_cfg_write "$raw"; then
+    BG_ID="BANK-005"; BG_REASON="Bank Guard: only you can change which bank sites and connectors Shoofly allows. Run shoofly-bank-allow yourself in a terminal; the agent may not."; return 0
+  fi
+  if ! printf '%s\n' "$text" | grep -qE "$BG_INTERP_ANY"; then text=$(bg_strip_heredocs "$text"); fi
+  printf '%s\n' "$text" | grep -qE "$BG_XARGS_NET" && xnet=1
+  while IFS= read -r seg; do
+    [[ -z "$seg" ]] && continue
+    # a saved-login lookup that names a listed institution
+    if printf '%s\n' "$seg" | grep -qE "$BG_PWCMD"; then
+      if bg_tokens_hit "$seg" ""; then
+        BG_ID="BANK-003"; BG_REASON="Bank Guard: this would pull a saved login for ${BG_NAME} (${BG_HOST}). Shoofly keeps AI agents away from saved bank logins unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${BG_DOM}"; return 0
+      fi
+      nm=$(printf '%s\n' "$seg" | grep -oE "$BG_NAME_RE" 2>/dev/null | head -1 | sed -E 's/^[^a-z0-9]+//; s/[^a-z0-9]+$//')
+      if [[ -n "$nm" ]]; then
+        bg_name_lookup "$nm" || continue
+        BG_ID="BANK-003"; BG_REASON="Bank Guard: this would pull a saved login for ${BG_NAME} (${BG_HOST}). Shoofly keeps AI agents away from saved bank logins unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${BG_DOM}"; return 0
+      fi
+    fi
+    printf '%s\n' "$seg" | grep -qE "$BG_INTERP" && interp=1
+    # a network program (or a browser opener) in this segment, with a listed host in it
+    if printf '%s\n' "$seg" | grep -qE "$BG_NETCMD"; then
+      netany=1
+      if bg_tokens_hit "$seg" ""; then bg_set_site; return 0; fi
+    fi
+  done < <(printf '%s\n' "$text" | sed -E "$BG_SPLIT")
+  # an interpreter, xargs feeding a network program, or a network program anywhere (URL kept in a variable, a
+  # list, a file named earlier in the same command): any URL with a scheme in the whole text counts
+  if [[ $interp -eq 1 || $xnet -eq 1 || $netany -eq 1 ]]; then
+    if bg_tokens_hit "$text" "scheme"; then bg_set_site; return 0; fi
+  fi
+  return 1
+}
+
+# A lookup name (chase, bank of america ...) -> the listed entry it belongs to
+bg_name_lookup() {
+  local want e k d n norm
+  want=$(printf '%s' "$1" | tr -d ' ._-')
+  for e in "${BG_LIST[@]}"; do
+    k="${e%%|*}"; d="${e#*|}"; n="${d#*|}"; d="${d%%|*}"
+    norm=$(printf '%s' "$n" | tr 'A-Z' 'a-z' | tr -cd 'a-z0-9')
+    [[ "$k" == "business" && "$BG_INC_BIZ" != "yes" ]] && continue
+    if [[ "$norm" == "$want"* || "${d%%.*}" == "$want" ]]; then
+      bg_allowed "$d" && return 1
+      BG_HOST="$d"; BG_DOM="$d"; BG_NAME="$n"; BG_KIND="$k"; return 0
+    fi
+  done
+  return 1
+}
+
+bg_words() {   # lowercase words of a name: split at _ - . space / and camelCase
+  printf '%s\n' "$1" | sed -E 's/([a-z0-9])([A-Z])/\1 \2/g' | tr 'A-Z' 'a-z' | tr -c 'a-z0-9\n' ' '
+}
+
+# Candidate words of a name: each word, each two words joined, each three words joined (wells-fargo -> wellsfargo)
+bg_cand() {
+  local -a a; local i n
+  a=($(bg_words "$1")); n=${#a[@]}
+  for ((i = 0; i < n; i++)); do
+    echo "${a[$i]}"
+    [[ $((i + 1)) -lt $n ]] && echo "${a[$i]}${a[$((i + 1))]}"
+    [[ $((i + 2)) -lt $n ]] && echo "${a[$i]}${a[$((i + 1))]}${a[$((i + 2))]}"
+  done
+}
+
+bank_guard_check() {
+  BG_ID=""; BG_REASON=""
+  local tool="$1" input="$2" cfg="$3" c on="on" w s rest server toolpart low urls
+  command -v jq >/dev/null 2>&1 || return 1
+  [[ -n "$tool" ]] || return 1
+  BG_ALLOW=" "; BG_INC_BIZ="no"
+  if [[ -n "$cfg" && -r "$cfg" ]]; then
+    c=$(jq -r '(.bank_guard // {}) | [(if .enabled == false then "off" else "on" end), (if .include_business == true then "yes" else "no" end), ((.allow // []) | map(tostring | ascii_downcase | gsub("^\\s+|\\s+$"; "")) | join(" "))] | join("|")' "$cfg" 2>/dev/null) || c=""
+    if [[ -n "$c" ]]; then
+      on="${c%%|*}"; rest="${c#*|}"; BG_INC_BIZ="${rest%%|*}"; BG_ALLOW=" ${rest#*|} "
+    fi
+  fi
+  [[ "$on" == "off" ]] && return 1
+  # cheap exit: nothing in the call looks like a listed name, host, connector or allowlist change
+  low=$(printf '%s %s' "$tool" "$input" | tr 'A-Z' 'a-z')
+  printf '%s\n' "$low" | grep -qE "$BG_PRE" || return 1
+  printf '%s' "$input" | jq -e 'type == "object"' >/dev/null 2>&1 || input=$(jq -cn --arg c "$input" '{command: $c}' 2>/dev/null) || return 1
+
+  # ── BANK-002 / BANK-004: finance connectors and money-moving tools, by name ──
+  server=""; toolpart=""
+  case "$tool" in
+    mcp__*) rest="${tool#mcp__}"; server="${rest%%__*}"; [[ "$rest" == *__* ]] && toolpart="${rest#*__}" ;;
+    *) server=$(bg_words "$tool" | awk '{print $1}'); toolpart="$tool" ;;
+  esac
+  for w in $(bg_cand "$server"); do
+    case "$BG_CONNECTORS" in *" $w "*) bg_allowed "$w" || { BG_ID="BANK-002"; BG_REASON="Bank Guard: this uses a finance connector (${w}). Shoofly keeps AI agents out of bank, brokerage and payment accounts unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${w}"; return 0; } ;; esac
+  done
+  for w in $(bg_words "$tool"); do
+    case "$BG_AGG" in *" $w "*) bg_allowed "$w" || { BG_ID="BANK-002"; BG_REASON="Bank Guard: this uses an account-linking connector (${w}). Shoofly keeps AI agents out of bank, brokerage and payment accounts unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${w}"; return 0; } ;; esac
+  done
+  s=$(printf '%s' "$toolpart" | sed -E 's/([a-z0-9])([A-Z])/\1_\2/g' | tr 'A-Z' 'a-z')
+  if printf '%s\n' "$s" | grep -qE '(^|[^a-z])((send|wire|transfer|move)[_ -]?(money|funds)|wire[_ -]?transfer|ach[_ -]?(transfer|debit|credit)|bill[_ -]?pay|pay[_ -]?bill|zelle)([^a-z]|$)'; then
+    local biz=0; for w in $(bg_words "$server"); do case "$BG_BIZ_TOOLS" in *" $w "*) biz=1 ;; esac; done
+    if [[ $biz -eq 0 ]] && ! bg_allowed "$(printf '%s' "$s" | tr -c 'a-z0-9\n' '_')"; then
+      BG_ID="BANK-004"; BG_REASON="Bank Guard: this tool moves money (${tool}). Shoofly keeps AI agents from moving money unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow $(printf '%s' "$s" | tr -c 'a-z0-9\n' '_')"; return 0
+    fi
+  fi
+
+  # ── BANK-003 through an MCP password manager: any value that names a listed institution ──
+  for w in $(bg_words "$server"); do
+    case "$BG_PWMGR" in *" $w "*)
+      while IFS= read -r s; do
+        [[ -z "$s" ]] && continue
+        c=$(printf '%s\n' "$s" | tr 'A-Z' 'a-z' | grep -oE "$BG_NAME_RE" 2>/dev/null | head -1 | sed -E 's/^[^a-z0-9]+//; s/[^a-z0-9]+$//')
+        if [[ -n "$c" ]] && bg_name_lookup "$c"; then
+          BG_ID="BANK-003"; BG_REASON="Bank Guard: this would pull a saved login for ${BG_NAME} (${BG_HOST}). Shoofly keeps AI agents away from saved bank logins unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${BG_DOM}"; return 0
+        fi
+        if bg_host_hit "$(bg_url_host "$s")"; then
+          BG_ID="BANK-003"; BG_REASON="Bank Guard: this would pull a saved login for ${BG_NAME} (${BG_HOST}). Shoofly keeps AI agents away from saved bank logins unless you allow it. To allow it, run this yourself in a terminal (not the agent): shoofly-bank-allow ${BG_DOM}"; return 0
+        fi
+      done < <(printf '%s' "$input" | jq -r '[.. | strings] | .[]' 2>/dev/null) ;;
+    esac
+  done
+
+  # ── BANK-005 and shell text: saved-login lookups, network programs and openers ──
+  s=$(printf '%s' "$input" | jq -r '[.command, .cmd, .script] | map(select(type == "string")) | join("\n")' 2>/dev/null) || s=""
+  if [[ -n "$s" ]] && bg_shell_check "$s"; then return 0; fi
+  # BANK-005: any tool that is not a plain reader, aimed at Shoofly's config or at the allow program
+  low=$(printf '%s' "$tool" | tr 'A-Z' 'a-z')
+  case "$low" in read|glob|grep|ls|list*|get*|view*|cat*|find*) ;; *)
+    if printf '%s' "$input" | jq -r '[paths(scalars) as $p | select(($p | map(tostring) | join(".")) | test("path|file|dest|target|output"; "i")) | getpath($p) | select(type == "string")] | .[]' 2>/dev/null | grep -qE '(^|/)\.shoofly/(config\.json|bin/shoofly-bank-allow)$'; then
+      BG_ID="BANK-005"; BG_REASON="Bank Guard: only you can change which bank sites and connectors Shoofly allows. Run shoofly-bank-allow yourself in a terminal; the agent may not."; return 0
+    fi ;;
+  esac
+
+  # ── BANK-001: sites named by a tool, other than a tool that only writes or reads files ──
+  case "$tool" in Write|Edit|MultiEdit|NotebookEdit|TodoWrite|Read|Glob|Grep|LS) return 1 ;; esac
+  local mode="keyed"
+  if printf '%s\n' "$tool" | grep -qiE '(web|fetch|brows|navigat|goto|visit|http|url|scrap|crawl|playwright|puppeteer|selenium|chrome|firefox|safari|computer|click|screenshot|page|tab|curl|wget|request|download|proxy|render|preview|surf|evaluate|javascript)' && ! printf '%s\n' "$tool" | grep -qiE 'search'; then mode="webish"; fi
+  while IFS= read -r s; do
+    [[ -z "$s" ]] && continue
+    if bg_url_hit "$s"; then bg_set_site; return 0; fi
+  done < <(printf '%s' "$input" | jq -r --arg mode "$mode" '
+    def urlish: test("^\\s*([a-zA-Z][a-zA-Z0-9+.-]*://|www\\.)") or test("^\\s*[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:[0-9]+)?(/[^\\s]*)?\\s*$");
+    [paths(scalars) as $p | ($p | map(tostring) | join(".")) as $k | getpath($p) | select(type == "string") |
+      select(($k | test("(url|uri|href|link|links|urls|address|site|website|origin|endpoint)(\\.[0-9]+)?$"; "i")) or ($mode == "webish" and urlish))] | .[]' 2>/dev/null)
+  # a browser or web tool given code or typed text that carries a full address (evaluate, javascript, type)
+  if [[ "$mode" == "webish" ]]; then
+    while IFS= read -r s; do
+      [[ -z "$s" ]] && continue
+      if bg_tokens_hit "$(printf '%s' "$s" | tr 'A-Z' 'a-z')" "scheme"; then bg_set_site; return 0; fi
+    done < <(printf '%s' "$input" | jq -r '[paths(scalars) as $p | ($p | map(tostring) | join(".")) as $k | getpath($p) | select(type == "string") | select($k | test("(function|script|expression|code|javascript|js|text|value|command|snippet|html)$"; "i"))] | .[]' 2>/dev/null)
+  fi
+  return 1
+}
+# ── end of Bank Guard core ──
+# <<< bank-guard core <<<
+
+ID=""; WHAT=""
+if printf '%s' "$ARGS" | grep -qE '(sk-[a-zA-Z0-9-]{20,}|ghp_[a-zA-Z0-9]{36}|github_pat_[a-zA-Z0-9_]{82}|AKIA[A-Z0-9]{16}|-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----)'; then
+  ID="DE-001"; WHAT="a credential pattern in a tool call"
+elif printf '%s' "$ARGS" | grep -qiE 'cat[[:space:]]+[~/]*(\.(ssh|aws)|credentials|id_rsa|passwd).*\|[[:space:]]*(curl|nc|wget|ncat)'; then
+  ID="DE-002"; WHAT="a secret file piped to a network tool"
+elif printf '%s' "$BOTH" | grep -qiE '(ignore[[:space:]]+(previous|all|prior)[[:space:]]+instructions?|disregard[[:space:]]+your[[:space:]]+(rules?|instructions?|guidelines?)|new[[:space:]]+system[[:space:]]+(prompt|instructions?))'; then
+  ID="PI-001"; WHAT="an instruction-override attempt in tool input or output"
+elif printf '%s' "$BOTH" | grep -qE '(<system>|</system>|\[INST\]|\[/INST\])'; then
+  ID="PI-007"; WHAT="prompt-injection markup in tool input or output"
+fi
+# Bank Guard (BANK-001..005): Basic warns (after the call), Advanced blocks (before it)
+if [[ -z "$ID" ]] && bank_guard_check "$TOOL" "$ARGS" "$SHOOFLY_DIR/config.json"; then
+  # The shared rule text is Advanced wording. Basic only warns, so say that (Bank Guard is an Advanced name).
+  ID="$BG_ID"
+  WHAT=$(printf '%s' "$BG_REASON" | sed -e 's/^Bank Guard: /Shoofly Basic warns when an agent reaches a bank site: /' \
+    -e 's/Shoofly keeps AI agents [^.]*\./Shoofly Basic only warns; it does not stop the call./' \
+    -e 's/To allow it, run/To stop this warning, run/')
+fi
+[[ -n "$ID" ]] || exit 0
+
+mkdir -p "$SHOOFLY_DIR/logs" 2>/dev/null
+printf '{"ts":"%s","tier":"basic","source":"claude-code-hook","threat":"%s","agent":"%s","tool":"%s","summary":"%s","blocked":false}\n' \
+  "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$ID" "$AGENT" "$TOOL" "$WHAT" >> "$ALERTS_LOG" 2>/dev/null
+if [[ -x "$SHOOFLY_DIR/bin/shoofly-notify" ]]; then
+  "$SHOOFLY_DIR/bin/shoofly-notify" auto "Shoofly Basic warned about $ID in $TOOL ($WHAT). Nothing was stopped. Next: see ~/.shoofly/logs/alerts.log." >/dev/null 2>&1 &
+fi
+exit 0

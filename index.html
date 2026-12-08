@@ -20,9 +20,7 @@
   <title data-cms-field="page_title">Shoofly — AI Agent Security for Claude Code &amp; OpenClaw</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/fonts.css" />
   <link rel="stylesheet" href="style.css?v=202612081150" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <link rel="alternate" type="application/rss+xml" title="Shoofly Blog" href="/feed.xml">
@@ -66,7 +64,7 @@
     <div class="container">
       <div class="quick-start-header">
         <h2 class="quick-start-heading" data-cms-field="quickstart_heading">Quick Start</h2>
-        <p class="quick-start-sub" data-cms-field="quickstart_subtext">Works with Claude Code, Cowork, and OpenClaw</p>
+        <p class="quick-start-sub" data-cms-field="quickstart_subtext">Works with Claude Code and OpenClaw</p>
         <div class="quick-start-tier-row">
           <span class="quick-start-tier-name" data-cms-field="quickstart_tier_label">Shoofly Basic 🪰🧹</span>
           <span class="pricing-badge pricing-badge--free">FREE</span>
@@ -106,6 +104,11 @@
           <div class="principle-card">
             <h2 class="principle-title"><span data-cms-field="catch_card_3_icon">🚫</span> <span data-cms-field="catch_3_title">Blocks Unauthorized Writes</span></h2>
             <p class="principle-body" data-cms-field="catch_3_body">Stops writes to sensitive paths — /etc/, ~/.ssh/, LaunchAgents — before your system is modified.</p>
+          </div>
+
+          <div class="principle-card">
+            <h2 class="principle-title"><span>🏦</span> <span>Keeps Your Agent Away From Your Bank</span></h2>
+            <p class="principle-body">Shoofly Bank Guard stops your AI agent from opening bank, brokerage, credit-card and payment-app sites, using a connector named for a bank or an account-linking service such as Plaid, or pulling your saved bank logins, unless you say yes. It is part of Shoofly Advanced, which stops the call before it runs.</p>
           </div>
 
           <div class="principle-card">
@@ -165,32 +168,38 @@
     </div>
   </section>
 
+  <!-- ===== BANK GUARD ===== -->
+  <section class="principles" id="bank-guard">
+    <div class="container">
+      <div class="principles-group">
+        <h3 class="principles-group-heading">Bank Guard</h3>
+        <p class="principle-body">Bank Guard is on by default in Shoofly Advanced. It watches the tool calls your agent makes. When one would open a bank, credit-union, brokerage, card, crypto or payment-app site, use a connector named for a bank or an account-linking service such as Plaid, pull a saved login for one of those, or use a tool named for moving money, Shoofly stops it before it runs and tells you what it stopped and the one line to allow it. You allow a site or connector yourself with one command, and your agent cannot allow itself through any tool call Shoofly checks. Text that only mentions a bank, such as a blog post, notes or a news page, is not stopped, and neither are business tools such as Stripe unless you turn them on. The list covers the largest US banks, the main brokerages, cards and payment apps, and is public. A bank's own terms decide who is responsible for what an agent does; Bank Guard does not change that and is not legal advice.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== PRICING ===== -->
   <section class="pricing" id="pricing">
     <div class="container">
       <div class="pricing-hero-heading">
         <h2 class="pricing-main-title">Shoofly Pricing</h2>
-        <p class="pricing-main-sub">Runtime security for OpenClaw and Claude Code agents. Every token costs real money now — don't let a runaway agent find out the hard way.</p>
+        <p class="pricing-main-sub">Security for Claude Code, Cowork and OpenClaw agents. Basic blocks the dangerous basics free, in Claude Code. Advanced blocks more, before the call runs.</p>
       </div>
       <div class="pricing-grid">
 
         <div class="pricing-card">
           <span class="pricing-badge pricing-badge--free" data-cms-field="pricing_basic_price">FREE</span>
           <h3 data-cms-field="pricing_basic_name">Shoofly Basic 🪰🧹</h3>
-          <p class="pricing-desc" data-cms-field="pricing_basic_description">Detects threats, sends notifications, never blocks. See exactly what your agents are doing.</p>
+          <p class="pricing-desc" data-cms-field="pricing_basic_description">Blocks the dangerous basics in Claude Code, and alerts you on OpenClaw. The core rules, free forever.</p>
           <ul class="pricing-features">
-            <li data-cms-field="pricing_basic_compat">Works with OpenClaw, Claude Code, Cowork &amp; Dispatch</li>
-            <li data-cms-field="pricing_basic_feature_1">Detects Prompt Injection</li>
-            <li data-cms-field="pricing_basic_feature_2">Detects Credential Theft</li>
-            <li data-cms-field="pricing_basic_feature_3">Detects Unauthorized Writes</li>
-            <li data-cms-field="pricing_basic_feature_4">Detects Runaway Behavior</li>
-            <li data-cms-field="pricing_basic_feature_5">Detects Malware (in tool results and web responses)</li>
-            <li data-cms-field="pricing_basic_feature_7">Multi-channel alerts (Telegram, macOS, terminal)</li>
-            <li data-cms-field="pricing_basic_feature_8">Local SQLite audit trail</li>
-            <li data-cms-field="pricing_basic_feature_9">YAML policy-as-code (open, forkable)</li>
-            <li data-cms-field="pricing_basic_feature_11">Secret detection at rest</li>
-            <li data-cms-field="pricing_basic_feature_12">Unlimited detections, forever</li>
-            <li data-cms-field="pricing_basic_feature_13">No account required</li>
+            <li>Blocks commands that wipe your home folder, your whole drive or a whole project (rm -rf and friends) before they run, in Claude Code</li>
+            <li>Blocks reads or sends of your keys and login files (.env files, private keys, cloud logins) before they run, in Claude Code</li>
+            <li>Alerts on your computer</li>
+            <li>Watches your OpenClaw agent's tool calls and alerts you</li>
+            <li>Works with Claude Code and OpenClaw</li>
+            <li>Open source: read the rules</li>
+            <li>No account. No credit card. No data sent.</li>
+            <li>Free forever</li>
           </ul>
           <div class="pricing-cta-wrapper">
             <p class="pricing-install-label" data-cms-field="pricing_basic_cta">Get started — Shoofly Basic is free:</p>
@@ -202,20 +211,21 @@
         </div>
 
         <div class="pricing-card pricing-card--highlight" id="pricing-advanced">
-          <span class="pricing-badge pricing-badge--paid" data-cms-field="pricing_adv_price">$5/MO</span>
+          <span class="pricing-badge pricing-badge--paid" data-cms-field="pricing_adv_price">$5 A MONTH</span>
           <h3 data-cms-field="pricing_adv_name">Shoofly Advanced ⚡🪰⚡</h3>
-          <p class="pricing-desc" data-cms-field="pricing_adv_description">Threats intercepted before they execute — blocked, not detected.</p>
+          <p class="pricing-desc" data-cms-field="pricing_adv_description">Everything in Basic, plus blocking before the call runs across the full rule set, and the protection that needs to stay current.</p>
           <ul class="pricing-features">
-            <li data-cms-field="pricing_adv_feature_1"><strong>Everything in Basic</strong>, plus pre-execution blocking</li>
-            <li data-cms-field="pricing_adv_feature_2"><strong>Blocks Prompt Injection</strong> (pre-execution, not post-detection)</li>
-            <li data-cms-field="pricing_adv_feature_3_new"><strong>Blocks Malware</strong> (in tool results and web responses, before your agent acts)</li>
-            <li data-cms-field="pricing_adv_feature_3"><strong>Blocks Credential Theft</strong> (before the tool call fires)</li>
-            <li data-cms-field="pricing_adv_feature_4"><strong>Blocks Unauthorized Writes</strong> (before they execute)</li>
-            <li data-cms-field="pricing_adv_feature_6">Where Anthropic's built-in filters stop, <strong>Shoofly blocks</strong></li>
-            <li data-cms-field="pricing_adv_feature_7">Zero manual response needed (<strong>automatic, 24/7</strong>)</li>
-            <li data-cms-field="pricing_adv_feature_8"><strong>Custom block/allow policies</strong> (YAML, open rules)</li>
-            <li data-cms-field="pricing_adv_feature_9"><strong>Policy linting</strong></li>
-            <li data-cms-field="pricing_adv_feature_10"><strong>Month to month, cancel anytime</strong></li>
+            <li><strong>Everything in Basic</strong>, plus:</li>
+            <li>Blocks before the call runs, in Claude Code, Cowork and OpenClaw</li>
+            <li>Blocks the known "ignore your instructions" tricks and hidden-instruction patterns</li>
+            <li>Bank Guard: keeps your agent away from your bank, brokerage and payment sites and connectors unless you say yes</li>
+            <li>Alerts on your phone through Telegram, as well as on your computer</li>
+            <li>Rule updates as attacks change</li>
+            <li>Strict mode: block anything suspicious, not only high-confidence threats</li>
+            <li>Secret scan of a project folder</li>
+            <li>Priority support</li>
+            <li>One install code works on up to 3 of your machines while your subscription is active</li>
+            <li>$5 a month. Cancel anytime.</li>
           </ul>
           <div class="pricing-cta-wrapper">
             <a href="https://shoofly-stripe-production.up.railway.app/upgrade" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cms-field="pricing_adv_cta">Get Advanced</a>

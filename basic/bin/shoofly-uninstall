@@ -18,10 +18,27 @@ fi
 # ─── Kill daemon process ────────────────────────────────────────────────────
 pkill -f shoofly-daemon 2>/dev/null || true
 
+# ─── Remove Shoofly's hook from Claude Code and its plugin from OpenClaw (v4 installers add them) ──
+# Without this, Claude Code keeps calling a program that no longer exists.
+PATH="$HOME/.shoofly/bin:$PATH:/opt/homebrew/bin:/usr/local/bin"
+if command -v jq >/dev/null 2>&1; then
+  if [ -f "$HOME/.claude/settings.json" ] && jq empty "$HOME/.claude/settings.json" >/dev/null 2>&1; then
+    _new=$(jq 'if .hooks then .hooks |= with_entries(.value |= (if type == "array" then [ .[] | .hooks = ((.hooks // []) | map(select(((.command // "") | test("shoofly")) | not))) | select((.hooks | length) > 0) ] else . end)) else . end' "$HOME/.claude/settings.json" 2>/dev/null) || _new=""
+    if [ -n "$_new" ]; then printf '%s\n' "$_new" > "$HOME/.claude/settings.json"; echo "Removed Shoofly's hook from Claude Code settings."; fi
+  fi
+  if [ -f "$HOME/.openclaw/openclaw.json" ] && jq empty "$HOME/.openclaw/openclaw.json" >/dev/null 2>&1; then
+    _new=$(jq 'if .plugins.entries then .plugins.entries |= with_entries(select(.key | test("^shoofly") | not)) else . end | if .plugins.load.paths? then .plugins.load.paths |= map(select(test("/extensions/shoofly-hook/?$") | not)) else . end' "$HOME/.openclaw/openclaw.json" 2>/dev/null) || _new=""
+    if [ -n "$_new" ]; then printf '%s\n' "$_new" > "$HOME/.openclaw/openclaw.json"; echo "Removed Shoofly's plugin entry from OpenClaw settings."; fi
+  fi
+fi
+
 # ─── Remove binaries ────────────────────────────────────────────────────────
 echo "Removing binaries…"
 rm -f ~/.shoofly/bin/shoofly-daemon \
+      ~/.shoofly/bin/shoofly-hook \
+      ~/.shoofly/bin/shoofly-guard \
       ~/.shoofly/bin/shoofly-notify \
+      ~/.shoofly/bin/shoofly-bank-allow \
       ~/.shoofly/bin/shoofly-setup
 
 # ─── Remove OpenClaw skill ──────────────────────────────────────────────────

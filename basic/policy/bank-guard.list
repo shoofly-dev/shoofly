@@ -1,0 +1,174 @@
+# Shoofly Bank Guard list, version 1.0, 2026-12-07
+# One entry per line:  kind | host | name | note
+#   kind: bank, cu (credit union), brokerage, card, payapp, crypto, aggregator, business
+#         "business" entries are OFF unless the user sets bank_guard.include_business to true.
+#   host: the host and everything under it (chase.com also covers www.chase.com and secure.chase.com).
+#   Hosts that begin developer. developers. or docs. are never blocked (documentation, not accounts).
+# Where each host comes from: bank-guard.sources.tsv (DNS and the TLS certificate's organisation, checked
+# 2026-12-07 against the institution's own site). To change the list, edit this file and run build-bank-guard.sh.
+# Lines starting with  connector |  list finance-connector words (see the end of the file).
+#
+# ── Banks (largest US banks first) ──
+bank|chase.com|Chase|JPMorgan Chase
+bank|jpmorgan.com|JPMorgan|JPMorgan Chase
+bank|bankofamerica.com|Bank of America|
+bank|wellsfargo.com|Wells Fargo|
+bank|citi.com|Citi|
+bank|citibank.com|Citibank|
+bank|usbank.com|U.S. Bank|
+bank|pnc.com|PNC|
+bank|truist.com|Truist|
+bank|capitalone.com|Capital One|also a card issuer
+bank|td.com|TD|TD Bank group
+bank|tdbank.com|TD Bank|
+bank|bmo.com|BMO|
+bank|citizensbank.com|Citizens|
+bank|53.com|Fifth Third|
+bank|fifththird.com|Fifth Third|
+bank|key.com|KeyBank|
+bank|huntington.com|Huntington|
+bank|regions.com|Regions|
+bank|mtb.com|M&T Bank|
+bank|firstcitizens.com|First Citizens|
+bank|santanderbank.com|Santander US|
+bank|hsbc.com|HSBC|
+bank|ally.com|Ally|also brokerage
+bank|marcus.com|Marcus by Goldman Sachs|
+bank|synchronybank.com|Synchrony Bank|
+bank|usaa.com|USAA|
+bank|sofi.com|SoFi|also brokerage
+bank|chime.com|Chime|
+bank|varomoney.com|Varo|
+bank|current.com|Current|
+bank|dave.com|Dave|
+bank|mercury.com|Mercury|business bank
+bank|zionsbank.com|Zions|
+bank|comerica.com|Comerica (now Fifth Third)|certificate names Fifth Third
+bank|popular.com|Popular|
+bank|firsthorizon.com|First Horizon|
+bank|frostbank.com|Frost Bank|
+# ── Credit unions ──
+cu|navyfederal.org|Navy Federal|
+cu|penfed.org|PenFed|
+cu|becu.org|BECU|
+cu|alliantcreditunion.org|Alliant|
+cu|schoolsfirstfcu.org|SchoolsFirst|
+cu|golden1.com|Golden 1|
+cu|firsttechfed.com|First Tech|
+cu|americafirst.com|America First|
+cu|suncoastcreditunion.com|Suncoast|
+cu|ncsecu.org|State Employees Credit Union (NC)|
+# ── Brokerages and investing ──
+brokerage|fidelity.com|Fidelity|
+brokerage|vanguard.com|Vanguard|
+brokerage|schwab.com|Charles Schwab|also bank
+brokerage|etrade.com|E*TRADE|
+brokerage|robinhood.com|Robinhood|
+brokerage|webull.com|Webull|
+brokerage|interactivebrokers.com|Interactive Brokers|
+brokerage|merrilledge.com|Merrill Edge|
+brokerage|ml.com|Merrill|
+brokerage|morganstanley.com|Morgan Stanley|
+brokerage|tradestation.com|TradeStation|
+brokerage|public.com|Public|
+brokerage|wealthfront.com|Wealthfront|
+brokerage|betterment.com|Betterment|
+brokerage|acorns.com|Acorns|
+brokerage|stash.com|Stash|
+brokerage|firstrade.com|Firstrade|
+brokerage|tastytrade.com|tastytrade|
+brokerage|moomoo.com|Moomoo|
+brokerage|edwardjones.com|Edward Jones|
+brokerage|raymondjames.com|Raymond James|
+brokerage|tiaa.org|TIAA|retirement
+brokerage|empower.com|Empower|retirement
+# ── Credit cards ──
+card|americanexpress.com|American Express|
+card|discover.com|Discover|
+card|synchrony.com|Synchrony|
+card|barclaysus.com|Barclays US|
+card|bilt.com|Bilt|
+card|creditonebank.com|Credit One|
+# ── Payment apps and money transfer ──
+payapp|paypal.com|PayPal|also used by shops; developer.paypal.com is exempt
+payapp|venmo.com|Venmo|
+payapp|cash.app|Cash App|
+payapp|cashapp.com|Cash App|
+payapp|zellepay.com|Zelle|
+payapp|wise.com|Wise|
+payapp|remitly.com|Remitly|
+payapp|westernunion.com|Western Union|
+payapp|moneygram.com|MoneyGram|
+payapp|revolut.com|Revolut|
+payapp|payoneer.com|Payoneer|
+payapp|pay.google.com|Google Pay|
+payapp|klarna.com|Klarna|
+payapp|affirm.com|Affirm|
+payapp|afterpay.com|Afterpay|
+payapp|xoom.com|Xoom|
+payapp|worldremit.com|WorldRemit|
+# ── Crypto exchanges ──
+crypto|coinbase.com|Coinbase|
+crypto|kraken.com|Kraken|
+crypto|binance.us|Binance.US|
+crypto|binance.com|Binance|
+crypto|crypto.com|Crypto.com|
+crypto|bitstamp.net|Bitstamp|
+crypto|okx.com|OKX|
+# ── Account-linking services (their live API hosts only; docs and sandbox are not listed) ──
+aggregator|production.plaid.com|Plaid API|
+aggregator|api.finicity.com|Finicity API|
+aggregator|connect.finicity.com|Finicity Connect|
+aggregator|api.teller.io|Teller API|
+# ── Business tools: OFF by default (turn on with bank_guard.include_business) ──
+business|api.stripe.com|Stripe API|
+business|dashboard.stripe.com|Stripe Dashboard|
+business|connect.squareup.com|Square API|
+business|brex.com|Brex|
+business|ramp.com|Ramp|
+#
+# ── Finance connectors ──
+# A word that, on its own, inside an MCP server name or a tool name (words split at _ - . space and camelCase)
+# means a bank, brokerage, payment or account-linking connector. Ambiguous words (discover, ally, wise, gemini,
+# current, public, mercury, teller) are deliberately NOT here; the host list above still catches their websites.
+connector|plaid|account linking
+connector|finicity|account linking
+connector|yodlee|account linking
+connector|akoya|account linking
+connector|truelayer|account linking
+connector|saltedge|account linking
+connector|flinks|account linking
+connector|snaptrade|account linking
+connector|basiq|account linking
+connector|chase|bank
+connector|jpmorgan|bank
+connector|bankofamerica|bank
+connector|bofa|bank
+connector|wellsfargo|bank
+connector|citibank|bank
+connector|usbank|bank
+connector|pnc|bank
+connector|truist|bank
+connector|capitalone|bank
+connector|schwab|brokerage
+connector|fidelity|brokerage
+connector|vanguard|brokerage
+connector|etrade|brokerage
+connector|robinhood|brokerage
+connector|webull|brokerage
+connector|ibkr|brokerage
+connector|alpaca|brokerage
+connector|tradestation|brokerage
+connector|coinbase|crypto
+connector|kraken|crypto
+connector|binance|crypto
+connector|paypal|payment app
+connector|venmo|payment app
+connector|cashapp|payment app
+connector|zelle|payment app
+connector|remitly|payment app
+connector|revolut|payment app
+connector|amex|card
+connector|navyfederal|credit union
+connector|usaa|bank
+connector|sofi|bank

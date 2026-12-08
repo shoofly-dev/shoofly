@@ -6,21 +6,21 @@ Drop-in runtime security for OpenClaw and Claude Code agents.
 curl -fsSL https://shoofly.dev/install.sh | bash
 ```
 
-Shoofly intercepts your agent's tool calls and blocks dangerous ones before they execute. Prompt injection, credential sniffing, and out-of-scope writes are blocked — not detected.
+Shoofly Basic is free and open source. In Claude Code it blocks commands that wipe your home folder, your whole drive or a whole project, blocks reads or sends of your keys and login files (.env files, private keys, cloud logins), and alerts you on your computer. On OpenClaw it alerts you. Shoofly Advanced blocks before the call runs and adds the rules for "ignore your instructions" tricks and hidden-instruction patterns, Bank Guard, alerts on your phone, rule updates, strict mode and priority support.
 
 ## How it works
 
 1. Run `curl -fsSL https://shoofly.dev/install.sh | bash` in your agent project
-2. **Basic:** Every tool call is logged and evaluated against an open ruleset in real time. Threats trigger alerts — prompt injection attempts, out-of-scope writes, credential sniffing.
-3. **Advanced:** Adds two components — a **daemon** (background sidecar that monitors and alerts) and a **hook** (OpenClaw plugin that intercepts tool calls before they execute and blocks them). Same product, one upgrade.
+2. **Basic:** In Claude Code, a hook runs before each tool call and blocks commands that wipe your home folder, your whole drive or a whole project, and reads or sends of your keys and login files (.env files, private keys, cloud logins); it alerts you on your computer. On OpenClaw, a watcher reads your agent's log and alerts you. The Basic files are in this repository.
+3. **Advanced:** The paid installer adds the blocker, which checks every tool call before it runs in Claude Code, Cowork and OpenClaw, plus Bank Guard and the rest of the Advanced rule set. One install code works on up to 3 of your machines while your subscription is active.
 
 ## Tiers
 
-- 🪰🧹 **Shoofly Basic** — Free forever. Detect threats, send notifications. Never blocks. Install: `curl -fsSL https://shoofly.dev/install.sh | bash`
-- ⚡🪰⚡ **Shoofly Advanced** — $5/mo. Tool call interceptor. Prompt injection, data exfiltration, and dangerous writes blocked before execution. Upgrade: https://shoofly.dev/advanced
+- 🪰🧹 **Shoofly Basic**: Shoofly Basic is free and open source. In Claude Code it blocks commands that wipe your home folder, your whole drive or a whole project, blocks reads or sends of your keys and login files (.env files, private keys, cloud logins), and alerts you on your computer. On OpenClaw it alerts you. Install: `curl -fsSL https://shoofly.dev/install.sh | bash`
+- ⚡🪰⚡ **Shoofly Advanced**: Shoofly Advanced blocks before the call runs and adds the rules for "ignore your instructions" tricks and hidden-instruction patterns, Bank Guard, alerts on your phone, rule updates, strict mode and priority support. Shoofly Advanced is $5 a month. Cancel anytime. Get it: https://shoofly.dev/advanced
 
 ## Open source
 
-The rules that protect your agents are open. Read them, fork them, run them yourself.
+Shoofly Basic is open source under the MIT License. Shoofly Advanced is proprietary. The Basic files and the Basic rules in this repository are MIT. Shoofly Advanced comes from the paid installer at shoofly.dev.
 
 → [shoofly.dev](https://shoofly.dev)
