@@ -12,7 +12,7 @@ Shoofly Basic is free and open source. In Claude Code it blocks commands that wi
 
 1. Run `curl -fsSL https://shoofly.dev/install.sh | bash` in your agent project
 2. **Basic:** In Claude Code, a hook runs before each tool call and blocks commands that wipe your home folder, your whole drive or a whole project, and reads or sends of your keys and login files (.env files, private keys, cloud logins); it alerts you on your computer. On OpenClaw, a watcher reads your agent's log and alerts you. The Basic files are in this repository.
-3. **Advanced:** The paid installer adds the blocker, which checks every tool call before it runs in Claude Code, Cowork and OpenClaw, plus Bank Guard and the rest of the Advanced rule set. One install code works on up to 3 of your machines while your subscription is active.
+3. **Advanced:** The paid installer adds the blocker, which checks every tool call before it runs in Claude Code and OpenClaw, plus Bank Guard and the rest of the Advanced rule set. One install code works on up to 3 of your machines while your subscription is active.
 
 ## Tiers
 

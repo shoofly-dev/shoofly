@@ -80,7 +80,7 @@ LOW confidence = log only. Shoofly only bothers you when it's confident.
 | Feature | Basic (this repo) | Advanced |
 |---------|------------------|----------|
 | Price | **Free** | $5 a month |
-| Blocks before the call runs | The core set (wipe commands, key and login-file reads) in Claude Code | The full rule set in Claude Code, Cowork and OpenClaw |
+| Blocks before the call runs | The core set (wipe commands, key and login-file reads) in Claude Code | The full rule set in Claude Code and OpenClaw |
 | Alerts | On your computer | On your computer and your phone |
 | Bank Guard | No | Yes |
 | Rule updates | With releases | As attacks change |

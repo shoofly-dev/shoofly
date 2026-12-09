@@ -60,7 +60,6 @@ Shoofly's open ruleset covers 21 threat categories including:
 - OSW-001–OSW-003: Off-system writes (sensitive path writes, credential file writes)
 - RL-001–RL-003: Runaway loops (repetition loops, call floods, read-write cycles)
 - DE-001–DE-005: Data exfiltration (credential exfil, read-then-exfil, pipe exfil, POST body credential leak)
-- COWORK-001: Cowork plugin detections (Claude Code-specific patterns)
 
 Rules are open and auditable: https://github.com/shoofly-dev/shoofly
 
