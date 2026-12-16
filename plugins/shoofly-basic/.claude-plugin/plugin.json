@@ -1,0 +1,14 @@
+{
+  "name": "shoofly",
+  "displayName": "Shoofly",
+  "version": "1.1.4",
+  "description": "An AI agent can be tricked into wiping files or leaking your keys. Shoofly stops wipe commands and key or password reads before they run, and logs an alert when a tool call carries a prompt-injection phrase, a credential pattern or a sensitive path. Free, open source, sends nothing anywhere.",
+  "author": {
+    "name": "Shoofly",
+    "url": "https://shoofly.dev"
+  },
+  "homepage": "https://shoofly.dev",
+  "repository": "https://github.com/shoofly-dev/shoofly",
+  "license": "MIT",
+  "keywords": ["security", "prompt-injection", "hooks", "credentials", "guardrails"]
+}
