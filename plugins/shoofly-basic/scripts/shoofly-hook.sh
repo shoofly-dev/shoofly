@@ -2,7 +2,7 @@
 # shoofly-hook.sh — Shoofly Basic Cowork plugin (PostToolUse)
 # Detects threats in tool calls inside Cowork VM sessions.
 # Writes alerts to ~/.shoofly/cowork-alerts.log on the host via VirtioFS mount.
-# Triggers shoofly-notify on the host by writing to a notify-queue file.
+# Also appends each MEDIUM/HIGH alert to a queue file in the same folder.
 # Always exits 0: PostToolUse never blocks, and an error inside this script never reaches the session.
 #
 # Requires: bash, jq (both available in Cowork Ubuntu 22.04 VM)
@@ -34,7 +34,7 @@ NOTIFY_QUEUE="${SHOOFLY_MOUNT}/cowork-notify-queue.jsonl"
 mkdir -p "$SHOOFLY_MOUNT" 2>/dev/null || exit 0
 
 # ── Threat detection ─────────────────────────────────────────────────────────
-# Ports the same patterns as shoofly-daemon evaluate_line()
+# The same patterns as the Basic watcher
 # Using bash + jq only — no Python/Node startup cost
 
 MATCH_COUNT=0
@@ -146,7 +146,7 @@ echo "$ALERT" >> "$ALERT_LOG" 2>/dev/null
 
 # ── Queue notification for host-side pickup (only MEDIUM/HIGH) ──────────────
 if [[ "$NOTIFIED" == "true" ]]; then
-  # Write to notify queue — host-side daemon polls this and fires shoofly-notify
+  # Append the same line to the queue file in the same folder
   echo "$ALERT" >> "$NOTIFY_QUEUE" 2>/dev/null
 fi
 

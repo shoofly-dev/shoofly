@@ -20,9 +20,9 @@ Tool input that carries an instruction-override phrase, a phrase meant to talk t
 
 ## What it runs, reads, writes and sends
 
-- Runs: two bash scripts from this folder, each with jq: the guard before each tool call and the alert hook after it. When the guard stops a call, it also starts `shoofly-notify` from the `bin` folder of the Shoofly folder in your home folder (`~/.shoofly/bin`), if the free Shoofly installer put it there. That program is not part of this plugin and is not installed by it; if it is absent, nothing else runs.
+- Runs: two bash scripts from this folder, each with jq: the guard before each tool call and the alert hook after it. Nothing else runs.
 - Reads: the tool call's name and input, the session id and the working folder from the hook's standard input; a small settings file and the list of allowed folders in the Shoofly folder in your home folder, if present.
-- Writes: two files, `cowork-alerts.log` and `cowork-notify-queue.jsonl` (the names are historical), as plain JSON lines, in the Shoofly folder in your home folder (`~/.shoofly`). If the working folder is a `/sessions/<name>` path, the alert hook writes to that session's mounted Shoofly folder instead. Log lines hold the time, the rule, the tool name, a one-line summary and, for a stopped call, the matched text with keys masked.
+- Writes: three files, `cowork-alerts.log`, `cowork-notify-queue.jsonl` (the names are historical) and `logs/alerts.log` (the guard's log), as plain JSON lines, in the Shoofly folder in your home folder (`~/.shoofly`). If the working folder is a `/sessions/<name>` path, the alert hook writes to that session's mounted Shoofly folder instead. Log lines hold the time, the rule, the tool name, a one-line summary and, for a stopped call, the matched text with keys masked.
 - Sends: nothing. No network calls, no telemetry, no account.
 
 ## Shoofly Advanced

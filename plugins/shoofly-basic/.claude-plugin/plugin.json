@@ -8,6 +8,7 @@
     "url": "https://shoofly.dev"
   },
   "homepage": "https://shoofly.dev",
+  "privacyPolicyUrl": "https://shoofly.dev/privacy/",
   "repository": "https://github.com/shoofly-dev/shoofly",
   "license": "MIT",
   "keywords": ["security", "prompt-injection", "hooks", "credentials", "guardrails"]
