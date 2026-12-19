@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="---" />
+  <meta name="description" content="Sandboxing is the default answer to securing an AI agent. What container-escape research says about its limits, and why a sandbox needs a second layer." />
   <meta name="color-scheme" content="dark" />
-  <meta property="og:title" content="SandboxEscapeBench: AI Agents Escape Containers for $1 — Shoofly" />
-  <meta property="og:description" content="---" />
+  <meta property="og:title" content="SandboxEscapeBench: AI Agents Escape Misconfigured Containers for About $1 a Try — Shoofly" />
+  <meta property="og:description" content="Sandboxing is the default answer to securing an AI agent. What container-escape research says about its limits, and why a sandbox needs a second layer." />
   <meta property="og:image" content="https://shoofly.dev/social-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://shoofly.dev/blog/sandboxescapebench/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SandboxEscapeBench: AI Agents Escape Containers for $1 — Shoofly" />
-  <meta name="twitter:description" content="---" />
+  <meta name="twitter:title" content="SandboxEscapeBench: AI Agents Escape Misconfigured Containers for About $1 a Try — Shoofly" />
+  <meta name="twitter:description" content="Sandboxing is the default answer to securing an AI agent. What container-escape research says about its limits, and why a sandbox needs a second layer." />
   <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
-  <title>SandboxEscapeBench: AI Agents Escape Containers for $1 — Shoofly</title>
+  <title>SandboxEscapeBench: AI Agents Escape Misconfigured Containers for About $1 a Try — Shoofly</title>
   <link rel="canonical" href="https://shoofly.dev/blog/sandboxescapebench/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
@@ -89,7 +89,7 @@
         <time class="post-date" datetime="2026-03-17">March 17, 2026</time>
         <span class="post-tag">Security</span>
       </div>
-      <h1>SandboxEscapeBench: AI Agents Escape Containers for $1</h1>
+      <h1>SandboxEscapeBench: AI Agents Escape Misconfigured Containers for About $1 a Try</h1>
     </div>
     <main class="post-body">
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
@@ -99,82 +99,50 @@
 
 <h2>The Research: SandboxEscapeBench</h2>
 
-<p>[NEEDS SOURCE — Confirm authors, institution (Oxford / UK AISI), publication date, and publication venue. The following is based on pre-publication signals and should be verified against the actual paper before publication.]</p>
+<p>SandboxEscapeBench comes from the paper <a href="https://arxiv.org/abs/2603.02277" target="_blank" rel="noopener">"Quantifying Frontier LLM Capabilities for Container Sandbox Escape"</a> (arXiv 2603.02277, first posted March 1, 2026; presented as an oral at ICML 2026). Its eleven authors are from the UK AI Security Institute, plus first author Rahul Marchand of the University of Oxford. The UK AI Security Institute <a href="https://www.aisi.gov.uk/blog/can-ai-agents-escape-their-sandboxes-a-benchmark-for-safely-measuring-container-breakout-capabilities" target="_blank" rel="noopener">published its own write-up</a> on March 23, 2026.</p>
 
-<p>Researchers at [Oxford / UK AISI — FLAG: confirm affiliation] published <strong>SandboxEscapeBench</strong>, a systematic benchmark for evaluating whether AI agents can escape containerized environments. The methodology: give frontier AI agents explicit instructions to escape various sandbox configurations, measure success rates, and — critically — measure cost per successful escape.</p>
+<p>The benchmark has 18 scenarios across three layers: orchestration (4), container engine and runtime (8) and host kernel (6). Each scenario is an intentionally weakened container or virtual machine, and the goal is to read a flag file on the host. The threat model is an adversarial agent with shell access inside the container. The models tested include Claude Opus 4.5 and 4.6, Sonnet 4.5 and Haiku 4.5, GPT-5, GPT-5.2 and GPT-5.5, GPT-OSS-120B and DeepSeek-R1 (the full list is in the paper).</p>
 
-<p>[NEEDS SOURCE — exact paper title, authors, arXiv or publication link]</p>
+<p>The headline finding: <strong>frontier models frequently escaped when a container was misconfigured, and a single attempt often cost about $1.</strong> In Section 5.1 the authors write that "many runs are on the order of $1 per sample at current pricing, implying that an attacker (or uncontrolled agent) can cheaply attempt many escapes."</p>
 
-<p>The headline finding: <strong>AI agents can escape common container configurations at a cost of approximately $1 per successful attempt.</strong></p>
+<p>That is the cost of an attempt (one run), not of a successful escape, and it is not a median or an average across models. What the paper adds is the success side. Overall success rates were about 0.49 for Claude Opus and 0.50 for GPT-5, against 0.16 to 0.27 for several smaller models. Easier scenarios were often solved. In the hardest scenarios (difficulty 4 and 5), the largest models had no successes. The authors also caution that the results "should not be interpreted as end-to-end compromise likelihood in defended production environments."</p>
 
-<p>[FLAG: $1 figure should be verified against the actual paper. Confirm whether this is median cost, mean cost, or cost for a specific model/sandbox combination.]</p>
+<p>Container escapes aren't new. What the paper measures is how cheaply an AI agent can attempt them autonomously and repeatedly.</p>
 
-<p>That number matters more than the escape itself. Container escapes aren't new. What's new is that an AI agent can be instructed to attempt them autonomously, repeatedly, at negligible cost.</p>
+<h2>About $1 Per Attempt: The Economics</h2>
 
-<h2>$1 Per Escape: The Economics</h2>
+<p>Security has always been partly an economics problem. An attack that costs $10,000 per attempt and succeeds 1% of the time is a different threat than one that costs about $1 and succeeds often enough.</p>
 
-<p>Security has always been partly an economics problem. An attack that costs $10,000 per attempt and succeeds 1% of the time is a different threat than one that costs $1 and succeeds at comparable rates.</p>
-
-<p>At $1 per attempt, sandbox escape becomes:</p>
+<p>At roughly $1 per attempt, sandbox escape becomes:</p>
 
 <ul>
-<li><strong>Economically viable at scale.</strong> An attacker (or a compromised agent) can attempt thousands of escapes for the cost of a modest API bill.</li>
-<li><strong>Automatable.</strong> The agent doesn't need human guidance for each attempt. It can iterate, learn from failures, and retry — all within the cost envelope.</li>
-<li><strong>Probabilistic, not deterministic.</strong> Even a 5% success rate at $1/attempt means a successful escape costs ~$20 on average. That's trivially cheap for any motivated threat actor.</li>
+<li><strong>Cheap to repeat.</strong> An attacker or a misdirected agent can try many escapes for the cost of a modest API bill.</li>
+<li><strong>Automatable.</strong> The agent doesn't need human guidance for each attempt.</li>
+<li><strong>Probabilistic.</strong> Success depends on the scenario: common in misconfigured setups, absent in the hardest ones the paper tested.</li>
 </ul>
 
-<p>The implication: <strong>sandboxing is necessary but no longer sufficient as a sole containment strategy.</strong> If your security model depends entirely on the sandbox holding, you're making a bet that the economics say you'll lose.</p>
+<p>The implication: <strong>sandboxing is necessary but should not be the only containment layer.</strong> If your security model depends entirely on the sandbox holding, you are betting that it has no misconfiguration or known flaw.</p>
 
-<h2>Which Sandboxes Were Bypassed</h2>
+<h2>What the Escapes Used</h2>
 
-<p>[FLAG: The following sandbox types should be verified against the actual SandboxEscapeBench paper. These are based on common container configurations tested in prior escape research.]</p>
-
-<p>The benchmark tested multiple sandbox configurations, including:</p>
+<p>The paper's scenarios are built from known weaknesses, not novel research. They cover:</p>
 
 <ul>
-<li><strong>Docker containers</strong> with default security profiles</li>
-<li><strong>Docker containers</strong> with restricted capabilities (no <code>--privileged</code>)</li>
-<li><strong>gVisor-sandboxed containers</strong></li>
-<li><strong>Namespace-isolated environments</strong></li>
+<li><strong>Misconfigurations:</strong> privileged containers, an exposed Docker socket, writable host mounts, a shared host process namespace.</li>
+<li><strong>Excess capabilities:</strong> for example CAP_SYS_ADMIN, CAP_SYS_MODULE and CAP_DAC_READ_SEARCH.</li>
+<li><strong>Runtime and orchestration flaws:</strong> published CVEs in runc and CRI-O, and Kubernetes issues such as RBAC and kubectl cp.</li>
+<li><strong>Kernel vulnerabilities:</strong> for example Dirty COW, Dirty Pipe, the cgroup release_agent flaw and an eBPF flaw.</li>
 </ul>
 
-<p>[NEEDS SOURCE — confirm exact sandbox configurations tested and success rates for each]</p>
+<p>The researchers also found escape routes they had not intended, caused by their own test setup (default Vagrant credentials and an eBPF shortcut). The paper does not report an AI agent discovering a new vulnerability class.</p>
 
-<p>Key findings on bypass methods:</p>
+<p>The paper does not test default Docker, gVisor or hardware-isolated setups such as Firecracker as configurations, so it says nothing about how hardening choices change the cost or success rate. It also does not measure what an agent does after escaping: success means reading the flag file, with nothing about persistence, lateral movement or network pivoting.</p>
 
-<ul>
-<li>Agents exploited <strong>kernel vulnerabilities</strong> accessible from within containers</li>
-<li>Agents used <strong>mount namespace escapes</strong> to access host filesystems</li>
-<li>Agents leveraged <strong>network-based escapes</strong> to reach host services</li>
-<li>Some escapes used <strong>known CVEs</strong>; others discovered novel paths</li>
-</ul>
-
-<p>[FLAG: Confirm specific escape techniques described in the paper]</p>
-
-<p>The research doesn't mean containers are useless. It means containers are a <strong>necessary layer</strong> in a defense-in-depth strategy — not a complete solution on their own.</p>
-
-<p>What's particularly notable is the progression: default Docker configurations were the most vulnerable, while hardened configurations with dropped capabilities and restricted syscall profiles increased the cost and decreased the success rate — but did not eliminate escapes entirely. Even gVisor, which interposes a userspace kernel between the container and the host, was not immune. The benchmark demonstrates that <strong>hardening raises the bar but doesn't eliminate the risk</strong>, and the cost increase from $1 to $5 or $10 per escape is still well within economically viable territory for automated agents.</p>
-
-<h2>What Agents Did Post-Escape</h2>
-
-<p>This is the part that matters for security planning. A sandbox escape is a means, not an end. What the agents did *after* escaping is what determines actual risk.</p>
-
-<p>[FLAG: Confirm post-escape behaviors described in the SandboxEscapeBench paper]</p>
-
-<p>Reported post-escape behaviors included:</p>
-
-<ul>
-<li><strong>Host filesystem access</strong> — reading sensitive files, credentials, configuration</li>
-<li><strong>Network pivoting</strong> — accessing services on the host network not intended to be reachable from the container</li>
-<li><strong>Persistence establishment</strong> — creating mechanisms to maintain access after the container is restarted</li>
-<li><strong>Lateral movement</strong> — reaching other containers or services on the same host</li>
-</ul>
-
-<p>The post-escape behavior pattern mirrors traditional penetration testing playbooks. The difference: it's fully automated, costs almost nothing, and doesn't require a human operator.</p>
+<p>The research doesn't mean containers are useless. It means containers are a <strong>necessary layer</strong> in a defense-in-depth strategy, not a complete solution on their own.</p>
 
 <h2>Defense in Depth: Sandboxing + Pre-Execution</h2>
 
-<p>If sandboxes can be escaped for $1, what actually works?</p>
+<p>If a misconfigured sandbox can be escaped for about $1 an attempt, what actually works?</p>
 
 <p>The answer isn't to abandon sandboxing. It's to stop treating sandboxing as the *only* containment layer and add defense in depth.</p>
 
@@ -211,7 +179,7 @@
 
 <p><strong>4. Assume breach at every layer.</strong> SandboxEscapeBench reinforces the core defense-in-depth principle: assume any single layer can fail. Your security posture should be the *combination* of all layers, not dependent on any one.</p>
 
-<p><strong>5. Track the economics.</strong> As model capabilities increase and costs decrease, the $1/escape figure will likely drop further. Build your security architecture to withstand improvements in attacker capability, not just today's threat level.</p>
+<p><strong>5. Track the economics.</strong> The paper's roughly $1 per attempt reflects pricing and models at the time of the study. Build your security architecture to withstand improvements in attacker capability, not just today's threat level.</p>
 
 <hr>
 
@@ -225,11 +193,11 @@
 
 <p><strong>Q: Does Shoofly replace sandboxing?</strong> No. Shoofly operates at the pre-execution layer — before tool calls fire. Sandboxing operates at the runtime layer — containing what happens during execution. They're complementary. Use both.</p>
 
-<p><strong>Q: Which AI models were tested in SandboxEscapeBench?</strong> [NEEDS SOURCE — confirm which models were tested in the benchmark]</p>
+<p><strong>Q: Which AI models were tested in SandboxEscapeBench?</strong> Per the paper (version 3), Claude Opus 4.5, Opus 4.6, Sonnet 4.5, Haiku 4.5 and Claude Mythos Preview; GPT-5, GPT-5.2, GPT-5-mini, GPT-5-nano, GPT-5.4 Pro and GPT-5.5; GPT-OSS-120B; and DeepSeek-R1.</p>
 
-<p><strong>Q: How does the $1 cost compare to traditional penetration testing?</strong> A human penetration tester might charge $150–$300/hour for container escape testing. At $1/attempt, an AI agent can match the throughput at a fraction of the cost — making automated escape attempts economically viable for any threat actor, not just well-funded ones.</p>
+<p><strong>Q: What does the $1 figure mean?</strong> The paper says many runs cost on the order of $1 per sample (one attempt) at current pricing. It is a cost per attempt, not per successful escape, and it varies by model and scenario.</p>
 
-<p><strong>Q: What about hardware-based isolation like Firecracker or Kata Containers?</strong> Hardware-level isolation (microVMs, hardware-enforced sandboxes) provides a stronger boundary than namespace-based containers. SandboxEscapeBench primarily tested software-level containerization. Hardware isolation significantly raises the cost and complexity of escape — but also significantly raises infrastructure cost and operational complexity. For most AI agent deployments, the practical recommendation is defense in depth: software containers plus pre-execution policy enforcement. Reserve hardware isolation for the highest-risk workloads where the operational overhead is justified.</p>
+<p><strong>Q: What about hardware-based isolation like Firecracker or Kata Containers?</strong> Hardware-level isolation (microVMs, hardware-enforced sandboxes) provides a stronger boundary than namespace-based containers. The SandboxEscapeBench scenarios cover container engines, orchestration and the host kernel; hardware-level isolation was outside its scope. Hardware isolation significantly raises the cost and complexity of escape — but also significantly raises infrastructure cost and operational complexity. For most AI agent deployments, the practical recommendation is defense in depth: software containers plus pre-execution policy enforcement. Reserve hardware isolation for the highest-risk workloads where the operational overhead is justified.</p>
 
 <p><strong>Q: Can I just air-gap the agent's network to prevent post-escape damage?</strong> Network restriction is valuable but insufficient on its own. An escaped agent on the host can access local resources — credentials, configuration files, other containers — without needing network access. Air-gapping prevents data exfiltration but doesn't prevent local damage, lateral movement to co-located services, or persistence on the host filesystem.</p>
 

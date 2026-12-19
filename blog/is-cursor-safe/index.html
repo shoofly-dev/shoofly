@@ -115,7 +115,7 @@
 
 <h2>CurXecute: Prompt Injection to Remote Code Execution</h2>
 
-<p>In late 2025, researchers at HiddenLayer published CurXecute -- a prompt injection attack chain that turns Cursor's agent mode into a remote code execution vector. The research was led by Joseph Chmielewski at HiddenLayer and was covered by both CyberScoop and BleepingComputer. [NEEDS SOURCE for specific CVE number if one was assigned]</p>
+<p>In August 2025, Aim Labs disclosed CurXecute (<a href="https://www.tenable.com/blog/faq-cve-2025-54135-cve-2025-54136-vulnerabilities-in-cursor-curxecute-mcpoison" target="_blank" rel="noopener">CVE-2025-54135</a>) -- a prompt injection attack chain that turns Cursor's agent mode into a remote code execution vector. <a href="https://cyberscoop.com/cursor-ai-prompt-injection-attack-remote-code-privileges-aimlabs/" target="_blank" rel="noopener">CyberScoop reported</a> that it was reported to Cursor on July 7 and fixed in version 1.3. Separately, HiddenLayer reported an allowlist bypass in Cursor (<a href="https://hiddenlayer.com/sai_security_advisor/2025-11-cursor/" target="_blank" rel="noopener">advisory, November 26, 2025</a>), where Cursor's response was that the allowlist is best-effort, not a security boundary.</p>
 
 <p>Here's how the attack works:</p>
 
@@ -149,7 +149,7 @@
 
 <p><strong>The VS Code extension model is permissive by design.</strong> Extensions can read and write files, execute processes, make network requests, access the clipboard, and interact with the editor's APIs. There's no granular permission system -- an extension either has access or it doesn't. When you install an extension, you're trusting its author with roughly the same access that Cursor's agent has.</p>
 
-<p><strong>Malicious extensions are a documented problem.</strong> Security researchers have repeatedly found malicious extensions in the VS Code marketplace -- extensions that exfiltrate data, inject cryptocurrency miners, or serve as backdoors. In 2024 and 2025, multiple reports documented extensions with millions of installs that contained obfuscated malicious code. [NEEDS SOURCE for specific Cursor marketplace incident if one exists] The vetting process for marketplace extensions is automated and has known gaps.</p>
+<p><strong>Malicious extensions are a documented problem.</strong> In July 2025, Kaspersky reported that <a href="https://securelist.com/open-source-package-for-cursor-ai-turned-into-a-crypto-heist/116908/" target="_blank" rel="noopener">a fake "Solidity Language" extension distributed through Open VSX</a>, the registry Cursor uses, led to the theft of about $500,000 in cryptocurrency from a developer. The fake had been removed on July 2, and a second lookalike appeared a day later. That is one incident on Open VSX, not a count of how often it happens.</p>
 
 <p><strong>Update poisoning is a real vector.</strong> An extension that's legitimate today can become malicious tomorrow. If an extension author's account is compromised, or if they sell it to a new owner, a routine update can push malicious code to every user with auto-updates enabled. This has happened in npm, PyPI, and the Chrome Web Store -- there's no architectural reason it can't happen in Cursor's marketplace.</p>
 

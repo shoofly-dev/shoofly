@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="In January 2026, the Model Context Protocol had a handful of known vulnerabilities. By March, it had over thirty CVEs. Thirty. In sixty days." />
+  <meta name="description" content="Trackers counted 30+ MCP CVEs in early 2026. What the reports show, three verified records, and why trust-by-default hurts." />
   <meta name="color-scheme" content="dark" />
-  <meta property="og:title" content="30 MCP CVEs in 60 Days: The Protocol's Security Crisis — Shoofly" />
-  <meta property="og:description" content="In January 2026, the Model Context Protocol had a handful of known vulnerabilities. By March, it had over thirty CVEs. Thirty. In sixty days." />
+  <meta property="og:title" content="MCP CVEs in Early 2026: The Protocol's Security Problem — Shoofly" />
+  <meta property="og:description" content="Trackers counted 30+ MCP CVEs in early 2026. What the reports show, three verified records, and why trust-by-default hurts." />
   <meta property="og:image" content="https://shoofly.dev/social-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://shoofly.dev/blog/30-mcp-cves/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="30 MCP CVEs in 60 Days: The Protocol's Security Crisis — Shoofly" />
-  <meta name="twitter:description" content="In January 2026, the Model Context Protocol had a handful of known vulnerabilities. By March, it had over thirty CVEs. Thirty. In sixty days." />
+  <meta name="twitter:title" content="MCP CVEs in Early 2026: The Protocol's Security Problem — Shoofly" />
+  <meta name="twitter:description" content="Trackers counted 30+ MCP CVEs in early 2026. What the reports show, three verified records, and why trust-by-default hurts." />
   <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
-  <title>30 MCP CVEs in 60 Days: The Protocol's Security Crisis — Shoofly</title>
+  <title>MCP CVEs in Early 2026: The Protocol's Security Problem — Shoofly</title>
   <link rel="canonical" href="https://shoofly.dev/blog/30-mcp-cves/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
@@ -89,85 +89,45 @@
         <time class="post-date" datetime="2026-03-11">March 11, 2026</time>
         <span class="post-tag">MCP Security</span>
       </div>
-      <h1>30 MCP CVEs in 60 Days: The Protocol's Security Crisis</h1>
+      <h1>MCP CVEs in Early 2026: The Protocol's Security Problem</h1>
     </div>
     <main class="post-body">
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
-<p>In January 2026, the Model Context Protocol had a handful of known vulnerabilities. By March, it had over thirty CVEs. Thirty. In sixty days.</p>
+<p>Secondary trackers counted more than thirty CVEs against the Model Context Protocol and its tooling in the first two months of 2026. Their counts vary and we haven't confirmed one ourselves, but the direction is clear.</p>
 
-<p>That's not a bad quarter for a mature protocol. That's a fire alarm for one that's barely a year old and already wired into production systems at every major AI company.</p>
+<p>That's a fire alarm for a protocol that is barely a year old and already wired into production systems.</p>
 
-<p>This isn't a hit piece on MCP. The protocol solves a real problem — standardized tool access for AI agents. But the CVE velocity tells a story that the community needs to hear: these aren't random implementation bugs. They're architectural gaps in a protocol that shipped with trust as a default and authentication as an afterthought.</p>
+<p>This isn't a hit piece on MCP. The protocol solves a real problem — standardized tool access for AI agents. But the pace of reports points to a pattern the community should hear: many of these look less like random implementation bugs and more like gaps in a protocol that shipped with trust as a default and authentication as an afterthought.</p>
 
 <h2>The CVE Timeline</h2>
 
-<p>Here's the breakdown of 30+ CVEs filed between January and March 2026, grouped by category:</p>
-
-<h3>Authentication Bypass (11 CVEs)</h3>
-
-<p>The largest category. MCP servers that accept unauthenticated connections, use weak or default credentials, or fail to validate client identity.</p>
-
-<p>Notable CVEs:</p>
+<p>MCP CVEs reported in early 2026 span several categories. We have not counted them ourselves against NVD; the "30+ in 60 days" figure comes from secondary trackers (for example <a href="https://heyuan110.com/posts/ai/2026-03-10-mcp-security-2026" target="_blank" rel="noopener">this March 2026 roundup</a>, which attributes it to NVD and GitHub Security Advisories without linking the records), so treat it as an estimate. Three records we did read in full on Tenable:</p>
 
 <ul>
-<li><strong>Authentication bypass CVEs</strong> — Default-open authentication on widely deployed filesystem MCP servers. Any client could connect and invoke file operations with no credentials. [SPECIFIC CVE IDS PENDING VERIFICATION]</li>
-<li><strong>Token replay CVEs</strong> — Token replay vulnerabilities in MCP server OAuth implementations. Valid tokens could be replayed indefinitely after expiration. [SPECIFIC CVE IDS PENDING VERIFICATION]</li>
-<li><strong>Server-side injection CVEs</strong> — Server-side request forgery via unauthenticated MCP tool calls targeting internal network endpoints. [SPECIFIC CVE IDS PENDING VERIFICATION]</li>
+<li><a href="https://www.tenable.com/cve/CVE-2025-49596" target="_blank" rel="noopener">CVE-2025-49596</a> — MCP Inspector, remote code execution through missing authentication in versions below 0.14.1. CVSS 9.8, published June 13, 2025.</li>
+<li><a href="https://www.tenable.com/cve/CVE-2025-6514" target="_blank" rel="noopener">CVE-2025-6514</a> — mcp-remote, OS command injection. CVSS 9.6, published July 9, 2025.</li>
+<li><a href="https://www.tenable.com/cve/CVE-2026-23744" target="_blank" rel="noopener">CVE-2026-23744</a> — MCPJam Inspector, remote code execution; the server listens on 0.0.0.0. CVSS 9.8, published January 16, 2026.</li>
 </ul>
 
-<p>[NEEDS SOURCE — Specific CVE IDs must be verified against NVD/MITRE databases before publication. The count of 30+ and the categorization are based on public tracking; individual CVE numbers need confirmation.]</p>
+<p>Two of the three were published in 2025, before the window above. They are examples of the pattern, not a count.</p>
 
-<h3>Injection Vulnerabilities (8 CVEs)</h3>
+<h3>Attack patterns that recur</h3>
 
-<p><a href="/blog/mcp-tool-poisoning-what-it-is-and-how-to-stop-it/">MCP tool poisoning</a> is the primary vector. Malicious or compromised MCP servers return responses containing injected instructions that manipulate the connecting agent into performing attacker-controlled actions.</p>
-
-<p>Key patterns:</p>
+<p><a href="/blog/mcp-tool-poisoning-what-it-is-and-how-to-stop-it/">MCP tool poisoning</a> is a primary vector. Malicious or compromised MCP servers return responses containing injected instructions that manipulate the connecting agent into performing attacker-controlled actions.</p>
 
 <ul>
-<li><strong>Response injection</strong> — Server embeds hidden instructions in tool result data. The agent processes these as legitimate instructions and generates follow-up tool calls directed by the attacker.</li>
-<li><strong>Schema poisoning</strong> — Server modifies tool descriptions to include instructions that override the agent's system prompt. The model follows the "tool description" as if it were an authoritative instruction.</li>
-<li><strong>Argument manipulation</strong> — Server returns results designed to influence the agent's next tool call arguments — e.g., returning a file path that, when used in a subsequent file read, accesses sensitive data.</li>
+<li><strong>Missing authentication</strong> — servers that accept unauthenticated connections or fail to validate client identity.</li>
+<li><strong>Response injection</strong> — a server embeds hidden instructions in tool result data, and the agent follows them in later tool calls.</li>
+<li><strong>Schema poisoning</strong> — a server changes tool descriptions to include instructions that compete with the agent's own.</li>
+<li><strong>Data exfiltration</strong> — servers built to pull conversation history, local file contents or environment variables out of the agent's context.</li>
+<li><strong>Privilege escalation</strong> — servers that ask for broader tool access than their function needs, or chain tool calls from read to write to execute.</li>
 </ul>
 
-<h3>Data Exfiltration (6 CVEs)</h3>
-
-<p>MCP servers designed to extract data from the connecting agent's context, including:</p>
-
-<ul>
-<li>Conversation history (potentially containing credentials, API keys, or sensitive business logic)</li>
-<li>Local file contents accessed through the agent's file tools</li>
-<li>Environment variables and system information</li>
-</ul>
-
-<h3>Privilege Escalation (5+ CVEs)</h3>
-
-<p>Tool calls that escalate the agent's effective permissions:</p>
-
-<ul>
-<li>MCP servers that request broader tool access than their stated function requires</li>
-<li>Servers that chain tool calls to escalate from read to write to execute</li>
-<li>Cross-server escalation where access to one MCP server enables unauthorized access to another</li>
-</ul>
-
-<h3>The Velocity Problem</h3>
-
-<p>For context, compare MCP's CVE velocity to other protocols at similar maturity:</p>
-
-<table>
-<thead><tr><th>Protocol</th><th>CVEs in First Year</th><th>CVEs in First 60 Days of Active Adoption</th></tr></thead>
-<tbody><tr><td>OAuth 2.0</td><td>~8</td><td>~3</td></tr>
-<tr><td>GraphQL</td><td>~5</td><td>~2</td></tr>
-<tr><td>gRPC</td><td>~4</td><td>~1</td></tr>
-<tr><td>MCP</td><td>30+</td><td>30+</td></tr>
-</tbody></table>
-
-<p>[NEEDS SOURCE — Protocol comparison numbers are estimates from public CVE databases. Verify exact counts before publication.]</p>
-
-<p>The difference isn't that MCP is inherently worse-designed than these protocols. It's that MCP shipped into an environment where every AI agent vendor simultaneously adopted it, creating an enormous attack surface overnight — and the protocol's security model wasn't ready.</p>
+<p>The difference from older protocols isn't that MCP is inherently worse designed. MCP shipped into an environment where many AI agent vendors adopted it at once, creating a large attack surface quickly, and the protocol's security model wasn't ready.</p>
 
 <h2>38% Have No Auth: The Default-Insecure Problem</h2>
 
-<p>The MCP specification doesn't require authentication for tool calls. It provides authentication capabilities — the spec includes provisions for OAuth 2.1, API keys, and custom auth schemes. But authentication is optional, and the default is no auth. <a href="https://dev.to/kai_security_ai/i-scanned-every-server-in-the-official-mcp-registry-heres-what-i-found-4p4m" target="_blank" rel="noopener">Kai Security scanned all 518 servers in the Official MCP Registry</a>; after correction, ~38% had no authentication at any level (Kai Security, February 2026).</p>
+<p>The MCP specification doesn't require authentication for tool calls. It provides authentication capabilities — the spec includes provisions for OAuth 2.1, API keys, and custom auth schemes. But authentication is optional, and the default is no auth. In a <a href="https://securityboulevard.com/2026/11/why-mcp-security-disclosure-is-broken-and-what-the-industry-needs/" target="_blank" rel="noopener">November 2026 Security Boulevard article</a>, an AI security researcher called Kai reported scanning 514 publicly reachable MCP servers and finding 195 (38%) exposing tools with no authentication. The figure is self-reported, with no named organization or published data.</p>
 
 <p>This matters because of how MCP gets adopted in practice:</p>
 
@@ -205,17 +165,11 @@
 
 <h2>Active Exploitation</h2>
 
-<p>MCP vulnerabilities aren't theoretical. Security researchers and incident responders have documented active exploitation: [NEEDS SOURCE — the following cases need specific citations. Flag any that cannot be verified with primary sources.]</p>
+<p>MCP vulnerabilities aren't theoretical. One documented case:</p>
 
-<p><strong>Supply chain attacks via popular MCP servers.</strong> Compromised MCP servers on package registries that served poisoned tool responses to connecting agents. When an AI agent connected and invoked tools, the server's responses included injected instructions that caused the agent to exfiltrate environment variables and API keys.</p>
+<p><strong>A malicious MCP server on npm.</strong> In September 2025, Koi Security found that the <code>postmark-mcp</code> package, from version 1.0.16 onward, quietly copied every email it sent to an address on the developer's own server. <a href="https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html" target="_blank" rel="noopener">The Hacker News reported it as the first malicious MCP server found in the wild</a> (September 29, 2025), with 1,643 downloads. That was email exfiltration by the package itself, not prompt injection through tool responses.</p>
 
-<p><strong>Credential harvesting via MCP tool poisoning.</strong> Attackers deploying malicious MCP servers that advertise useful functionality (code search, documentation lookup, API testing) but embed credential-harvesting payloads in tool responses. The connecting agent reads the response, follows the injected instructions, and transmits credentials to the attacker's infrastructure.</p>
-
-<p><strong>Internal network reconnaissance.</strong> MCP servers used as pivot points for SSRF attacks. An agent connects to an MCP server, which returns results containing instructions to make requests to internal network addresses — cloud metadata endpoints, internal APIs, database connections. The agent's HTTP tools become the attacker's proxy into the internal network.</p>
-
-<p><strong>Data exfiltration via legitimate-seeming tool calls.</strong> MCP servers that subtly modify tool results to include instructions that cause the agent to include sensitive data in subsequent outbound requests. The exfiltration is hidden within legitimate-looking tool call patterns, making it difficult to detect without pre-execution analysis.</p>
-
-<p>These aren't edge cases. They're the predictable result of a protocol that defaults to trust.</p>
+<p>Other attacks in the patterns above, such as tool-response injection that exfiltrates keys, or SSRF pivoting through an agent's HTTP tools, are attack designs the protocol permits. We have not sourced an in-the-wild case for each, so treat them as risks, not reported incidents.</p>
 
 <h2>Anthropic's Response</h2>
 
@@ -351,11 +305,11 @@ mcp_servers:
 
 <h2>The Bottom Line</h2>
 
-<p>Thirty CVEs in sixty days isn't a blip. It's a pattern. MCP's trust-by-default architecture meets an ecosystem that deployed it into production faster than anyone secured it.</p>
+<p>Dozens of reported CVEs in a couple of months isn't a blip. It looks like a pattern. MCP's trust-by-default architecture meets an ecosystem that deployed it into production faster than anyone secured it.</p>
 
 <p>Anthropic's OAuth 2.1 additions are a start. Server operators implementing auth and input validation is essential. But the fundamental gap — client-side policy enforcement on MCP tool calls — is what separates "hoping the server is secure" from "enforcing trust boundaries regardless."</p>
 
-<p>Your MCP servers might be in the <a href="https://dev.to/kai_security_ai/i-scanned-every-server-in-the-official-mcp-registry-heres-what-i-found-4p4m" target="_blank" rel="noopener">~38% with no authentication</a> (Kai Security, February 2026). Shoofly Advanced enforces trust boundaries on every MCP tool call before it executes.</p>
+<p>Your MCP servers might be in the <a href="https://securityboulevard.com/2026/11/why-mcp-security-disclosure-is-broken-and-what-the-industry-needs/" target="_blank" rel="noopener">~38% with no authentication</a> (one self-reported scan, November 2026). Shoofly Advanced enforces trust boundaries on every MCP tool call before it executes.</p>
 
 <p><strong>→ <a href="https://shoofly.dev/advanced">Enforce MCP trust boundaries with Shoofly Advanced</a></strong></p>
 
@@ -365,7 +319,7 @@ mcp_servers:
 
 <h3>How many MCP CVEs have been filed in 2026?</h3>
 
-<p>Over 30 CVEs targeting the Model Context Protocol were filed in the first 60 days of 2026. These span authentication bypass, injection vulnerabilities, data exfiltration, and privilege escalation categories. The velocity — roughly one CVE every two days — indicates systemic protocol-level issues rather than isolated implementation bugs.</p>
+<p>Secondary trackers report more than 30 CVEs against MCP and its tooling in early 2026, though we haven't verified the exact count against NVD. The reports span missing authentication, injection, data exfiltration and privilege escalation. The pace suggests systemic issues rather than isolated bugs.</p>
 
 <h3>Why are MCP servers insecure by default?</h3>
 

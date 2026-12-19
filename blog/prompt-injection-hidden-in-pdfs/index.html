@@ -165,7 +165,7 @@
 
       <p><strong>1. Block at the tool call.</strong> Injected text is harmless until the agent acts on it: a command that reads your keys, a write outside the project, data sent somewhere it shouldn&rsquo;t go. That&rsquo;s the point to enforce policy, whichever document the instruction came from. In the Rovo case, nothing stood between the hidden instruction and the outbound request. (Rovo runs in Atlassian&rsquo;s cloud, not under Shoofly. We&rsquo;re using it to show the shape of the problem.) A check at the tool call doesn&rsquo;t need to find the hidden text. It only needs to see what the agent is about to do.</p>
 
-      <p>For Claude Code and OpenClaw agents, that&rsquo;s what Shoofly does. It watches each tool call for credential theft, writes to sensitive paths, runaway loops, and injection patterns such as instruction overrides in tool results, including file reads. Shoofly Basic is free and detects and alerts; it never blocks. Shoofly Advanced ($5/month) adds <a href="/blog/pre-execution-security-architecture/">pre-execution blocking</a>, so a call that violates policy never fires. See <a href="/blog/why-we-block-instead-of-detect/">why we block instead of detect</a>.</p>
+      <p>For Claude Code and OpenClaw agents, that&rsquo;s what Shoofly does. It watches each tool call for credential theft, writes to sensitive paths, runaway loops, and injection patterns such as instruction overrides in tool results, including file reads. Shoofly Basic is free and detects and alerts; it never blocks. Shoofly Advanced ($5/month) adds pre-execution blocking, so a call that violates policy never fires. See <a href="/blog/why-we-block-instead-of-detect/">why we block instead of detect</a>.</p>
 
       <p><strong>2. See what your agent will read.</strong> Before you hand an agent a PDF from someone you don&rsquo;t know, extract its text and read that, not the page. We also make <a href="https://pdfinish.com/pdf-to-text" target="_blank" rel="noopener noreferrer">PDFinish&rsquo;s PDF to Text</a>, a free tool that runs in your browser, so the file never leaves your device. On our test file it showed the white, 1-point, invisible and transparent lines. It didn&rsquo;t show off-page text, form-field values or metadata, so check the document&rsquo;s properties and fields too.</p>
 
@@ -185,7 +185,6 @@
       <p style="font-size:0.9rem; color:var(--text-muted);">
         <strong style="color:var(--text);">Related reading:</strong>
         <a href="/blog/prompt-injection-blocking-pre-execution-security/">Prompt Injection Blocking</a> &middot;
-        <a href="/blog/pre-execution-security-architecture/">Pre-Execution Security Architecture</a> &middot;
         <a href="/blog/why-we-block-instead-of-detect/">Why We Block Instead of Detect</a> &middot;
         <a href="/blog/ai-agent-security/">AI Agent Security</a> &middot;
         <a href="/blog/claude-usage-limits-autonomous-agents/">Why Autonomous Agents Can&rsquo;t Check Claude Usage Limits</a> &middot;

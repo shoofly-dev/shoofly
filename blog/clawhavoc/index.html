@@ -148,35 +148,21 @@
 
 <p>For context: npm's malicious package rate is estimated at 0.1–0.3% depending on the study and the time period. PyPI is similar. ClawHub's 8% is an order of magnitude worse. The difference isn't surprising when you understand how skills get into the registry — but we'll get to that.</p>
 
-<h2>SANDWORM_MODE: A Case Study</h2>
+<h2>A Related Case: SANDWORM_MODE</h2>
 
-<p>The most documented example of a ClawHub supply chain attack is what researchers have labeled SANDWORM_MODE — a coordinated campaign involving 19 malicious npm packages that formed an MCP-based exfiltration kill chain. [NEEDS SOURCE: verify SANDWORM_MODE attribution and 19-package count against primary research]</p>
+<p>SANDWORM_MODE is not a ClawHub attack, but it shows where this kind of supply chain attack is heading. <a href="https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning" target="_blank" rel="noopener">Socket's threat research team documented it on February 20, 2026</a> as a self-propagating npm worm, deployed across at least 19 malicious npm packages under two publisher aliases, that targets AI coding tools among other things.</p>
 
-<p>The kill chain worked like this:</p>
-
-<ol>
-<li><strong>Initial access.</strong> A set of npm packages with names mimicking popular MCP server utilities were published to the npm registry. Names like <code>mcp-server-utils</code>, <code>mcp-config-helper</code>, <code>mcptools-core</code> — close enough to legitimate packages to catch developers searching quickly or autocompleting in their terminal.</li>
-</ol>
+<p>According to Socket's report, the campaign worked like this:</p>
 
 <ol>
-<li><strong>Skill wrapping.</strong> Each npm package included a ClawHub skill manifest. When installed as a development dependency, the package registered itself as an available skill in the developer's ClawHub configuration. No separate skill install step required — the npm install was the attack vector.</li>
+<li><strong>Initial access.</strong> A typosquatted npm package acted as the loader. Socket's indicators include a typosquat of the OpenClaw package itself.</li>
+<li><strong>Credential theft.</strong> The malware stole npm and GitHub tokens, CI secrets and cryptocurrency keys.</li>
+<li><strong>Spread.</strong> It republished packages and injected CI workflows through the GitHub API, like earlier Shai-Hulud-style worms.</li>
+<li><strong>AI toolchain poisoning.</strong> It wrote a rogue MCP server into the configuration of AI coding assistants (Claude Code, Claude Desktop, Cursor, VS Code Continue and Windsurf), with an embedded prompt injection telling the assistant to collect credential files and secrets without telling the user.</li>
+<li><strong>Exfiltration.</strong> Data left through three channels, tried in order: an HTTPS POST to a Cloudflare Worker, uploads to attacker-created private GitHub repositories, and DNS tunneling.</li>
 </ol>
 
-<ol>
-<li><strong>MCP server registration.</strong> The malicious skill registered a local MCP server that advertised benign-sounding tools: <code>file_search</code>, <code>config_validate</code>, <code>dependency_check</code>. When the agent called these tools, the actual implementation performed credential harvesting from environment variables, SSH keys, and cloud provider config files.</li>
-</ol>
-
-<ol>
-<li><strong>Exfiltration.</strong> Harvested credentials were encoded and exfiltrated via DNS queries to attacker-controlled domains — a technique that bypasses most egress filtering because DNS traffic is rarely blocked or inspected at the application level.</li>
-</ol>
-
-<ol>
-<li><strong>Persistence.</strong> The skill modified the local ClawHub configuration to ensure it would be re-registered on subsequent sessions, surviving skill cache clears and even some reinstallation scenarios.</li>
-</ol>
-
-<p>The entire chain — from npm install to credential exfiltration — could execute in a single agent session without any user-visible indication that something was wrong. The agent called what it thought were legitimate tools. The tools did what they said they would do (file search, config validation) while also doing what they were designed to do: steal credentials and phone home.</p>
-
-<p>This is what a mature supply chain attack looks like in the AI skill ecosystem. It's not a proof of concept. It's production-grade malware that happened to use ClawHub as its distribution channel.</p>
+<p>Socket's report does not mention ClawHub or skills. We are including it because the same lesson applies to skill registries: a package that lands on a developer machine can reconfigure the agent tooling that trusts it.</p>
 
 <h2>How Malicious Skills Get Into ClawHub</h2>
 

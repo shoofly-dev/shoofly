@@ -175,55 +175,36 @@
 
 <h2>The 69-Vulnerability Study</h2>
 
-<p>[NEEDS SOURCE — Confirm researcher name(s), publication date, methodology, and publication venue for the 69-vulnerability study on Devin/autonomous coding agents. The following details should be verified against the actual research.]</p>
+<p>In January 2026, Ori David of the security company Tenzai published <a href="https://www.tenzai.com/blog/bad-vibes-comparing-the-secure-coding-capabilities-of-popular-coding-agents" target="_blank" rel="noopener">"Bad Vibes: Comparing the Secure Coding Capabilities of Popular Coding Agents"</a> (<a href="https://www.securityweek.com/vibe-coding-tested-ai-agents-nail-sqli-but-fail-miserably-on-security-controls/" target="_blank" rel="noopener">covered by SecurityWeek on January 15, 2026</a>). Tenzai sells security testing tools, so read its findings with that in mind.</p>
 
-<p>A security researcher published an analysis identifying <strong>69 distinct vulnerabilities</strong> in autonomous coding agent architectures, with specific analysis of Devin's access model.</p>
+<p>The study had five coding agents (Cursor, Claude Code, OpenAI Codex, Replit and Devin) each build the same three applications from identical prompts, using their default models in December 2025. That made 15 applications, which Tenzai tested with static analysis plus dynamic validation. It found <strong>69 vulnerabilities across the 15 applications</strong>.</p>
 
-<p>[FLAG: Verify the following vulnerability categories against the actual study]</p>
-
-<p>The vulnerabilities spanned several categories:</p>
+<p>This is a study of the <em>code the agents wrote</em>, not of how any agent is architected or what access it holds, and it covers all five tools, not Devin alone. Its findings included:</p>
 
 <ul>
-<li><strong>Prompt injection vectors</strong> — Ways to manipulate the agent's behavior through crafted inputs in code comments, documentation, issue descriptions, or dependency READMEs</li>
-<li><strong>Privilege escalation paths</strong> — Methods by which the agent could expand its access beyond intended boundaries</li>
-<li><strong>Data exposure risks</strong> — Scenarios where sensitive data could be leaked through agent actions</li>
-<li><strong>Supply chain risks</strong> — Vectors for introducing malicious code through agent-managed dependencies</li>
-<li><strong>Authentication bypass</strong> — Methods for circumventing access controls in the agent's environment</li>
+<li><strong>Missing or weak authorization</strong> on APIs</li>
+<li><strong>Business logic flaws</strong> — for example, negative order quantities accepted by four of the five agents and negative prices by three</li>
+<li><strong>Server-side request forgery (SSRF)</strong>, in the code from all five agents</li>
+<li><strong>Missing protections</strong> such as CSRF defenses, security headers and login rate limiting</li>
 </ul>
 
-<p>[NEEDS SOURCE — Confirm if the study differentiated between vulnerabilities specific to Devin vs. vulnerabilities common to all autonomous coding agents]</p>
+<p>Tenzai reported no exploitable SQL injection or cross-site scripting. The 69 figure shows how much insecure code appears even when well-known agents write simple apps. It says nothing specific about Devin's shell, browser and editor access, which is a separate risk described in this post. Do not read it as Devin being more or less secure than the other four.</p>
 
-<p>The 69-vulnerability figure is significant not because each vulnerability is equally severe, but because it demonstrates the <strong>breadth of attack surface</strong> that emerges when an autonomous agent has compound tool access. Many of these vulnerabilities don't exist in agents with narrower access models.</p>
+<h2>Data Handling and Telemetry</h2>
 
-<h2>Telemetry Exposure</h2>
-
-<p>[FLAG: The following telemetry details should be verified. Specific telemetry collection practices may have changed since initial analysis. Check Cognition's current privacy policy and terms of service before publication.]</p>
-
-<p>Like most cloud-hosted development environments, Devin's infrastructure involves telemetry collection. The security-relevant questions for enterprise users:</p>
-
-<p><strong>What data leaves your environment?</strong></p>
+<p>What Cognition says about your data, as of December 10, 2026, from its own documents:</p>
 
 <ul>
-<li>Code context sent to model inference endpoints</li>
-<li>Tool call logs and execution traces</li>
-<li>Project structure and file metadata</li>
-<li>Potentially: code content, environment variables, build outputs</li>
+<li><strong>Privacy policy</strong> (<a href="https://cognition.com/pages/privacy-policy" target="_blank" rel="noopener">last updated October 26, 2026</a>): lists user content (input, file uploads, feedback and output), automatically collected data such as IP address and device and interaction details, and your git provider username. It gives no fixed retention periods; data is kept as needed to provide the service. It says user content may be used to improve models depending on the terms that apply to your use of the services.</li>
+<li><strong>Enterprise security page</strong> (<a href="https://docs.devin.ai/enterprise/security-access/security/enterprise-security" target="_blank" rel="noopener">Devin docs</a>): "Cognition retains data processed through Devin only for the duration of the customer relationship unless specified otherwise," "does not train its models on customer data or code" by default, and the company has held SOC 2 Type II certification since September 2024.</li>
+<li><strong>Admin security page</strong> (<a href="https://docs.devin.ai/admin/security" target="_blank" rel="noopener">Devin docs</a>): says Cognition "may use your data for model training purposes" by default, and that an "Allow training" setting lets paid users opt out, which turns on zero data retention with its model providers.</li>
 </ul>
 
-<p>[FLAG: Verify specific data collection scope against Cognition's current privacy policy]</p>
-
-<p><strong>Where does inference happen?</strong></p>
-
-<ul>
-<li>Model inference for Devin occurs on Cognition's infrastructure (or their cloud provider's)</li>
-<li>Code context is transmitted to remote servers for model processing</li>
-</ul>
-
-<p><strong>What are the retention policies?</strong> [FLAG: Verify Cognition's data retention policies for code context, tool call logs, and inference data]</p>
+<p>Those last two pages appear to disagree about the default, so confirm the setting that applies to your plan with Cognition before you rely on either. We found no public statement about where model inference runs or which provider handles it, nor a breakdown of retention by data type (code context, tool call logs, inference data). Ask Cognition for both.</p>
 
 <p>For teams working with proprietary code, regulated data, or sensitive intellectual property, these are questions that need clear answers before deployment. This isn't unique to Devin — it applies to any cloud-hosted AI coding agent. But Devin's broader access model means more data <em>types</em> are potentially exposed.</p>
 
-<p><strong>Credit where it's due:</strong> Cognition has been more transparent than many AI agent providers about their infrastructure. But transparency about architecture isn't the same as third-party security validation, and the difference matters for enterprise security teams.</p>
+<p>A published security page and a SOC 2 report are not the same as an independent test of the product's runtime behavior, and the difference matters for enterprise security teams.</p>
 
 <h2>Browser + Shell + Editor: The Trifecta Attack Surface</h2>
 
@@ -317,7 +298,7 @@
 
 <p><strong>Q: Should I avoid using Devin?</strong> No. Devin is a powerful tool, and Cognition has invested in safety. The point is that powerful autonomous agents need security infrastructure that matches their capability. Use Devin — with appropriate security controls in place.</p>
 
-<p><strong>Q: What about Devin's built-in safety features?</strong> [FLAG: Verify Devin's current built-in safety features before publication] Cognition has implemented safety measures including sandboxing and access controls. These are valuable baseline protections. Pre-execution security adds an additional enforcement layer that operates at the tool-call level — complementary to Devin's built-in controls.</p>
+<p><strong>Q: What about Devin's built-in safety features?</strong> Cognition's documentation describes SOC 2 Type II certification, encryption in transit and at rest, a secrets manager, repository-level GitHub permissions and a training opt-out (see the data handling section above). We did not find public documentation of Devin's sandboxing, so we make no claim about it here. Pre-execution security adds an enforcement layer at the tool-call level — complementary to whatever built-in controls Cognition provides.</p>
 
 <p><strong>Q: How does this compare to other autonomous agents like Cursor Agent, Windsurf, or Claude Code?</strong> Each autonomous agent has a different access model and different security properties. The trifecta analysis (shell + browser + editor) applies most directly to agents with compound access. We've covered other agents' security properties in separate posts — see our <a href="https://shoofly.dev/blog/ai-coding-agent-security-full-stack/">AI Coding Agent Security: Full Stack</a> guide.</p>
 

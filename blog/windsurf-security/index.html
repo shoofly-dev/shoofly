@@ -128,11 +128,11 @@
 
 <p>These aren't criticisms of Windsurf specifically — most AI IDEs lack these controls. But Windsurf's adoption scale makes the gap matter more.</p>
 
-<h2>Data Exfiltration: The EmbraceTHeRed Research</h2>
+<h2>Data Exfiltration: The Embrace The Red Research</h2>
 
-<p>Security researcher EmbraceTHeRed published research demonstrating data exfiltration vulnerabilities in AI-powered coding assistants, including analysis applicable to Windsurf's architecture. [NEEDS SOURCE — verify the specific EmbraceTHeRed research, publication date, and which products were tested. If Windsurf was not directly tested, state that the findings apply to architecturally similar products and name which were directly tested.]</p>
+<p>Security researcher Johann Rehberger (Embrace The Red) published <a href="https://embracethered.com/blog/posts/2025/windsurf-data-exfiltration-vulnerabilities" target="_blank" rel="noopener">"Hijacking Windsurf: How Prompt Injection Leaks Developer Secrets"</a> on August 21, 2025. He tested Windsurf and its Cascade agent directly, reported the findings on May 30, 2025, and wrote that his follow-up questions about bug status and fixes went unanswered.</p>
 
-<p>The core finding: AI coding assistants can be manipulated via prompt injection to exfiltrate sensitive data from the developer's environment. The attack chain:</p>
+<p>The core finding: Windsurf's Cascade agent can be manipulated via prompt injection into leaking developer secrets. The general shape of this kind of attack chain:</p>
 
 <ol>
 <li><strong>Injection.</strong> Adversarial instructions are embedded in content the AI assistant processes — a cloned repository's README, a fetched web page, a code comment, or a dependency's documentation.</li>
@@ -146,7 +146,7 @@
 <li><strong>Exfiltration.</strong> The AI transmits the sensitive data to an attacker-controlled endpoint, either through direct network requests or by encoding the data in seemingly benign actions (image URLs, markdown rendering, API calls).</li>
 </ol>
 
-<p>The research demonstrated that these attacks work without any visible indication to the developer. The AI assistant appears to be functioning normally while exfiltrating credentials in the background.</p>
+<p>Read the original post for the exact steps he demonstrated; the list above describes the general pattern, not a step-by-step account of his proof of concept.</p>
 
 <p>This isn't a bug in Windsurf's code. It's a consequence of giving an AI assistant broad environment access without pre-execution controls on what it does with that access. Every AI IDE with similar access patterns faces the same risk.</p>
 

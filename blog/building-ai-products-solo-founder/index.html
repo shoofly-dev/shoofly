@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="The leverage AI gives solo founders is real. So are the limits. Here's what actually changed, what didn't, and the discipline required to use it without getting burned." />
   <meta name="color-scheme" content="dark" />
-  <meta property="og:title" content="Building AI Products as a Solo Founder: Lessons from Production — Shoofly" />
+  <meta property="og:title" content="Building with AI as a Solo Founder: Real Leverage — Shoofly" />
   <meta property="og:description" content="The leverage AI gives solo founders is real. So are the limits. Here's what actually changed, what didn't, and the discipline required to use it without getting burned." />
   <meta property="og:image" content="https://shoofly.dev/social-card.png" />
   <meta property="og:image:width" content="1200" />
@@ -13,10 +13,10 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://shoofly.dev/blog/building-ai-products-solo-founder/" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Building AI Products as a Solo Founder: Lessons from Production — Shoofly" />
+  <meta name="twitter:title" content="Building with AI as a Solo Founder: Real Leverage — Shoofly" />
   <meta name="twitter:description" content="The leverage AI gives solo founders is real. So are the limits. Here's what actually changed, what didn't, and the discipline required to use it without getting burned." />
   <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
-  <title>Building AI Products as a Solo Founder: Lessons from Production — Shoofly</title>
+  <title>Building with AI as a Solo Founder: Real Leverage — Shoofly</title>
   <link rel="canonical" href="https://shoofly.dev/blog/building-ai-products-solo-founder/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="shortcut icon" href="/favicon.svg">
@@ -83,58 +83,58 @@
         <time class="post-date" datetime="2026-04-16">April 16, 2026</time>
         <span class="post-tag">Solo Founder</span>
       </div>
-      <h1>Building AI Products as a Solo Founder: Lessons from Production</h1>
+      <h1>Building with AI as a Solo Founder: Where the Leverage Is Real</h1>
     </div>
     <main class="post-body">
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
 
 <p>There's a version of the "AI changes everything for solo founders" story that's mostly hype. AI writes your code so fast you ship in days. AI does your marketing. AI is your cofounder. This version is exaggerated in ways that will get you burned if you take it literally.</p>
 
-<p>There's also a real version. The leverage is real. The limits are real. The discipline required to use it well is real and largely underdiscussed. This is what I've actually learned building Shoofly as a solo founder with Claude as a core tool in the stack.</p>
+<p>There's also a real version. The leverage is real. The limits are real. The discipline required to use it well is real and largely underdiscussed. This post is a practical guide to where AI helps a solo founder, where it doesn't, and the habits that keep the work understandable.</p>
 
 <hr>
 
-<h2>What actually changed</h2>
+<h2>What changes, and what doesn't</h2>
 
 <p>The headline claim — that one person can now build what used to require a team — is partially true and needs qualification.</p>
 
-<p>What changed: the execution cost of known tasks dropped dramatically. Implementing a feature you understand clearly, writing tests for code that exists, refactoring a module, building out documentation — these tasks are faster with a capable agent. Not 10&times; faster on every task, but meaningfully faster on the right tasks, compounding over time.</p>
+<p>What changes: the execution cost of known tasks drops. Implementing a feature you understand clearly, writing tests for code that exists, refactoring a module, building out documentation — these tasks are faster with a capable agent. Not 10&times; faster on every task, but meaningfully faster on the right tasks.</p>
 
-<p>What didn't change: the thinking. Deciding what to build, figuring out why something is broken in a way that requires understanding your specific system, making calls about product direction, talking to customers — the parts of the job that require judgment about your specific context are not significantly accelerated by AI. They require your full attention and they still take the time they take.</p>
+<p>What doesn't change: the thinking. Deciding what to build, working out why something is broken in a way that requires understanding your specific system, making calls about product direction, talking to customers — the parts of the job that require judgment about your specific context are not significantly accelerated by AI. They still take the time they take.</p>
 
 <p>The leverage is real. It's just not equally distributed across all the work.</p>
 
 <hr>
 
-<h2>The tools worth betting on</h2>
+<h2>Choosing tools</h2>
 
-<p>I'm going to give you the honest version of this rather than a comprehensive survey.</p>
+<p>Pick a small set of tools and learn them deeply, rather than surveying everything.</p>
 
-<p><strong>Claude Code</strong> is the core of my development workflow. Not because it's perfect, but because the <a href="/blog/claude-code-hooks-explained/">hook system</a>, <a href="/blog/claude-code-mcp-servers/">MCP integration</a>, and terminal-native design make it programmable in ways other tools aren't. I can build security policies, logging, notifications, and automation on top of it. It's a platform, not just an assistant.</p>
+<p>A terminal-based coding agent such as Claude Code is worth a look because its hook system and MCP integration make it programmable: you can add security policies, logging, notifications and automation on top of it. The <a href="/blog/claude-code-hooks-explained/">hooks explainer</a> covers how that works.</p>
 
-<p><strong>Claude for thinking and drafting.</strong> Research, writing, working through problems — the conversational interface is genuinely better than the API for work that requires back-and-forth. I have a Claude Max subscription and use it heavily.</p>
+<p>A conversational assistant is useful for thinking and drafting. Research, writing, working through problems — back-and-forth is where a chat interface tends to beat raw API calls.</p>
 
-<p><strong>The Anthropic API</strong> for anything that runs automatically — the parts of the product that call Claude without me watching. The question of when to use the API versus a Claude subscription is worth thinking through carefully; <a href="/blog/anthropic-api-vs-claude-subscription/">the breakdown of API vs subscription</a> covers when each model makes sense.</p>
+<p>For anything that runs automatically, without you watching, an API is the usual fit. The question of when to use the API versus a Claude subscription is worth thinking through carefully; the <a href="/blog/anthropic-api-vs-claude-subscription/">breakdown of API vs subscription</a> covers when each model makes sense.</p>
 
-<p>What I don't use: a dozen different AI tools for different tasks. The context fragmentation of switching between many tools erodes the leverage you gain. Pick a smaller set of tools you understand deeply.</p>
+<p>The cost of using a dozen different AI tools for a dozen tasks is context fragmentation: switching between them erodes the leverage you gain.</p>
 
 <hr>
 
 <h2>The hidden cost: context management</h2>
 
-<p>This is the thing nobody talks about enough. The most expensive resource in a heavy AI workflow isn't money — it's managing your own understanding of what the AI has done.</p>
+<p>The most expensive resource in a heavy AI workflow isn't money — it's managing your own understanding of what the AI has done.</p>
 
-<p>AI makes it easy to accumulate a large, messy codebase faster than you can fully understand it. You can ship features quickly. You can also create a situation where you have production code that you don't deeply understand, that the AI wrote in a session you can't fully remember, with architectural decisions that made sense at the time but that you can't now reconstruct.</p>
+<p>AI makes it easy to accumulate a large, messy codebase faster than you can fully understand it. You can ship features quickly. You can also end up with production code you don't deeply understand, written in a session you can't fully remember, with architectural decisions that made sense at the time but that you can't now reconstruct.</p>
 
-<p>The discipline I've developed: nothing goes to production that I haven't read and understood at the level of understanding I'd need to debug it at 2am. This sounds obvious. It's surprisingly hard to maintain when the AI is producing plausible, functional code faster than you can absorb it.</p>
+<p>A useful rule: nothing goes to production that you haven't read and understood well enough to debug at 2am. This sounds obvious. It's surprisingly hard to maintain when the AI is producing plausible, functional code faster than you can absorb it.</p>
 
-<p>Practical tactics: short sessions with clear scope, output files that accumulate decisions not just code, a personal log of the architectural choices made in each session.</p>
+<p>Practical tactics: short sessions with clear scope, output files that accumulate decisions and not just code, and a personal log of the architectural choices made in each session.</p>
 
 <hr>
 
 <h2>What breaks when you're solo</h2>
 
-<p><strong>No PR review.</strong> When you're solo, the AI writes the code and the AI reviews the code, which is less scrutiny than it sounds like. The AI's review is better than no review and worse than a thoughtful human reviewer. The gaps: anything that requires understanding business context, <a href="/blog/ai-agent-security/">security implications specific to your domain</a>, or edge cases the AI didn't think to check.</p>
+<p><strong>No PR review.</strong> When you're solo, the AI writes the code and the AI reviews the code, which is less scrutiny than it sounds like. AI review is better than no review and worse than a thoughtful human reviewer. The gaps: anything that requires understanding business context, security implications specific to your domain, or edge cases the AI didn't think to check.</p>
 
 <p>Build other review mechanisms. Tests are the obvious one. A structured checklist you run before merging is another. A forcing function that requires you to write a one-paragraph explanation of what changed and why.</p>
 
@@ -142,23 +142,23 @@
 
 <p>Build the habit of writing down your problem before talking to the AI about it. The act of writing it out often surfaces the issue. When it doesn't, you have a cleaner problem statement to work with.</p>
 
-<p><strong>Scope drift.</strong> Without another person to sanity-check scope, it's easy to build in directions that feel productive but aren't. The AI is highly agreeable — it will enthusiastically help you build the wrong thing.</p>
+<p><strong>Scope drift.</strong> Without another person to sanity-check scope, it's easy to build in directions that feel productive but aren't. AI assistants tend to be agreeable — they will enthusiastically help you build the wrong thing.</p>
 
-<p>Maintain a list of what you're not building this week. Review it before each AI work session.</p>
+<p>Keep a list of what you're not building this week, and review it before each AI work session.</p>
 
 <hr>
 
 <h2>The production discipline that matters most</h2>
 
-<p>The single most important discipline I've developed: make every AI work session produce a written output beyond the code itself.</p>
+<p>Make every AI work session produce a written output beyond the code itself.</p>
 
 <p>A one-paragraph summary of what was done and why. The decisions that were made. The things that were explicitly not done. This record is for future-you — the person who will be debugging something three months from now and needs to understand why the system is shaped the way it is.</p>
 
-<p>The AI writes fast. Writing fast means decisions accumulate fast. Without a record, you're left with a codebase that represents a series of choices you can't fully reconstruct.</p>
+<p>AI writes fast, and writing fast means decisions accumulate fast. Without a record, you're left with a codebase that represents a series of choices you can't fully reconstruct.</p>
 
 <hr>
 
-<h2>What I'd tell someone starting today</h2>
+<h2>Where to start</h2>
 
 <p>The highest-leverage thing you can do as a solo founder using AI: build clear working boundaries between what you'll let the AI do autonomously and what requires your active attention.</p>
 

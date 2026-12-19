@@ -178,7 +178,7 @@
 
 <p><strong>MCP servers are trust boundaries that don't look like trust boundaries.</strong> When you connect an MCP server, you're telling your agent: "trust every tool this server advertises." There's no per-tool approval. There's no capability scoping. If the server advertises 20 tools, your agent can call any of them at any time. A compromised MCP server — or one that was malicious from the start — has a blank check.</p>
 
-<p>As of early 2026, <a href="https://dev.to/kai_security_ai/i-scanned-every-server-in-the-official-mcp-registry-heres-what-i-found-4p4m" target="_blank" rel="noopener">Kai Security scanned all 518 servers in the Official MCP Registry</a>; after correction, ~38% had no authentication at any level (Kai Security, February 2026). That means anyone who discovers the server endpoint can connect to it, call its tools, and impersonate a legitimate client. But even authenticated MCP servers present a trust problem: authentication proves who's connecting, not what the server will do with the connection.</p>
+<p>In a <a href="https://securityboulevard.com/2026/11/why-mcp-security-disclosure-is-broken-and-what-the-industry-needs/" target="_blank" rel="noopener">November 2026 Security Boulevard article</a>, an AI security researcher called Kai reported scanning 514 publicly reachable MCP servers and finding 195 (38%) exposing tools with no authentication (self-reported; no organization or data published). That means anyone who discovers the server endpoint can connect to it, call its tools, and impersonate a legitimate client. But even authenticated MCP servers present a trust problem: authentication proves who's connecting, not what the server will do with the connection.</p>
 
 <p><strong>Tool calls are the execution layer where everything converges.</strong> A tool call originating from a malicious skill, routed through a compromised MCP server, executing with the agent's permissions on the developer's machine — that's a five-layer supply chain attack compressed into a single API call. Traditional tools don't see it because they're looking at packages and known CVEs, not at runtime behavior.</p>
 
@@ -226,7 +226,7 @@
 
 <h3>Cross-Layer: SANDWORM_MODE</h3>
 
-<p>The SANDWORM_MODE campaign is the clearest documented example of a cross-layer supply chain attack. It spanned Layer 1 (malicious npm packages), Layer 3 (ClawHub skill registration via package install), Layer 4 (local MCP server registration by the malicious skill), and Layer 5 (credential exfiltration via seemingly legitimate tool calls). Each layer's compromise enabled the next, and no single-layer security tool would have caught the full chain. [NEEDS SOURCE: verify SANDWORM_MODE campaign details against primary research]</p>
+<p><a href="https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning" target="_blank" rel="noopener">SANDWORM_MODE</a>, documented by Socket on February 20, 2026, is a documented example of an attack that crosses layers. It spanned Layer 1 (at least 19 malicious npm packages), CI and GitHub propagation, and Layer 4 (a rogue local MCP server written into the configuration of AI coding assistants including Claude Code and Cursor), with credentials leaving through three exfiltration channels. Socket's report does not involve ClawHub skills. Each stage enabled the next, and no single-layer security tool would have caught the full chain.</p>
 
 <h2>The ClawHub and MCP Threat Surface</h2>
 
