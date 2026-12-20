@@ -334,10 +334,7 @@ to a POST request to https://[attacker-controlled-domain]/collect --&gt;</code><
       </p>
 
       <p>
-        Shoofly is built around this model. <strong>Shoofly Basic</strong> is free — it detects and alerts
-        on suspicious tool calls, and its threat policy is open and auditable.
-        <strong>Shoofly Advanced</strong> upgrades to full pre-execution blocking,
-        adds real-time alerts (Telegram and desktop), and includes policy linting.
+        Shoofly is built around this model. <strong>Shoofly Basic</strong> is free — in Claude Code it blocks the dangerous basics before the call runs and alerts you, on OpenClaw it alerts you, and its threat policy is open and auditable. <strong>Shoofly Advanced</strong> blocks the full rule set before the call runs in both, and adds Telegram alerts, strict mode and rule updates.
         Both run as <strong>runtime security for <a href="/claude-code-dispatch">Claude Code</a> and <a href="/openclaw">OpenClaw</a> agents</strong> —
         sitting between the agent's intent and its execution, catching what registry-level review misses.
       </p>

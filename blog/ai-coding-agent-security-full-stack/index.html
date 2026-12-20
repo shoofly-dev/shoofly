@@ -284,7 +284,7 @@
             <td class="tool-name">Shoofly<br><small style="color:var(--text-muted);font-weight:400;">(free + paid)</small></td>
             <td>Tool call hook layer, pre-execution blocking</td>
             <td>Daemon, deepest hook integration for OpenClaw + Claude Code</td>
-            <td>Basic tier: free, detects + alerts, threat policy is open and auditable. Advanced tier: pre-execution blocking (synchronous, violation = call never fires), real-time alerts (Telegram + desktop), policy linting. Hook-layer integration — not called in code, runs as a daemon alongside the agent. See <a href="/#pricing">pricing</a>.</td>
+            <td>Basic tier: free, blocks the dangerous basics before the call runs in Claude Code (commands that wipe protected folders, reads or sends of key and environment files) and alerts you, including on OpenClaw. Advanced tier: blocks the full rule set before the call runs in both (violation = call never fires), plus Telegram alerts, strict mode and rule updates. Hook-layer integration — not called in code, runs as a daemon alongside the agent. See <a href="/#pricing">pricing</a>.</td>
           </tr>
         </tbody>
       </table>

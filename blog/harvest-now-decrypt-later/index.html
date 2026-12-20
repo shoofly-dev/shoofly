@@ -314,7 +314,7 @@
       </ul>
 
       <h2>Where Shoofly fits</h2>
-      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your own machine. Nothing is sent to a cloud service. Shoofly Basic is free and detects and alerts when an agent writes to <code>~/.ssh</code>, <code>~/.aws</code> or a credential file such as <code>.pem</code>, <code>id_rsa</code> or <code>.env</code>, when an API key, GitHub token, AWS key or private-key header shows up in an outbound POST body or a message to Telegram, Slack or Discord, and when a shell command pipes a key file to <code>curl</code>, <code>nc</code> or <code>wget</code>. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> on OpenClaw: writes to those paths, and shell commands that carry a key or pipe one to the network.</p>
+      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your own machine. Nothing is sent to a cloud service. Shoofly Basic is free. In Claude Code it blocks reads and sends of key files and environment files before they run, and it alerts when an agent writes to <code>~/.ssh</code>, <code>~/.aws</code> or a credential file such as <code>.pem</code>, <code>id_rsa</code> or <code>.env</code>, when an API key, GitHub token, AWS key or private-key header shows up in an outbound POST body or a message to Telegram, Slack or Discord, and when a shell command pipes a key file to <code>curl</code>, <code>nc</code> or <code>wget</code>. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> on OpenClaw: writes to those paths, and shell commands that carry a key or pipe one to the network.</p>
       <p>Shoofly is a tripwire on the one place a harvested key most often comes from these days: an agent handling it carelessly. Payments go through Stripe Checkout, so card numbers never touch us.</p>
 
       <h2>Frequently asked questions</h2>
@@ -338,7 +338,7 @@
       <p>Nobody knows. Q-Day is the informal name for the day a quantum computer can break current public-key encryption. The US GAO wrote in October 2026 that some experts expect it within 10 to 20 years; the Global Risk Institute&rsquo;s 2025 survey put the chance at 28 to 49 percent within 10 years. The deadlines that matter are the ones already set: 2030 and 2035 from NIST, and 2027 for the migrations Anthropic, OpenAI and Cloudflare have promised.</p>
       <hr>
       <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
-      <p>Get Shoofly at <a href="/#pricing">shoofly.dev</a>. Shoofly Basic is free and detects and alerts on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Shoofly Advanced, $5 a month, blocks the matching call before it runs.</p>
+      <p>Get Shoofly at <a href="/#pricing">shoofly.dev</a>. Shoofly Basic is free: it blocks the dangerous basics in <a href="/claude-code-dispatch">Claude Code</a> and alerts you on <a href="/openclaw">OpenClaw</a>. Shoofly Advanced, $5 a month, blocks the full rule set before the call runs in both.</p>
       <hr>
       <p style="font-size:0.9rem; color:var(--text-muted);">
         <strong style="color:var(--text);">Related reading:</strong>

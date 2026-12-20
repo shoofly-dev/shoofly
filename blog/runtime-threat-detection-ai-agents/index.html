@@ -294,16 +294,11 @@
       </p>
 
       <p>
-        <strong>Shoofly Basic</strong> is free. It provides runtime detection and alerting —
-        every tool call is monitored, evaluated against a threat policy, and surfaced if it
-        looks suspicious. The threat policy is open and auditable: you can read exactly what
-        rules Shoofly is enforcing and modify them to fit your environment. This is the
-        runtime detection layer. It gives you visibility into what your agents are doing
-        and alerts when something looks wrong.
+        <strong>Shoofly Basic</strong> is free. In Claude Code it blocks the dangerous basics before the call runs; on OpenClaw it alerts you. Every tool call is evaluated against a threat policy. The threat policy is open and auditable: you can read exactly what rules Shoofly is enforcing and modify them to fit your environment. It also gives you visibility into what your agents are doing and alerts when something looks wrong.
       </p>
 
       <p>
-        <strong>Shoofly Advanced</strong> upgrades detection to full <a href="/agentic-ai-security/">pre-execution blocking</a>.
+        <strong>Shoofly Advanced</strong> blocks the full rule set before the call runs: <a href="/agentic-ai-security/">pre-execution blocking</a>.
         The architecture shifts from observe-and-alert to intercept-and-halt. When a tool call
         hits the hook layer, it's evaluated synchronously against policy. If it's clean, it fires.
         If it violates policy, it doesn't — not after a delay, not pending review, but immediately

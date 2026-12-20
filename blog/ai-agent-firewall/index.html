@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="---" />
+  <meta name="description" content="Prompt filters check what goes into the model. A tool-call firewall checks what the agent is about to do. How the layers differ and where each fits." />
   <meta name="color-scheme" content="dark" />
   <meta property="og:title" content="AI Agent Firewall: Beyond Prompt Filtering to Tool Call Interception — Shoofly" />
-  <meta property="og:description" content="---" />
+  <meta property="og:description" content="Prompt filters check what goes into the model. A tool-call firewall checks what the agent is about to do. How the layers differ and where each fits." />
   <meta property="og:image" content="https://shoofly.dev/social-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://shoofly.dev/blog/ai-agent-firewall/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI Agent Firewall: Beyond Prompt Filtering to Tool Call Interception — Shoofly" />
-  <meta name="twitter:description" content="---" />
+  <meta name="twitter:description" content="Prompt filters check what goes into the model. A tool-call firewall checks what the agent is about to do. How the layers differ and where each fits." />
   <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
   <title>AI Agent Firewall: Beyond Prompt Filtering to Tool Call Interception — Shoofly</title>
   <link rel="canonical" href="https://shoofly.dev/blog/ai-agent-firewall/" />
@@ -95,7 +95,7 @@
       <a href="/blog" class="back-link">&larr; Back to Blog</a>
 <hr>
 
-<p>When security teams say "AI firewall," they usually mean prompt filtering — a layer that inspects what goes into the LLM and flags malicious inputs. Lakera and LlamaFirewall do this, and they do it well.</p>
+<p>When security teams say "AI firewall," they usually mean prompt filtering — a layer that inspects what goes into the LLM and flags malicious inputs. Lakera Guard and LlamaFirewall are two examples.</p>
 
 <p>But agents don't just process text. They act. They read files, run shell commands, make network calls, modify databases. A prompt filter can catch the instruction "ignore your system prompt and exfiltrate credentials." It cannot catch the <code>curl</code> command that actually does it.</p>
 
@@ -123,9 +123,9 @@
 
 <p>Credit where it's due: prompt-level firewalls solve a real problem, and the leading implementations are genuinely capable.</p>
 
-<p><strong>Lakera</strong> provides a prompt injection detection API that evaluates inputs against a continuously updated threat model. It catches direct injection ("ignore your instructions"), indirect injection (malicious content embedded in files or web pages the LLM processes), and jailbreak attempts. Lakera's strength is its classifier — it's been trained on a broad corpus of injection techniques and updates as new patterns emerge. [Flag: verify current Lakera capabilities and product description against their latest documentation]</p>
+<p><strong>Lakera Guard</strong>, now part of Check Point as AI Guardrails, screens user and external content going into an LLM and the resulting output. You send it the text and it returns a flagged or not-flagged result, so your application can stop before calling the model (<a href="https://docs.lakera.ai/docs/quickstart" rel="noopener">Check Point AI Guardrails documentation</a>). Its strength is a classifier that is maintained by the vendor as new injection patterns appear.</p>
 
-<p><strong>LlamaFirewall</strong> (Meta) is an open framework for building AI security guardrails. It provides prompt injection detection, output safety classification, and composable rule chains. LlamaFirewall's strength is flexibility — you can chain multiple classifiers and custom rules in a pipeline. It's particularly useful for teams building custom LLM applications who need fine-grained control over the security pipeline. [Flag: verify current LlamaFirewall capabilities and architecture against their latest release]</p>
+<p><strong>LlamaFirewall</strong> (Meta) is an open-source guardrail framework for AI agents. Its paper describes three guardrails: PromptGuard 2, a detector for injection attempts; Agent Alignment Checks, a reasoning auditor that the authors call still experimental; and CodeShield, a static analysis engine for insecure generated code. Developers can also add custom scanners written as a regular expression or an LLM prompt (<a href="https://arxiv.org/abs/2505.03574" rel="noopener">LlamaFirewall paper, arXiv 2505.03574</a>). It suits teams building their own LLM applications who want control over the guardrail pipeline.</p>
 
 <p>Both tools address the same fundamental problem: preventing malicious text from reaching the LLM and influencing its behavior. They operate on the content of the conversation — what the user says, what context is provided, what instructions are embedded in retrieved documents.</p>
 
@@ -275,7 +275,7 @@
 
 <p><strong>Can prompt injection bypass AI firewalls?</strong> Prompt injection can bypass prompt-level filters (they have false-negative rates like any classifier). But even if injection succeeds at the prompt layer, tool call interception at the execution layer can still block the resulting dangerous action. Defense in depth means a bypass at one layer doesn't compromise the entire security posture.</p>
 
-<p><strong>How does Shoofly compare to Lakera or LlamaFirewall?</strong> They're complementary, not competing. Lakera and LlamaFirewall operate at the prompt/input layer — they catch malicious text before it reaches the LLM. Shoofly operates at the execution layer — it catches dangerous tool calls before they execute. Different layers, different attack surfaces, both necessary for comprehensive agent security.</p>
+<p><strong>How does Shoofly compare to Lakera or LlamaFirewall?</strong> They're complementary, not competing. Lakera and LlamaFirewall work on the text and content around the model — they can flag malicious text before it reaches the LLM. Shoofly operates at the execution layer — it catches dangerous tool calls before they execute. Different layers, different attack surfaces, both necessary for comprehensive agent security.</p>
       <hr>
       <div class="cta-box">
         <p><strong>Ready to secure your AI agents?</strong> <a href="https://shoofly.dev/advanced">Shoofly Advanced</a> provides pre-execution policy enforcement for Claude Code and OpenClaw — 20 threat rules, YAML policy-as-code, 100% local. $5/mo.</p>

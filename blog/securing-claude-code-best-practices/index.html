@@ -320,16 +320,12 @@
       <pre><code>curl -fsSL https://shoofly.dev/install.sh | bash</code></pre>
 
       <p>
-        Once installed, Shoofly Basic hooks into your Claude Code session and monitors tool calls
-        in real time. If a call matches a threat pattern — unexpected file access, suspicious shell
-        commands, out-of-scope network egress — it fires an alert.
+        Once installed, Shoofly Basic hooks into your Claude Code session and checks tool calls in real time. It blocks the dangerous basics before the call runs (commands that wipe protected folders, reads or sends of key and environment files) and writes an alert when a call carries a sign of trouble.
       </p>
 
       <p>
         For teams or shared environments, <a href="/#pricing-advanced">Shoofly Advanced</a>
-        upgrades to full pre-execution blocking: the hook layer intercepts tool calls synchronously.
-        A policy violation means the call never fires — not a post-facto alert, not a log entry.
-        Advanced also adds real-time alerts via Telegram and desktop notifications, plus policy linting.
+        blocks the full rule set before the call runs: the hook layer intercepts tool calls synchronously. A policy violation means the call never fires — not a post-facto alert, not a log entry. Advanced also adds Telegram alerts, strict mode and rule updates.
       </p>
 
       <p>

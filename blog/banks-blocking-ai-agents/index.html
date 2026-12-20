@@ -302,7 +302,7 @@ exit 0</code></pre>
 
       <h2>Where Shoofly fits</h2>
 
-      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your machine. Shoofly Basic is free and detects and alerts. Its rules cover the ways an agent gets talked into something it should not do, such as prompt injection in the content it reads and in tool results, writes to credential files and sensitive paths, and runaway loops. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the matching call before it runs</a> instead of telling you afterwards.</p>
+      <p>Shoofly watches the tool calls your Claude Code and OpenClaw agents make, on your machine. Shoofly Basic is free. In Claude Code it blocks the dangerous basics before the call runs, such as commands that wipe protected folders and reads or sends of key files, and alerts you on signs of trouble; on OpenClaw it alerts you. Shoofly Advanced, at $5 a month, <a href="/blog/why-we-block-instead-of-detect/">blocks the full rule set before the call runs</a> in both, and adds Bank Guard, which keeps your agent away from bank, brokerage and payment sites unless you say yes.</p>
 
       <p>The bank story is the clearest case we have seen for blocking over detecting. An alert that arrives after a transfer is a receipt. The banks have told you, in writing, that the receipt is yours.</p>
 
@@ -327,7 +327,7 @@ exit 0</code></pre>
 
       <p><a href="/#pricing">See plans and pricing &rarr;</a></p>
 
-      <p>Get Shoofly at <a href="/#pricing">shoofly.dev</a>. Shoofly Basic is free and detects and alerts on threats in <a href="/openclaw">OpenClaw</a> and <a href="/claude-code-dispatch">Claude Code</a> agents. Shoofly Advanced, $5 a month, blocks the matching call before it runs.</p>
+      <p>Get Shoofly at <a href="/#pricing">shoofly.dev</a>. Shoofly Basic is free: it blocks the dangerous basics in <a href="/claude-code-dispatch">Claude Code</a> and alerts you on <a href="/openclaw">OpenClaw</a>. Shoofly Advanced, $5 a month, blocks the full rule set before the call runs in both.</p>
 
       <hr>
 
