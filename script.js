@@ -188,3 +188,23 @@
       window.history.replaceState({}, '', url.toString());
     });
   })();
+
+// Live ClawHub download count (sum of Shoofly's three listings, rounded down to the hundred).
+// The number in the HTML is the fallback; any error or a slow reply leaves it as is.
+(function () {
+  var el = document.getElementById('clawhub-count');
+  if (!el || !window.fetch) return;
+  var slugs = ['shoofly-basic', 'shoofly-advanced', 'shoofly-plugin-scan'];
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 3000);
+  Promise.all(slugs.map(function (s) {
+    return fetch('https://clawhub.ai/api/v1/skills/' + s, ctl ? { signal: ctl.signal } : {})
+      .then(function (r) { if (!r.ok) throw new Error('bad status'); return r.json(); })
+      .then(function (d) { var n = d && d.skill && d.skill.stats && d.skill.stats.downloads; if (typeof n !== 'number') throw new Error('bad data'); return n; });
+  })).then(function (nums) {
+    clearTimeout(timer);
+    var total = nums.reduce(function (a, b) { return a + b; }, 0);
+    var rounded = Math.floor(total / 100) * 100;
+    if (rounded > 0) el.textContent = rounded.toLocaleString('en-US') + '+';
+  }).catch(function () { clearTimeout(timer); });
+})();

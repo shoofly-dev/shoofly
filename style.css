@@ -822,3 +822,22 @@ a:hover {
   margin-bottom: 0.5rem;
 }
 /* terminal-block--full consolidated above */
+
+.hero-downloads {
+  margin-top: -2rem;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.hero-downloads a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .hero-downloads {
+    margin-top: 1rem;
+    margin-bottom: 0;
+  }
+}
