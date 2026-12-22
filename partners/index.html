@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Partner with Shoofly. Get in touch about built-in protection, reselling, or a closer working relationship." />
+  <meta name="color-scheme" content="dark" />
+  <!-- Social card -->
+  <meta property="og:image" content="https://shoofly.dev/social-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://shoofly.dev/social-card.png" />
+  <title>Partner with Shoofly</title>
+  <link rel="canonical" href="https://shoofly.dev/partners/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/fonts.css" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-alt: #161b22;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #16a34a;
+      --accent-dim: #16a34a33;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 56px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background-color: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      height: 56px; padding: 0 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-logo {
+      font-size: 1.1rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; letter-spacing: -0.01em; white-space: nowrap;
+    }
+    .nav-logo:hover { text-decoration: none; }
+    .nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0; }
+    .nav-hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 1.5rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
+    }
+    .nav-label {
+      font-size: 15px; font-weight: 500; color: var(--text-muted);
+    }
+
+    .container { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-title {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 0.5rem;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--text-muted);
+    }
+
+    .doc-section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-section:last-of-type { border-bottom: none; }
+
+    .section-title {
+      font-size: 1.5rem; font-weight: 700; color: var(--text);
+      margin-bottom: 1rem; letter-spacing: -0.01em;
+    }
+
+    .section-text {
+      font-size: 0.95rem; color: var(--text-muted); line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .section-text strong { color: var(--text); font-weight: 600; }
+
+    ul.policy-list {
+      list-style: none; padding: 0; margin-bottom: 1rem;
+    }
+    ul.policy-list li {
+      font-size: 0.95rem; color: var(--text-muted);
+      padding: 0.4rem 0 0.4rem 1.5rem; position: relative; line-height: 1.65;
+    }
+    ul.policy-list li::before {
+      content: ">";
+      position: absolute; left: 0;
+      color: var(--accent); font-family: var(--font-mono); font-weight: 700;
+    }
+
+    .footer {
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .footer-copy { color: var(--text-muted); font-size: 0.875rem; }
+    .footer-link {
+      color: var(--text-muted); font-size: 0.875rem;
+      font-family: var(--font-mono); transition: color 0.15s;
+    }
+    .footer-link:hover { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.5rem 0 2rem; }
+      .doc-section { padding: 2rem 0; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    .nav-hamburger { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; background: none; border: none; cursor: pointer; padding: 0; }
+    .nav-hamburger span { display: block; height: 2px; background: var(--text); border-radius: 2px; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; align-items: center; }
+    .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 768px) { .nav-hamburger { display: flex; } .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); flex-direction: column; padding: 1rem 1.5rem; gap: 1rem; } .nav-links.open { display: flex; } }
+    .btn { display: inline-block; padding: 12px 24px; font-size: 1rem; font-weight: 700; font-family: var(--font-body); border-radius: 4px; line-height: 1; background-color: var(--accent); color: #fff; border: 1px solid var(--accent); transition: opacity 0.15s ease; }
+    .btn:hover { opacity: 0.88; text-decoration: none; }
+  </style>
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Shoofly Blog" href="/feed.xml">
+</head>
+<body>
+
+  <nav class='site-nav'>
+    <a href='/' class='nav-logo'>🪰 Shoofly</a>
+    <button class='nav-hamburger' id='navHamburger' aria-label='Open menu'>
+      <span></span><span></span><span></span>
+    </button>
+    <ul class='nav-links'>
+      <li><a href='/#pricing'>Shoofly Basic</a></li>
+      <li><a href='/#pricing-advanced'>Shoofly Advanced</a></li>
+      <li><a href='/claude-code-dispatch'>Claude Code FAQs</a></li>
+      <li><a href='/openclaw'>OpenClaw FAQs</a></li>
+      <li><a href='/blog'>Blog</a></li>
+      <li><a href='https://clawhub.ai/wow-leeroy-jenkins05/shoofly-basic' target='_blank' rel='noopener'>ClawHub</a></li>
+      <li><a href='https://github.com/shoofly-dev/shoofly' target='_blank' rel='noopener'>GitHub</a></li>
+    </ul>
+  </nav>
+
+  
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Partner with Shoofly</h1>
+      <p class="hero-sub">We like talking with people who care about keeping AI agents safe.</p>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="container">
+      <h2 class="section-title">Who we'd like to hear from</h2>
+      <ul class="policy-list">
+        <li>AI agent platforms and tool makers that want Shoofly's protection built in.</li>
+        <li>Security teams and resellers.</li>
+        <li>Investors, or companies interested in a closer strategic fit.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="container">
+      <h2 class="section-title">What Shoofly is</h2>
+      <p class="section-text">Runtime security for Claude Code and OpenClaw agents. It blocks prompt injection, malware, and credential theft before tool calls fire.</p>
+      <p class="section-text">3,200+ downloads on ClawHub.</p>
+    </div>
+  </section>
+
+  <section class="doc-section">
+    <div class="container">
+      <h2 class="section-title">How to start</h2>
+      <p class="section-text">Send us a short note about what you have in mind.</p>
+      <p><a class="btn" href="mailto:support@shoofly.dev?subject=Partnership">Email us</a></p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">Shoofly</span>
+      <a href="/" class="footer-link">shoofly.dev</a>
+      <a href="/guides" class="footer-link">Guides</a>
+      <a href="/blog" class="footer-link">Blog</a>
+      <a href="/privacy" class="footer-link">Privacy</a>
+      <a href="/security" class="footer-link">Security</a>
+      <a href="/partners/" class="footer-link">Partners &amp; investors</a>
+      <a href="mailto:support@shoofly.dev" class="footer-link">support@shoofly.dev</a>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('navHamburger');
+    const navLinks = document.getElementById('navLinks');
+    if (hamburger) hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  </script>
+</body>
+</html>
